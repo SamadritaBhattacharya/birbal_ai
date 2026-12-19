@@ -61,7 +61,7 @@ export function Header({ lang, picked, onLang, muted, onToggleMute, canSpeak, on
 export function Notice({ notice }) {
   if (!notice) return null;
   return (
-    <div role="status" className="mt-3 flex w-full flex-wrap items-center gap-x-3 gap-y-2 rounded-[18px] border border-haldi/60 bg-[#FBEFD3] px-4 py-3 shadow-[0_3px_0_#E8D3A0]">
+    <div role="status" className="mt-3 flex w-full flex-wrap items-center gap-x-3 gap-y-2 rounded-[18px] border border-haldi/60 bg-[#FFF3D6] px-4 py-3 shadow-[0_3px_0_#E8D3A0]">
       <Info aria-hidden="true" className="h-5 w-5 flex-none text-ledger" strokeWidth={1.8} />
       <p className="m-0 min-w-0 flex-1 text-[15px] leading-snug">{notice.message}</p>
       {notice.action && (
@@ -75,13 +75,13 @@ export function Notice({ notice }) {
 
 export function Tabs({ lang, screen, demoOpen, onScreen, onDemo, onNewDeal }) {
   const locked = useContext(CallLock);
-  // A navy tab bar docked to the bottom: icon over a small mono label; the active one lights up.
+  // A white tab bar docked to the bottom: icon over a small mono label; the active one lights up.
   const tab = (selected, icon, label, onClick, toggle = false, disabled = false) => (
     <button type="button" disabled={disabled} role={toggle ? undefined : "tab"} aria-selected={toggle ? undefined : selected}
       aria-pressed={toggle ? selected : undefined} onClick={onClick}
       className={cx("flex min-h-[54px] flex-col items-center justify-center gap-1 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] transition-colors duration-200 active:opacity-70 disabled:cursor-not-allowed disabled:opacity-50",
-        selected ? "text-white" : "text-[#9AA0C0] hover:text-white")}>
-      <Icon name={icon} className={cx("h-[22px] w-[22px] transition-colors", selected && "text-haldi")} />
+        selected ? "text-azure" : "text-ink-soft hover:text-ink")}>
+      <Icon name={icon} className={cx("h-[22px] w-[22px] transition-colors", selected && "text-azure")} />
       <span className="max-w-full truncate">{label}</span>
     </button>
   );

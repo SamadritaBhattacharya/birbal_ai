@@ -1,7 +1,9 @@
-/** Birbal: the pitch deck's poster look. Cream grid paper, navy condensed type, a
- * rust full stop, haldi bars, tracked mono labels, italic serif voices.
- * Contrast (WCAG AA, paper / card): ink 11.9 / 13.3, ink-soft 5.6 / 6.2, rust 4.6 / 5.2,
- * bank 4.5 / 5.0; ink on haldi 7.0; paper on ink 11.9. */
+/** Birbal: a clean, light interface (19 Dec 2026). Cool off-white page, white cards with soft
+ * layered shadows, one near-black navy for type and primary buttons, an azure accent, coral for
+ * "the real cost", green for "saved", amber for "ask". Token names are kept from the poster
+ * look so every screen follows when a value changes.
+ * Contrast (WCAG AA, paper / card): ink 16.6 / 17.6, ink-soft 5.6 / 6.0, sindoor 4.9 / 5.2,
+ * bank 4.6 / 5.0, azure 5.4 / 5.8; ink on haldi 10.4; paper on ink 16.6. */
 export default {
   content: ["./index.html", "./sign.html", "./agreement.html", "./src/**/*.{js,jsx}"],
   theme: {
@@ -13,24 +15,26 @@ export default {
       inherit: "inherit",
       current: "currentColor",
       white: "#fff",
-      ink: "#22285A",        // navy: type, the listen pill, tabs
-      paper: "#F3EEE3",      // cream page
-      grid: "#E4DDCC",       // the page's faint grid
-      haldi: "#E6B04B",      // the "say this" bar, money words, the ask card
-      sindoor: "#B9423A",    // rust: the full stop, the real cost, their figure
-      bank: "#2E7A4E",       // cheaper option, your balance, saved
-      ledger: "#8E2F28",     // deep rust, used sparingly
-      "ink-soft": "#565C7E", // secondary text
-      rule: "#D9D1BE",       // rules and borders
-      card: "#FCFAF5",       // a card pinned to the page
+      ink: "#14182B",        // near-black navy: type, primary buttons, the listening pill
+      paper: "#F5F7FB",      // the page: a cool off-white
+      grid: "#E9ECF5",       // faint decorative lines
+      haldi: "#F7C65B",      // amber: the "say this" bar, money words, the ask card
+      sindoor: "#C93C37",    // coral: the real cost, their figure
+      bank: "#16825A",       // green: the cheaper option, your balance, saved
+      ledger: "#A92F2A",     // deep coral, used sparingly
+      azure: "#3358F4",      // the one accent: links, focus, the live dot
+      mist: "#EEF1FA",       // quiet fills behind icons and chips
+      "ink-soft": "#5B6280", // secondary text
+      rule: "#E3E7F1",       // borders and dividers
+      card: "#FFFFFF",       // a card resting on the page
     },
     fontFamily: {
       // Latin faces first; Devanagari and Bengali fall through to Baloo and Hind.
-      poster: ["Anton", '"Baloo 2"', '"Baloo Da 2"', "Impact", "sans-serif"],
-      display: ["Anton", '"Baloo 2"', '"Baloo Da 2"', "Impact", "sans-serif"],
-      serif: ['"Instrument Serif"', '"Baloo 2"', '"Baloo Da 2"', "Georgia", "serif"],
-      mono: ['"JetBrains Mono"', "Hind", '"Hind Siliguri"', "ui-monospace", "monospace"],
-      body: ["Hind", '"Hind Siliguri"', "system-ui", "sans-serif"],
+      poster: ['"Bricolage Grotesque"', '"Baloo 2"', '"Baloo Da 2"', "system-ui", "sans-serif"],
+      display: ['"Bricolage Grotesque"', '"Baloo 2"', '"Baloo Da 2"', "system-ui", "sans-serif"],
+      serif: ["Figtree", "Hind", '"Hind Siliguri"', "system-ui", "sans-serif"],
+      mono: ["Figtree", "Hind", '"Hind Siliguri"', "system-ui", "sans-serif"],
+      body: ["Figtree", "Hind", '"Hind Siliguri"', "system-ui", "sans-serif"],
     },
     fontSize: {
       xs: ["12px", "1.4"],
@@ -47,17 +51,19 @@ export default {
       height: { tap: "48px" },
       width: { tap: "48px" },
       maxWidth: { column: "480px" },
-      borderRadius: { DEFAULT: "10px" },
+      borderRadius: { DEFAULT: "12px" },
       boxShadow: {
-        edge: "0 3px 0 #E2DACA",                       // a card with a solid lower edge
-        "edge-ink": "0 4px 0 #11173A",
-        "edge-rust": "0 4px 0 #8E2F28",
-        pin: "0 1px 2px rgba(34, 40, 90, 0.06), 0 8px 20px -10px rgba(34, 40, 90, 0.22)",   // a card resting on the page
-        float: "0 1px 2px rgba(34, 40, 90, 0.06), 0 8px 24px -12px rgba(34, 40, 90, 0.22)",
-        soft: "0 1px 2px rgba(34, 40, 90, 0.06)",
-        lift: "0 18px 40px -18px rgba(34, 40, 90, 0.35)",
+        // One soft, layered elevation scale; no hard offsets.
+        edge: "0 1px 2px rgba(20, 24, 43, 0.04), 0 6px 18px -8px rgba(20, 24, 43, 0.10)",
+        "edge-ink": "0 8px 20px -8px rgba(20, 24, 43, 0.55)",
+        "edge-rust": "0 8px 20px -8px rgba(201, 60, 55, 0.55)",
+        pin: "0 1px 2px rgba(20, 24, 43, 0.05), 0 12px 28px -12px rgba(20, 24, 43, 0.18)",
+        float: "0 1px 2px rgba(20, 24, 43, 0.05), 0 14px 32px -14px rgba(20, 24, 43, 0.22)",
+        soft: "0 1px 2px rgba(20, 24, 43, 0.05)",
+        lift: "0 24px 48px -20px rgba(20, 24, 43, 0.35)",
+        device: "0 2px 4px rgba(20, 24, 43, 0.06), 0 30px 60px -24px rgba(20, 24, 43, 0.35), 0 60px 90px -40px rgba(51, 88, 244, 0.25)",
       },
-      letterSpacing: { label: "0.18em" },
+      letterSpacing: { label: "0.08em" },
       keyframes: {
         "heard-in": { from: { opacity: "0", filter: "blur(6px)" }, to: { opacity: "1", filter: "blur(0)" } },
         "figure-in": {

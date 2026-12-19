@@ -87,7 +87,7 @@ function QrCode({ url, label }) {
     <svg viewBox={`0 0 ${art.size} ${art.size}`} role="img" aria-label={label} shapeRendering="crispEdges"
       className="h-[132px] w-[132px] flex-none rounded-xl border border-rule bg-white print:h-[34mm] print:w-[34mm]">
       <rect width={art.size} height={art.size} fill="#fff" />
-      <path d={art.d} fill="#22285A" />
+      <path d={art.d} fill="#14182B" />
     </svg>
   );
 }

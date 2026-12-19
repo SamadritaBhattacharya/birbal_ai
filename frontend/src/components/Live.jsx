@@ -199,7 +199,7 @@ function WaveRow({ state }) {
     <span aria-hidden="true" className={cx("bars flex h-14 items-center justify-between gap-[3px]", state !== "idle" && "is-active")}>
       {WAVE.map((h, i) => (
         <span key={i} className="bars-bar w-[4px] flex-none rounded-full"
-          style={{ height: `${h}%`, background: i < 5 || i > 24 ? "#E6B04B" : "#fff", opacity: state === "idle" ? 0.45 : 1,
+          style={{ height: `${h}%`, background: i < 5 || i > 24 ? "#F7C65B" : "#fff", opacity: state === "idle" ? 0.45 : 1,
             animationDuration: `${(state === "idle" ? 2.4 : 0.8) + ((i * 37) % 50) / 100}s`, animationDelay: `${-((i * 131) % 1000) / 1000}s` }} />
       ))}
     </span>
@@ -411,7 +411,7 @@ export function ListenDock({ lang, listening, working, speaking, level, engineLi
       <button type="button" onClick={onToggle} aria-pressed={listening} disabled={locked}
         className={cx("group flex min-h-[60px] w-full items-center gap-3 rounded-full border-2 border-ink pl-2 pr-5 text-left transition-colors",
           listening ? "bg-ink text-paper shadow-lift" : "bg-card text-ink hover:bg-ink hover:text-paper",
-          speaking && "motion-safe:animate-speak-glow shadow-[0_0_0_3px_rgba(230,176,75,0.55),0_0_26px_6px_rgba(230,176,75,0.45)]")}>
+          speaking && "motion-safe:animate-speak-glow shadow-[0_0_0_3px_rgba(247,198,91,0.55),0_0_26px_6px_rgba(247,198,91,0.45)]")}>
         <span className="relative block h-12 w-12 flex-none overflow-hidden rounded-full border-2 border-ink bg-haldi/40"><BirbalAvatar state={state} wave={false} /></span>
         <span className="grid min-w-0 flex-1 leading-tight">
           <span className="poster truncate text-[18px]">{t(lang, key)}</span>

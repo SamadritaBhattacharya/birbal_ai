@@ -32,7 +32,7 @@ export function RecordPanel({ record, lang, deals = [] }) {
     <section aria-labelledby="record-title" className="mb-4">
       <div className="flex items-end justify-between gap-3 rounded-[22px] bg-ink p-5 text-paper shadow-edge-ink">
         <div className="min-w-0">
-          <h3 id="record-title" className="label m-0 !text-[#9AA0C0]">{owed === null ? t(lang, "record") : t(lang, "left")}</h3>
+          <h3 id="record-title" className="label m-0 !text-[#8D94B5]">{owed === null ? t(lang, "record") : t(lang, "left")}</h3>
           <p className="poster m-0 mt-1.5 text-[38px] tabular-nums">{owed === null ? inr(record.total_repaid) : inr(owed)}</p>
         </div>
         <div className="text-right">

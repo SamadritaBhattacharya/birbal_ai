@@ -19,10 +19,10 @@ export function Device({ children }) {
   if (!framed) return children(false);
   return (
     <div className="dev-outer flex-none" style={{ width: 410 * k, height: 864 * k }}>
-      <div className="dev-inner relative overflow-hidden rounded-[52px] border-[10px] border-[#12163A] shadow-[0_30px_80px_-20px_rgba(18,22,58,0.55)]"
+      <div className="dev-inner relative overflow-hidden rounded-[52px] border-[10px] border-[#0B0E1D] shadow-[0_30px_80px_-20px_rgba(18,22,58,0.55)]"
         style={{ width: 410, height: 864, transform: `scale(${k})`, transformOrigin: "top left" }}>
         {/* The phone's camera island. */}
-        <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-2 z-30 h-[24px] w-[88px] -translate-x-1/2 rounded-full bg-[#12163A]" />
+        <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-2 z-30 h-[24px] w-[88px] -translate-x-1/2 rounded-full bg-[#0B0E1D]" />
         {children(true)}
       </div>
     </div>

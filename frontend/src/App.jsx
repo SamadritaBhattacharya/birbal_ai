@@ -991,7 +991,7 @@ export default function App() {
                       {recording && recordingCard}
                       {receiptButton && (
                         <button type="button" disabled={locked}
-                          className="mt-5 flex w-full items-center gap-3 rounded-2xl bg-ink px-5 py-4 text-left text-paper shadow-lift transition hover:bg-[#30387A] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
+                          className="mt-5 flex w-full items-center gap-3 rounded-2xl bg-ink px-5 py-4 text-left text-paper shadow-lift transition hover:bg-[#2B3562] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
                           onClick={() => sendControl({ type: "receipt" })}>
                           <span className="font-serif text-xl italic leading-snug">{t(ui, "receiptPrompt")}</span>
                           <span aria-hidden="true" className="ml-auto grid h-8 w-8 flex-none place-items-center rounded-full bg-haldi text-ink"><Icon name="plus" className="h-4 w-4" /></span>
@@ -1024,7 +1024,7 @@ export default function App() {
           )}
         </main>
 
-        <div className="relative z-[5] flex-none bg-ink pb-[max(0.5rem,env(safe-area-inset-bottom))] lg:pb-5">
+        <div className="relative z-[5] flex-none border-t border-rule bg-white/90 backdrop-blur-xl pb-[max(0.5rem,env(safe-area-inset-bottom))] lg:pb-5">
           {/* The listen dock is switched off: Birbal at the top is the start / stop button now.
           {screen === "live" && started && (
             <ListenDock
