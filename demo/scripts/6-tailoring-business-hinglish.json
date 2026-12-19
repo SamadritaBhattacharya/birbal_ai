@@ -1,0 +1,35 @@
+{
+  "id": "6-tailoring-business-hinglish",
+  "lang": "hi-Latn",
+  "title": "Woman tailor's home business loan",
+  "turns": [
+    {
+      "speaker": "user",
+      "text": "Bhaiya, main darzi hoon, ghar se silai ka kaam karti hoon. Kaam badhana hai, pandrah hazaar chahiye, nayi machine leni hai."
+    },
+    {
+      "speaker": "lender",
+      "text": "Mil jayenge. Har hafte paanch sau dena, chaalis hafte tak."
+    },
+    {
+      "speaker": "user",
+      "text": "Itna zyada? Thoda kam karo na bhaiya."
+    },
+    {
+      "speaker": "lender",
+      "text": "Chalo, saadhe chaar sau har hafte, chaalis hafte."
+    },
+    {
+      "speaker": "user",
+      "text": "Theek hai, deal pakki."
+    },
+    {
+      "speaker": "user",
+      "action": "triple_tap"
+    }
+  ],
+  "voices": {
+    "user": "female",
+    "lender": "male"
+  }
+}
