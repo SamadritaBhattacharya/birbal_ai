@@ -5,7 +5,7 @@
 
 import {
   ArrowRight, Calculator, Cctv, Moon, Sun, Check, CircleHelp, Ear, GraduationCap, Globe, Headphones, Languages, Lock, Mic, ReceiptText, Rotate3d, Scale,
-  PhoneCall, Scissors, Siren, Wheat,
+  PhoneCall, Scissors, Siren, Smartphone, Wheat,
   ShieldCheck, WifiOff,
 } from "lucide-react";
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
@@ -190,7 +190,7 @@ function HeroStage({ ready }) {
   );
   return (
     <div className="absolute inset-0">
-      <div aria-hidden="true" className="lp-orb-in absolute bottom-[4%] left-1/2 aspect-square h-[76%] -translate-x-1/2 rounded-full bg-gradient-to-b from-[#F6F8FD] via-[#DDE4F8] to-[#B9C6EE] shadow-[0_50px_120px_-40px_rgba(51,88,244,.45),inset_0_2px_0_#fff] dark:from-[#232C55] dark:via-[#161C3D] dark:to-[#0C1128] dark:shadow-[0_0_140px_-20px_rgba(80,110,255,.5),inset_0_2px_0_rgba(255,255,255,.12)]" />
+      <div aria-hidden="true" className="lp-orb-in absolute bottom-[4%] left-1/2 aspect-square h-[76%] -translate-x-1/2 rounded-full bg-gradient-to-b from-white via-[#EEF6F7] to-[#D5DBEE] shadow-[0_50px_110px_-44px_rgba(20,24,43,.28),inset_0_2px_0_#fff] dark:from-[#232C55] dark:via-[#161C3D] dark:to-[#0C1128] dark:shadow-[0_0_140px_-20px_rgba(80,110,255,.5),inset_0_2px_0_rgba(255,255,255,.12)]" />
       <div role="img" aria-label="A pair of white wireless earbuds floating in front of soft rings. Drag to turn them." className="absolute inset-0">
         {flat || !ready ? still : <Suspense fallback={still}><EarbudScene className="h-full w-full" onFail={fail} /></Suspense>}
       </div>
@@ -340,20 +340,19 @@ function Hero({ ready }) {
   return (
     <section id="hero" ref={heroRef} className="relative overflow-hidden pt-[76px] lg:pt-[84px]">
       <GridBackground />
-      <Spotlight className="inset-0" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 dark:hidden [background:radial-gradient(52%_46%_at_88%_6%,rgba(247,198,91,.16),transparent_70%),radial-gradient(46%_44%_at_6%_2%,rgba(201,60,55,.06),transparent_70%),linear-gradient(180deg,#F8F9FC,#F3F5F9_70%,#F5F7FB)]" />
+      <Spotlight className="inset-0 hidden dark:block" />
       <div className="relative mx-auto grid max-w-[1360px] gap-5 px-5 lg:h-[clamp(560px,calc(100svh-92px),880px)] lg:grid-cols-12 lg:grid-rows-[minmax(0,1fr)_auto] lg:gap-x-6 lg:px-8">
         {/* the headline, free on the page */}
         <div className="relative z-10 flex flex-col justify-center lg:col-span-6 lg:row-start-1 lg:pr-6 [transform:translateY(calc(var(--p,0)*-46px))] [opacity:calc(1-var(--p,0)*0.9)]">
-          <div className="lp-pop flex w-fit items-center gap-3 rounded-full border border-sindoor/25 bg-sindoor/10 py-2 pl-2.5 pr-5 shadow-edge">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-sindoor px-3 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-white"><span className="lp-rec h-1.5 w-1.5 rounded-full bg-white" />Rec</span>
-            <span className="text-[15px] font-bold uppercase tracking-[0.1em] text-sindoor lg:text-[16px]">Fear of being heard</span>
-            <span aria-hidden="true" className="hidden items-end gap-[3px] min-[480px]:inline-flex">{Array.from({ length: 7 }, (_, i) => <span key={i} className="lp-eq w-[3px] rounded-full bg-sindoor/70" style={{ height: `${8 + ((i * 5) % 12)}px`, animationDelay: `${-i * 120}ms` }} />)}</span>
+          <div className="lp-pop flex w-fit items-center gap-2 rounded-full border border-azure/20 bg-white/70 py-1.5 pl-2.5 pr-4 text-[13px] font-semibold text-ink-soft shadow-edge backdrop-blur">
+            <span className="lp-rec h-2 w-2 rounded-full bg-sindoor" />The fear of being heard keeps a deal honest
           </div>
-          <h1 className="poster mt-5 max-w-[14ch] text-[clamp(38px,10vw,60px)] font-normal leading-[1] tracking-[-0.05em] text-ink lg:mt-[clamp(14px,3vh,30px)] lg:max-w-[13ch] lg:text-[clamp(40px,min(5.4vw,8.8vh),96px)]">
-            <span className="lp-mask [text-wrap:balance]"><span>Sainkda sounds small. <span className="relative whitespace-nowrap bg-gradient-to-r from-sindoor to-[#E8794F] bg-clip-text text-transparent">36% a year<svg aria-hidden="true" viewBox="0 0 300 14" preserveAspectRatio="none" className="absolute bottom-[0.02em] left-0 h-[0.12em] w-full overflow-visible"><path d="M3 9 C60 2, 130 13, 190 6 S270 4, 297 8" fill="none" stroke="#E8794F" strokeWidth="5" strokeLinecap="round" className="lp-underline" /></svg></span> doesn’t.</span></span>
+          <h1 className="poster mt-5 max-w-[11ch] text-[clamp(42px,11vw,64px)] font-normal leading-[1] tracking-[-0.05em] text-ink lg:mt-[clamp(14px,3vh,30px)] lg:max-w-[12ch] lg:text-[clamp(42px,min(5vw,8.2vh),88px)]">
+            <span className="lp-mask [text-wrap:balance]"><span>A whisper in your ear before <span className="bg-gradient-to-b from-[#3A4573] to-[#7C8DD0] bg-clip-text text-transparent">you say </span><FlipWords words={["haan", "yes", "हाँ", "হ্যাঁ"]} className="bg-gradient-to-r from-azure to-sindoor bg-clip-text text-transparent" /><span className="text-[#7C8DD0]">.</span></span></span>
           </h1>
-          <p className="mt-4 max-w-[31rem] text-[clamp(15px,1.3vw,18px)] leading-relaxed text-ink-soft lg:mt-[clamp(10px,2.4vh,22px)] [@media(max-height:720px)]:hidden">
-            Nobody lies to a camera they can see. It does not catch everyone; the fear of being caught keeps everyone honest. Birbal brings that to the loan table: when a deal is <strong className="font-semibold text-ink">heard and checked</strong>, “teen rupaye sainkda” has to become a real number. It reaches only your earbud, before you say haan.
+          <p className="mt-4 max-w-[27rem] text-[clamp(15px,1.3vw,18px)] leading-relaxed text-ink-soft lg:mt-[clamp(10px,2.4vh,22px)] [@media(max-height:720px)]:hidden">
+            Birbal hears your loan deal in the language you speak and <strong className="font-semibold text-ink">whispers the real cost into your earbuds</strong>, before you say yes.
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3 lg:mt-[clamp(12px,3vh,28px)]">
             <MovingButton large>Try Birbal</MovingButton>
@@ -362,8 +361,11 @@ function Hero({ ready }) {
         </div>
 
         {/* the 3D earbuds, behind everything */}
-        <div className="relative z-0 -mx-5 h-[380px] lg:absolute lg:bottom-[72px] lg:left-[42%] lg:right-[20%] lg:top-0 lg:mx-0 lg:h-auto [transform:translateY(calc(var(--p,0)*-26px))]">
+        <div className="relative z-0 -mx-5 h-[380px] lg:absolute lg:bottom-[72px] lg:left-[34%] lg:right-[27%] lg:top-0 lg:mx-0 lg:h-auto [transform:translateY(calc(var(--p,0)*-26px))]">
           <HeroStage ready={ready} />
+          <span aria-hidden="true" className="lp-float pointer-events-none bottom-[19%] left-[8%] absolute hidden h-[74px] w-[74px] flex-col items-center justify-center rounded-full border border-white/80 bg-white/75 text-center shadow-[0_14px_34px_-14px_rgba(20,24,43,.35)] backdrop-blur-xl lg:flex" style={{ animationDelay: "-1.2s" }}><Smartphone size={16} strokeWidth={2.2} className="text-azure" /><span className="mt-0.5 text-[11px] font-bold leading-none text-ink">No app</span><span className="text-[9px] font-semibold leading-tight text-ink-soft">just open</span></span>
+          <span aria-hidden="true" className="lp-float pointer-events-none bottom-[8%] right-[8%] absolute hidden h-[74px] w-[74px] flex-col items-center justify-center rounded-full border border-white/80 bg-white/75 text-center shadow-[0_14px_34px_-14px_rgba(20,24,43,.35)] backdrop-blur-xl lg:flex" style={{ animationDelay: "-2.6s" }}><Globe size={16} strokeWidth={2.2} className="text-bank" /><span className="mt-0.5 text-[11px] font-bold leading-none text-ink">For all</span><span className="text-[9px] font-semibold leading-tight text-ink-soft">Indian languages</span></span>
+          <span aria-hidden="true" className="lp-float pointer-events-none top-[4%] right-[12%] absolute hidden h-[74px] w-[74px] flex-col items-center justify-center rounded-full border border-white/80 bg-white/75 text-center shadow-[0_14px_34px_-14px_rgba(20,24,43,.35)] backdrop-blur-xl lg:flex" style={{ animationDelay: "-3.4s" }}><Headphones size={16} strokeWidth={2.2} className="text-sindoor" /><span className="mt-0.5 text-[11px] font-bold leading-none text-ink">No screen</span><span className="text-[9px] font-semibold leading-tight text-ink-soft">earbud only</span></span>
           <Chip icon={Ear} className="lp-float pointer-events-none absolute left-[6%] top-[12%] hidden lg:inline-flex" style={{ "--r": "0deg" }}>“Yeh saal ka 36% hai.”</Chip>
         </div>
 
@@ -526,37 +528,69 @@ const IDEA_ROWS = [
 function IdeaVisual({ kind }) {
   if (kind === "camera") {
     return (
-      <div className="keep-light relative grid h-full place-items-center bg-gradient-to-br from-[#E9ECF5] to-[#D9DEEC]">
-        <span aria-hidden="true" className="absolute inset-5 rounded-xl border border-ink/10" />
-        {["left-5 top-5 border-l-2 border-t-2", "right-5 top-5 border-r-2 border-t-2", "bottom-5 left-5 border-b-2 border-l-2", "bottom-5 right-5 border-b-2 border-r-2"].map((c) => (
-          <span key={c} aria-hidden="true" className={`absolute h-5 w-5 border-ink/60 ${c}`} />
-        ))}
-        <span aria-hidden="true" className="lp-scan absolute inset-x-5 top-5 h-[2px] bg-gradient-to-r from-transparent via-sindoor/70 to-transparent" />
-        <span className="absolute left-7 top-7 inline-flex items-center gap-1.5 text-[12px] font-bold tracking-[0.08em] text-sindoor"><span className="lp-rec h-2 w-2 rounded-full bg-sindoor" />REC</span>
-        <Cctv size={56} strokeWidth={1.6} className="text-ink" aria-hidden="true" />
+      <div className="keep-light relative h-full overflow-hidden bg-gradient-to-b from-[#C9D1E4] to-[#E9ECF5]">
+        <svg aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full">
+          <defs>
+            <linearGradient id="ivCone" x1="0" x2="1"><stop offset="0" stopColor="#C93C37" stopOpacity=".32" /><stop offset="1" stopColor="#C93C37" stopOpacity="0" /></linearGradient>
+            <linearGradient id="ivWall" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#DCE1EE" /><stop offset="1" stopColor="#CBD2E3" /></linearGradient>
+          </defs>
+          <rect width="400" height="190" fill="url(#ivWall)" />
+          <g fill="#B9C1D6"><rect x="236" y="26" width="58" height="92" rx="3" /><rect x="304" y="48" width="62" height="70" rx="3" /></g>
+          <g fill="#F5F7FB" opacity=".9">{[0, 1, 2].map((r) => [0, 1].map((c) => <rect key={`${r}${c}`} x={246 + c * 24} y={36 + r * 26} width="14" height="16" rx="2" />))}</g>
+          <rect y="150" width="400" height="40" fill="#A9B2CA" />
+          <rect y="150" width="400" height="3" fill="#8F99B5" />
+          <path d="M92 56 L330 118 L330 160 L92 70 Z" fill="url(#ivCone)" />
+          <path d="M0 0 H92 V10 H20 Z" fill="#14182B" opacity=".0" />
+          <rect x="64" y="0" width="10" height="44" fill="#4A5272" />
+          <rect x="64" y="40" width="46" height="8" rx="3" fill="#4A5272" />
+          <rect x="84" y="46" width="36" height="22" rx="8" fill="#14182B" transform="rotate(14 84 46)" />
+          <circle cx="116" cy="62" r="6" fill="#3A4573" transform="rotate(14 84 46)" /><circle cx="116" cy="62" r="2.4" fill="#8FB0FF" transform="rotate(14 84 46)" />
+          <circle cx="92" cy="52" r="3" fill="#C93C37" className="lp-rec" />
+          <g fill="#2B3042"><circle cx="212" cy="118" r="8" /><path d="M200 156 q0-30 12-30 q12 0 12 30 Z" /><circle cx="262" cy="126" r="7" /><path d="M251 158 q0-26 11-26 q11 0 11 26 Z" /></g>
+        </svg>
+        <span className="lp-scan absolute inset-x-5 top-5 h-[2px] bg-gradient-to-r from-transparent via-sindoor/60 to-transparent" aria-hidden="true" />
+        <span className="absolute bottom-3 left-4 inline-flex items-center gap-1.5 rounded-full bg-white/85 px-2.5 py-1 text-[11px] font-bold tracking-[0.08em] text-sindoor shadow-soft"><span className="lp-rec h-2 w-2 rounded-full bg-sindoor" />REC · CAM 02</span>
       </div>
     );
   }
   if (kind === "police") {
     return (
-      <div className="keep-light relative grid h-full place-items-center overflow-hidden bg-gradient-to-br from-[#EAF0FF] to-[#FBE9E7]">
-        <span aria-hidden="true" className="absolute left-0 right-0 top-[62%] h-[3px] bg-ink/15" />
-        <span aria-hidden="true" className="absolute left-[8%] top-[calc(62%-1px)] h-[5px] w-[18%] rounded-full bg-white" />
-        <span aria-hidden="true" className="absolute left-[40%] top-[calc(62%-1px)] h-[5px] w-[18%] rounded-full bg-white" />
-        <span aria-hidden="true" className="absolute left-[72%] top-[calc(62%-1px)] h-[5px] w-[18%] rounded-full bg-white" />
-        <span aria-hidden="true" className="absolute h-24 w-24 rounded-full bg-azure/20 motion-safe:animate-ripple" />
-        <span aria-hidden="true" className="absolute h-24 w-24 rounded-full bg-sindoor/20 motion-safe:animate-ripple" style={{ animationDelay: ".9s" }} />
-        <Siren size={56} strokeWidth={1.6} className="relative text-ink" aria-hidden="true" />
-        <span className="absolute right-7 top-7 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[12px] font-bold text-bank shadow-soft"><Check size={13} strokeWidth={3} aria-hidden="true" />Seat belt on</span>
+      <div className="keep-light relative h-full overflow-hidden bg-gradient-to-b from-[#CFE0FA] via-[#EAF0FF] to-[#FBE9E7]">
+        <svg aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full">
+          <path d="M0 96 H400 V190 H0 Z" fill="#6B7390" />
+          <path d="M0 96 H400" stroke="#8D95B0" strokeWidth="3" />
+          <g fill="#F5F7FB"><rect x="20" y="134" width="64" height="5" rx="2.5" /><rect x="120" y="134" width="64" height="5" rx="2.5" /><rect x="220" y="134" width="64" height="5" rx="2.5" /><rect x="320" y="134" width="64" height="5" rx="2.5" /></g>
+          <g fill="#D4D9E8"><rect x="0" y="54" width="46" height="42" /><rect x="52" y="70" width="38" height="26" /><rect x="330" y="46" width="52" height="50" /></g>
+          {/* the officer */}
+          <g transform="translate(232 40)">
+            <rect x="-9" y="52" width="8" height="44" rx="3" fill="#2B3042" /><rect x="2" y="52" width="8" height="44" rx="3" fill="#2B3042" />
+            <path d="M-16 52 q0-30 17-30 q17 0 17 30 Z" fill="#8A93B2" />
+            <path d="M16 30 L40 8" stroke="#8A93B2" strokeWidth="9" strokeLinecap="round" /><circle cx="42" cy="6" r="5" fill="#E7B993" />
+            <circle cx="1" cy="12" r="9" fill="#E7B993" />
+            <path d="M-9 8 q10-12 20 0 Z" fill="#2B3042" /><rect x="-11" y="7" width="24" height="3" rx="1.5" fill="#14182B" />
+          </g>
+          <g transform="translate(60 98)"><rect width="104" height="34" rx="12" fill="#C93C37" /><rect x="22" y="-14" width="60" height="22" rx="9" fill="#E36A64" /><circle cx="24" cy="36" r="9" fill="#14182B" /><circle cx="80" cy="36" r="9" fill="#14182B" /></g>
+        </svg>
+        <span className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[12px] font-bold text-bank shadow-soft"><Check size={13} strokeWidth={3} aria-hidden="true" />Seat belt on</span>
+        <span className="absolute left-4 top-4 inline-flex h-9 w-9 place-items-center justify-center rounded-full bg-white/85 text-sindoor shadow-soft"><Siren size={18} aria-hidden="true" /></span>
       </div>
     );
   }
   return (
-    <div className="relative grid h-full place-items-center overflow-hidden bg-ink">
-      <span aria-hidden="true" className="lp-dots absolute inset-0" />
-      {[0, 1, 2].map((i) => <span key={i} aria-hidden="true" className="absolute h-24 w-24 rounded-full border border-haldi/60 motion-safe:animate-ripple" style={{ animationDelay: `${i * 0.6}s` }} />)}
-      <Ear size={56} strokeWidth={1.6} className="relative text-haldi" aria-hidden="true" />
-      <span className="absolute left-7 top-7 inline-flex items-center gap-1.5 text-[12px] font-bold tracking-[0.08em] text-haldi"><span className="lp-rec h-2 w-2 rounded-full bg-haldi" />HEARD</span>
+    <div className="relative h-full overflow-hidden bg-ink">
+      <span aria-hidden="true" className="lp-dots absolute inset-0 opacity-70" />
+      <span aria-hidden="true" className="absolute -right-10 top-1/2 h-48 w-48 -translate-y-1/2 rounded-full bg-azure/30 blur-3xl" />
+      <svg aria-hidden="true" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full">
+        <g transform="translate(112 18)">
+          <path d="M6 168 q-4-60 16-86 q-6-30 6-52 q18-26 52-18 q34 8 36 46 q2 18-6 30 l8 22 l-14 6 q4 14-2 24 q-4 18-10 28 Z" fill="#2B3350" />
+          <path d="M106 66 q14 4 16 18 l-12 3 q-4-10-10-12 Z" fill="#232A45" />
+          <circle cx="68" cy="62" r="9" fill="#F5F7FB" /><rect x="64" y="66" width="7" height="20" rx="3.5" fill="#F5F7FB" />
+          <circle cx="68" cy="62" r="2.5" fill="#16825A" />
+        </g>
+        {[0, 1, 2].map((k) => <path key={k} d={`M${196 + k * 14} ${64 - k * 5} q${10 + k * 4} ${14 + k * 4} 0 ${28 + k * 9}`} fill="none" stroke="#F7C65B" strokeWidth="3" strokeLinecap="round" opacity={0.9 - k * 0.25} className="lp-ring" style={{ animationDelay: `${k * 0.25}s` }} />)}
+      </svg>
+      <span className="absolute right-4 top-1/2 -translate-y-1/2 rounded-2xl rounded-bl-sm bg-white px-3.5 py-2.5 text-[12.5px] font-semibold leading-snug text-ink shadow-lift">“Yeh saal ka 36% hai.”<span className="mt-0.5 block text-[10px] font-semibold uppercase tracking-[0.08em] text-azure">Only you hear this</span></span>
+      <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 text-[12px] font-bold tracking-[0.08em] text-haldi"><span className="lp-rec h-2 w-2 rounded-full bg-haldi" />HEARD</span>
     </div>
   );
 }
@@ -612,6 +646,24 @@ function Idea() {
           </Reveal>
         ))}
       </div>
+      <Reveal delay={80} className="mt-8">
+        <p className="label mb-3 text-azure">Why it is easy for everyone</p>
+        <ul className="grid gap-3 min-[600px]:grid-cols-2 lg:grid-cols-5" aria-label="What makes Birbal different">
+          {[
+            [Smartphone, "No app to install", "Open it in the browser on any phone and talk."],
+            [Headphones, "No extra screen", "The whisper is in your earbud. Keep your eyes on the person."],
+            [Globe, "For everyone", "Hindi, Hinglish, English and Bengali. No login."],
+            [Calculator, "Real numbers only", "Our code does the maths and shows it. The AI never invents a figure."],
+            [Lock, "No audio saved", "Nothing is recorded on our server. Only terms and payments."],
+          ].map(([Icon, t, d]) => (
+            <li key={t} className="rounded-2xl border border-rule bg-white p-4 shadow-float transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
+              <span className="grid h-10 w-10 place-items-center rounded-xl bg-azure/10 text-azure"><Icon size={19} aria-hidden="true" /></span>
+              <p className="mt-3 text-[15px] font-bold leading-tight text-ink">{t}</p>
+              <p className="mt-1 text-[13px] leading-snug text-ink-soft">{d}</p>
+            </li>
+          ))}
+        </ul>
+      </Reveal>
       <Reveal delay={120} className="mt-8">
         <div className="relative overflow-hidden rounded-3xl border border-rule bg-gradient-to-r from-azure/[0.08] via-white to-sindoor/[0.08] p-6 text-center lg:p-9">
           <p className="poster mx-auto max-w-[30ch] text-[clamp(24px,3.2vw,40px)]">Be heard. Be checked. <span className="text-sindoor">Be fair.</span></p>
