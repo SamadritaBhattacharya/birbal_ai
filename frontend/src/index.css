@@ -429,3 +429,14 @@ html.app-dark .hover\:bg-mist:hover,
 html.app-dark .group:hover .group-hover\:bg-mist,
 html.app-dark .focus-visible\:bg-mist:focus-visible { background-color: #333743; }
 html.app-dark .hover\:bg-mist:hover, html.app-dark .group:hover .group-hover\:bg-mist { color: #F2F3F7; }
+
+/* Loader, take two: big earbuds turning in perspective with cards orbiting them. */
+.lp-world { perspective: 1500px; transform-style: preserve-3d; --R: min(38vw, 430px); }
+.lp-bigbuds { height: min(66vh, 600px); width: min(96vw, 760px); transform: translate(-50%, -50%); transform-style: preserve-3d; }
+.lp-orbit { position: absolute; left: 0; top: 0; transform-style: preserve-3d; animation: lp-orbit 26s linear infinite; transform: rotateX(-9deg); }
+.lp-orbit-slot { position: absolute; left: 0; top: 0; transform-style: preserve-3d; transform: rotateY(var(--a)) translateZ(var(--R)); }
+.lp-orbit-card { position: absolute; left: -100px; top: -30px; animation: lp-unspin 26s linear infinite; }
+@keyframes lp-orbit { from { transform: rotateX(-9deg) rotateY(0deg); } to { transform: rotateX(-9deg) rotateY(360deg); } }
+@keyframes lp-unspin { from { transform: rotateY(calc(var(--a) * -1)) rotateX(9deg); } to { transform: rotateY(calc(var(--a) * -1 - 360deg)) rotateX(9deg); } }
+.lp-bigbuds .lp-turn-a, .lp-bigbuds .lp-turn-b { filter: drop-shadow(0 40px 30px rgba(20,24,43,.28)); }
+@media (prefers-reduced-motion: reduce) { .lp-orbit, .lp-orbit-card { animation: none; } }

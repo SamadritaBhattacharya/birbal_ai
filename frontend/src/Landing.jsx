@@ -1234,15 +1234,20 @@ function LoaderBud({ className = "" }) {
         <linearGradient id="lbStem" x1="0" x2="1"><stop offset="0" stopColor="#C9D0E4" /><stop offset=".35" stopColor="#FFFFFF" /><stop offset="1" stopColor="#B4BDD8" /></linearGradient>
         <radialGradient id="lbTip" cx="40%" cy="35%" r="75%"><stop offset="0" stopColor="#D9DEEE" /><stop offset="1" stopColor="#7F8BB0" /></radialGradient>
         <radialGradient id="lbGlow"><stop offset="0" stopColor="#3DDC97" /><stop offset="1" stopColor="#3DDC97" stopOpacity="0" /></radialGradient>
+        <linearGradient id="lbShade" x1=".15" y1=".1" x2=".9" y2="1"><stop offset=".35" stopColor="#5F6C9E" stopOpacity="0" /><stop offset="1" stopColor="#5F6C9E" stopOpacity=".38" /></linearGradient>
         <filter id="lbBlur"><feGaussianBlur stdDeviation="4" /></filter>
       </defs>
       <ellipse cx="86" cy="218" rx="30" ry="6" fill="#14182B" opacity=".28" filter="url(#lbBlur)" />
       <rect x="72" y="96" width="30" height="116" rx="15" fill="url(#lbStem)" />
       <rect x="82" y="120" width="4" height="46" rx="2" fill="#2B3350" opacity=".85" />
       <path d="M44 72 C42 38 70 20 100 26 C130 32 140 66 124 96 C112 118 88 124 68 116 C52 109 45 92 44 72 Z" fill="url(#lbShell)" />
+      <ellipse cx="88" cy="120" rx="24" ry="7" fill="#7C88B0" opacity=".4" filter="url(#lbBlur)" />
+      <path d="M44 72 C42 38 70 20 100 26 C130 32 140 66 124 96 C112 118 88 124 68 116 C52 109 45 92 44 72 Z" fill="url(#lbShade)" />
+      <path d="M44 72 C42 38 70 20 100 26 C130 32 140 66 124 96 C112 118 88 124 68 116 C52 109 45 92 44 72 Z" fill="none" stroke="#fff" strokeOpacity=".85" strokeWidth="1.2" />
+      <path d="M120 40 C136 62 130 90 112 108" fill="none" stroke="#fff" strokeOpacity=".55" strokeWidth="2.4" strokeLinecap="round" />
       <path d="M62 44 C74 32 98 30 112 40" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" opacity=".95" />
       <ellipse cx="108" cy="58" rx="7" ry="4" fill="#fff" opacity=".7" transform="rotate(-28 108 58)" />
-      <ellipse cx="36" cy="78" rx="18" ry="23" fill="url(#lbTip)" />
+      <ellipse cx="36" cy="78" rx="18" ry="23" fill="url(#lbTip)" /><ellipse cx="36" cy="78" rx="17.4" ry="22.4" fill="none" stroke="#fff" strokeOpacity=".7" strokeWidth="1.2" />
       <ellipse cx="33" cy="78" rx="10" ry="15" fill="#2A3158" />
       {[[30, 70], [35, 76], [30, 82], [36, 88], [31, 63], [36, 69], [31, 76], [36, 82]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="1.5" fill="#6D79A8" />)}
       <circle cx="112" cy="92" r="9" fill="url(#lbGlow)" /><circle cx="112" cy="92" r="3.2" fill="#16825A" />
@@ -1254,9 +1259,35 @@ function LoaderBud({ className = "" }) {
 function Loader({ dark, onDone }) {
   const [pct, setPct] = useState(0);
   const [out, setOut] = useState(false);
+  const cardEls = useRef([]);
+  // The cards circle the earbuds: ahead of the canvas (z 20) on the near side, behind it (z 5) on the far side.
+  useEffect(() => {
+    const still = reducedMotion();
+    const t0 = performance.now();
+    const place = () => {
+      const w = window.innerWidth;
+      const rx = Math.min(w * 0.4, 470), ry = Math.min(window.innerHeight * 0.07, 60);
+      const base = still ? 0.4 : ((performance.now() - t0) / 1000) * (Math.PI * 2 / 24);
+      cardEls.current.forEach((el, i) => {
+        if (!el) return;
+        const th = base + (i * Math.PI * 2) / cardEls.current.length;
+        const front = (Math.cos(th) + 1) / 2; // 1 = nearest
+        const x = Math.sin(th) * rx, y = Math.cos(th) * ry;
+        const sc = 0.72 + 0.34 * front;
+        el.style.transform = `translate(-50%,-50%) translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${sc.toFixed(3)})`;
+        el.style.opacity = String((0.35 + 0.65 * front).toFixed(2));
+        el.style.zIndex = Math.cos(th) > 0 ? "20" : "5";
+        el.style.filter = front < 0.5 ? `blur(${((0.5 - front) * 2.4).toFixed(1)}px)` : "none";
+      });
+    };
+    place();
+    if (still) return undefined;
+    const iv = setInterval(place, 24);
+    return () => clearInterval(iv);
+  }, []);
   useEffect(() => {
     const quick = reducedMotion();
-    const dur = quick ? 500 : 2400;
+    const dur = quick ? 500 : 4200;
     let ready = false, iv = 0, timer = 0;
     const fonts = document.fonts?.ready ?? Promise.resolve();
     const loaded = document.readyState === "complete" ? Promise.resolve() : new Promise((res) => window.addEventListener("load", res, { once: true }));
@@ -1273,32 +1304,54 @@ function Loader({ dark, onDone }) {
     iv = setInterval(tick, 33); // a timer, not rAF: the 3D scene under the loader can starve animation frames
     return () => { clearInterval(iv); clearTimeout(timer); clearTimeout(cap); };
   }, [onDone]);
+  const CARDS = [
+    [Calculator, "Try the maths", "36% a year"],
+    [Languages, "Auto language", "Hindi · বাংলা · English"],
+    [Smartphone, "No app", "just open the page"],
+    [Headphones, "Only you hear", "a whisper in your ear"],
+    [Lock, "No audio saved", "on our server"],
+  ];
   return (
-    <div role="status" aria-label="Loading Birbal" className={cn("lp-loader fixed inset-0 z-[100] grid place-items-center overflow-hidden", dark ? "dark bg-[#070A14] text-[#EEF1FA]" : "bg-[#F5F7FB] text-ink", out && "is-out")}>
-      <div aria-hidden="true" className="absolute inset-0 [background-image:radial-gradient(46%_40%_at_14%_8%,rgba(51,88,244,.16),transparent_70%),radial-gradient(40%_36%_at_88%_12%,rgba(201,60,55,.12),transparent_70%),radial-gradient(50%_40%_at_50%_100%,rgba(51,88,244,.10),transparent_70%)]" />
-      <div aria-hidden="true" className="absolute inset-0 opacity-60 [background-image:linear-gradient(rgba(120,130,170,.10)_1px,transparent_1px),linear-gradient(90deg,rgba(120,130,170,.10)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(60%_55%_at_50%_45%,#000,transparent)]" />
-      <div className="lp-load-core relative flex flex-col items-center">
-        <div className="relative grid h-[min(78vw,340px)] w-[min(78vw,340px)] place-items-center">
-          {/* ripples that keep leaving the centre */}
-          {[0, 0.9, 1.8].map((d) => <span key={d} className="lp-load-ring absolute inset-[22%] rounded-full border border-azure/40" style={{ animationDelay: `${d}s` }} />)}
-          {/* the rings fill in from the middle out as the page loads: each one darkens, the last is traced by an arc */}
-          <svg aria-hidden="true" viewBox="0 0 320 320" className="absolute inset-0 h-full w-full overflow-visible">
-            {[0, 1, 2, 3, 4].map((i) => {
-              const k = Math.max(0, Math.min(1, (pct / 100) * 5 - i));
-              const from = dark ? [66, 82, 150] : [165, 181, 255], to = dark ? [168, 186, 255] : [24, 44, 170];
-              const c = from.map((v, n) => Math.round(v + (to[n] - v) * k));
-              return <circle key={i} cx="160" cy="160" r={62 + i * 21} fill="none" stroke={`rgb(${c})`} strokeWidth={1.4 + k * 1.6} opacity={0.35 + 0.65 * k} />;
-            })}
-            <circle cx="160" cy="160" r="160" fill="none" stroke={dark ? "#A8BAFF" : "#14182B"} strokeWidth="3" strokeLinecap="round" pathLength="100" strokeDasharray={`${pct} 100`} transform="rotate(-90 160 160)" />
-          </svg>
-          <span className="absolute inset-[22%] rounded-full bg-gradient-to-b from-white via-[#E9EEFC] to-[#C3CEF0] shadow-[0_30px_70px_-22px_rgba(51,88,244,.55),inset_0_2px_0_#fff] dark:from-[#26305E] dark:via-[#171E42] dark:to-[#0C1128] dark:shadow-[0_0_80px_-10px_rgba(80,110,255,.6),inset_0_2px_0_rgba(255,255,255,.12)]" />
-          <div aria-hidden="true" className="lp-stage3d relative flex w-[62%] items-end justify-center">
-            <LoaderBud className="lp-turn-a relative -mr-[6%] w-[48%]" />
-            <LoaderBud className="lp-turn-b relative -ml-[6%] w-[48%] [scale:-1_1]" />
+    <div role="status" aria-label="Loading Birbal" className={cn("lp-loader fixed inset-0 z-[100] overflow-hidden", dark ? "dark bg-[#15161A] text-[#EDEEF2]" : "bg-[#E8EAEF] text-ink", out && "is-out")}>
+      <div aria-hidden="true" className="absolute inset-0 dark:hidden [background-image:radial-gradient(60%_55%_at_50%_46%,#F7F8FB,transparent_75%)]" />
+      <div aria-hidden="true" className="absolute inset-0 hidden dark:block [background-image:radial-gradient(60%_55%_at_50%_46%,#2A2C33,transparent_75%)]" />
+      <div className="lp-load-core absolute inset-0">
+        {/* the stage: real 3D earbuds in the middle, cards orbiting them (behind, then in front) */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 bottom-[20vh] z-10">
+          <div className="lp-world absolute left-1/2 top-1/2 h-0 w-0">
+            <div className="absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2 opacity-30">
+              {[0, 1.1, 2.2].map((d) => <span key={d} className="lp-load-ring absolute left-1/2 top-1/2 -ml-[130px] -mt-[130px] block h-[260px] w-[260px] rounded-full border border-azure/60" style={{ animationDelay: `${d}s` }} />)}
+            </div>
+            <div className="lp-bigbuds absolute left-1/2 top-0 flex items-center justify-center">
+              <LoaderBud className="lp-turn-a relative -mr-[2%] h-full w-auto" />
+              <LoaderBud className="lp-turn-b relative -ml-[2%] h-full w-auto [scale:-1_1]" />
+            </div>
           </div>
         </div>
-        <div className="mt-5 leading-none"><Wordmark className="text-[36px]" /></div>
-        <p className="mt-3 flex h-5 items-center gap-2 text-[14px] font-semibold text-ink-soft" key={Math.floor(pct / 26)}><span className="lp-pop inline-block">{GREET[Math.min(3, Math.floor(pct / 26))]}</span><span className="tabular-nums text-ink">{pct}%</span></p>
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 bottom-[20vh]">
+          {CARDS.map(([Icon, title, sub], i) => (
+            <div key={title} ref={(el) => { cardEls.current[i] = el; }} className="absolute left-1/2 top-1/2 will-change-transform" style={{ opacity: 0 }}>
+              <div className="flex w-[184px] items-center gap-3 rounded-[20px] border border-white/70 bg-white/85 px-3.5 py-3 text-ink shadow-[0_24px_50px_-24px_rgba(20,24,43,.45)] backdrop-blur dark:border-white/10 dark:bg-[#23252C]/85 dark:text-[#EDEEF2]">
+                <span className="grid h-9 w-9 flex-none place-items-center rounded-full bg-ink text-white dark:bg-[#EDEEF2] dark:text-[#15161A]"><Icon className="h-[17px] w-[17px]" strokeWidth={1.8} /></span>
+                <span className="grid min-w-0 text-left leading-tight"><b className="text-[13px] font-semibold">{title}</b><small className="truncate text-[11px] text-ink-soft dark:text-white/60">{sub}</small></span>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="absolute inset-x-0 bottom-[6vh] flex flex-col items-center px-6">
+          <div className="leading-none"><Wordmark className="text-[34px]" /></div>
+          <p className="mb-4 mt-2 text-[12px] font-semibold uppercase tracking-[0.2em] text-ink-soft dark:text-white/55" key={Math.floor(pct / 26)}><span className="lp-pop inline-block">{GREET[Math.min(3, Math.floor(pct / 26))]}</span></p>
+          {/* a pill slider that fills as the page loads */}
+          <div className="relative h-[52px] w-[min(82vw,330px)] rounded-full bg-black/[0.07] p-1.5 shadow-[inset_0_2px_6px_rgba(20,24,43,.12)] dark:bg-white/[0.08]">
+            <div className="absolute inset-y-1.5 left-1.5 rounded-full bg-white shadow-[0_6px_16px_-6px_rgba(20,24,43,.4)] dark:bg-[#EDEEF2]" style={{ width: `calc(52px + (100% - 64px) * ${pct / 100})` }}>
+              <span className="absolute inset-y-0 left-0 grid w-10 place-items-center text-ink dark:text-[#15161A]"><Ear className="h-[18px] w-[18px]" strokeWidth={1.8} /></span>
+            </div>
+            <span className="absolute inset-0 grid place-items-center text-[12px] font-semibold uppercase tracking-[0.16em] text-ink-soft dark:text-white/60">
+              <span className={pct > 60 ? "opacity-0" : ""}>Opening ear</span>
+            </span>
+            <span className="absolute inset-y-0 right-5 grid place-items-center text-[13px] font-semibold tabular-nums text-ink dark:text-white">{pct}%</span>
+          </div>
+        </div>
       </div>
     </div>
   );
