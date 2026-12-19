@@ -440,3 +440,38 @@ html.app-dark .hover\:bg-mist:hover, html.app-dark .group:hover .group-hover\:bg
 @keyframes lp-unspin { from { transform: rotateY(calc(var(--a) * -1)) rotateX(9deg); } to { transform: rotateY(calc(var(--a) * -1 - 360deg)) rotateX(9deg); } }
 .lp-bigbuds .lp-turn-a, .lp-bigbuds .lp-turn-b { filter: drop-shadow(0 40px 30px rgba(20,24,43,.28)); }
 @media (prefers-reduced-motion: reduce) { .lp-orbit, .lp-orbit-card { animation: none; } }
+
+/* Hero only, in dark: neutral graphite (lighter than the page), no blue wash, a big checker pattern.
+   Below the hero the page keeps its own dark; the hero fades into it at the bottom. */
+html.lp-dark-html:not(.app-dark) #hero {
+  background:
+    radial-gradient(42% 46% at 78% 30%, rgba(90, 120, 255, .10), transparent 72%),
+    radial-gradient(34% 36% at 8% 4%, rgba(90, 120, 255, .06), transparent 70%),
+    linear-gradient(180deg, #2B2D33 0%, #2B2D33 78%, #070A14 100%);
+}
+html.lp-dark-html:not(.app-dark) #hero .lp-grid-bg {
+  background-image: conic-gradient(rgba(255,255,255,.05) 25%, transparent 0 50%, rgba(255,255,255,.05) 0 75%, transparent 0);
+  background-size: 132px 132px;
+  -webkit-mask-image: radial-gradient(70% 75% at 50% 42%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(70% 75% at 50% 42%, #000 35%, transparent 100%);
+}
+html.lp-dark-html:not(.app-dark) #hero .bg-card, html.lp-dark-html:not(.app-dark) #hero .bg-white { background-color: #383B42; }
+html.lp-dark-html:not(.app-dark) #hero [class*="bg-card/"] { background-color: rgba(56, 59, 66, .9); }
+html.lp-dark-html:not(.app-dark) #hero .bg-mist { background-color: #43464E; }
+html.lp-dark-html:not(.app-dark) #hero .bg-ink { background-color: #1E1F23; }
+html.lp-dark-html:not(.app-dark) #hero .text-ink-soft { color: #B6BAC4; }
+html.lp-dark-html:not(.app-dark) #hero .text-azure { color: #AEBBFF; }
+
+/* Dark app: hover fills that used light colours (Demo cards and similar) stay dark. */
+html.app-dark .hover\:bg-white:hover { background-color: #333743; }
+html.app-dark .hover\:bg-paper:hover { background-color: #2B2E36; }
+html.app-dark .hover\:bg-card:hover { background-color: #333743; }
+
+/* The laptop and phone mock-ups inside the hero stay the light app in dark mode. */
+html.lp-dark-html:not(.app-dark) #hero .keep-light .bg-card,
+html.lp-dark-html:not(.app-dark) #hero .keep-light .bg-white { background-color: #fff; }
+html.lp-dark-html:not(.app-dark) #hero .keep-light [class*="bg-card/"] { background-color: rgba(255, 255, 255, .9); }
+html.lp-dark-html:not(.app-dark) #hero .keep-light .bg-mist { background-color: #EEF1FA; }
+html.lp-dark-html:not(.app-dark) #hero .keep-light .bg-ink { background-color: #14182B; }
+html.lp-dark-html:not(.app-dark) #hero .keep-light .text-ink-soft { color: #5B6280; }
+html.lp-dark-html:not(.app-dark) #hero .keep-light .text-azure { color: #3358F4; }

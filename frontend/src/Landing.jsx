@@ -190,7 +190,7 @@ function HeroStage({ ready }) {
   );
   return (
     <div className="absolute inset-0">
-      <div aria-hidden="true" className="lp-orb-in absolute bottom-[4%] left-1/2 aspect-square h-[76%] -translate-x-1/2 rounded-full bg-gradient-to-b from-white via-[#EEF6F7] to-[#D5DBEE] shadow-[0_50px_110px_-44px_rgba(20,24,43,.28),inset_0_2px_0_#fff] dark:from-[#232C55] dark:via-[#161C3D] dark:to-[#0C1128] dark:shadow-[0_0_140px_-20px_rgba(80,110,255,.5),inset_0_2px_0_rgba(255,255,255,.12)]" />
+      <div aria-hidden="true" className="lp-orb-in absolute bottom-[4%] left-1/2 aspect-square h-[76%] -translate-x-1/2 rounded-full bg-gradient-to-b from-white via-[#EEF6F7] to-[#D5DBEE] shadow-[0_50px_110px_-44px_rgba(20,24,43,.28),inset_0_2px_0_#fff] dark:from-[#3A3D45] dark:via-[#2E3036] dark:to-[#24262B] dark:shadow-[0_40px_90px_-30px_rgba(0,0,0,.55),inset_0_2px_0_rgba(255,255,255,.10)]" />
       <div role="img" aria-label="A pair of white wireless earbuds floating in front of soft rings. Drag to turn them." className="absolute inset-0">
         {flat || !ready ? still : <Suspense fallback={still}><EarbudScene className="h-full w-full" onFail={fail} /></Suspense>}
         {!flat && ready && <p className="pointer-events-none absolute bottom-[3%] left-1/2 m-0 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-white/70 px-3 py-1 text-[11px] font-semibold tracking-wide text-ink-soft shadow-edge backdrop-blur dark:bg-white/10 dark:text-white/70"><MoveHorizontal className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />Drag to turn</p>}
@@ -342,7 +342,7 @@ function Hero({ ready }) {
     <section id="hero" ref={heroRef} className="relative overflow-hidden pt-[76px] lg:pt-[84px]">
       <GridBackground />
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 dark:hidden [background:radial-gradient(52%_46%_at_88%_6%,rgba(247,198,91,.16),transparent_70%),radial-gradient(46%_44%_at_6%_2%,rgba(201,60,55,.06),transparent_70%),linear-gradient(180deg,#F8F9FC,#F3F5F9_70%,#F5F7FB)]" />
-      <Spotlight className="inset-0 hidden dark:block" />
+      <Spotlight className="inset-0 hidden" />
       <div className="relative mx-auto grid max-w-[1360px] gap-5 px-5 lg:h-[clamp(560px,calc(100svh-92px),880px)] lg:grid-cols-12 lg:grid-rows-[minmax(0,1fr)_auto] lg:gap-x-6 lg:px-8">
         {/* row one is a flex row: the headline column, then the earbuds with the cards floating on them */}
         <div className="flex flex-col gap-5 lg:col-span-12 lg:row-start-1 lg:min-h-0 lg:flex-row lg:items-stretch lg:gap-0">
@@ -352,7 +352,7 @@ function Hero({ ready }) {
             <span className="lp-rec h-2 w-2 rounded-full bg-sindoor" />The fear of being heard keeps a deal honest
           </div>
           <h1 className="poster mt-5 max-w-[11ch] text-[clamp(42px,11vw,64px)] font-normal leading-[1] tracking-[-0.05em] text-ink lg:mt-[clamp(14px,3vh,30px)] lg:max-w-[12ch] lg:text-[clamp(42px,min(5vw,8.2vh),88px)]">
-            <span className="lp-mask [text-wrap:balance]"><span>A whisper in your ear before <span className="bg-gradient-to-b from-[#3A4573] to-[#7C8DD0] bg-clip-text text-transparent">you say </span><FlipWords words={["haan", "yes", "हाँ", "হ্যাঁ"]} className="bg-gradient-to-r from-azure to-sindoor bg-clip-text text-transparent" /><span className="text-[#7C8DD0]">.</span></span></span>
+            <span className="lp-mask [text-wrap:balance]"><span>A whisper in your ear before <span className="bg-gradient-to-b from-[#3A4573] to-[#7C8DD0] dark:from-[#A7ABB8] dark:to-[#E4E6EC] bg-clip-text text-transparent">you say </span><FlipWords words={["haan", "yes", "हाँ", "হ্যাঁ"]} className="bg-gradient-to-r from-azure to-sindoor bg-clip-text text-transparent" /><span className="text-[#7C8DD0]">.</span></span></span>
           </h1>
           <p className="mt-4 max-w-[27rem] text-[clamp(15px,1.3vw,18px)] leading-relaxed text-ink-soft lg:mt-[clamp(10px,2.4vh,22px)] [@media(max-height:720px)]:hidden">
             Birbal hears your loan deal in the language you speak and <strong className="font-semibold text-ink">whispers the real cost into your earbuds</strong>, before you say yes.
