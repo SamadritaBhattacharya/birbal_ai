@@ -1,6 +1,7 @@
 services:
   app:
     build: .
+    restart: unless-stopped   # comes back by itself after Docker or the computer restarts
     ports:
       - "3000:3000"
     environment:
