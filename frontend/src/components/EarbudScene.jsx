@@ -101,7 +101,7 @@ export default function EarbudScene({ className = "", onFail }) {
       glow: new MeshBasicMaterial({ color: IDLE, toneMapped: false }),
     };
 
-    const pair = new Group(); pair.scale.setScalar(1.32); scene.add(pair);
+    const pair = new Group(); pair.scale.setScalar(1.6); scene.add(pair);
     const right = makeBud(mats);
     right.position.set(1.05, 0.05, 0); right.rotation.set(0, -0.4, -0.14);
     const left = makeBud(mats);
@@ -120,7 +120,7 @@ export default function EarbudScene({ className = "", onFail }) {
 
     // Quiet concentric rings behind the pair; a whisper lights them up from the middle outward.
     const halos = [];
-    [2.5, 3.1, 3.7, 4.3].forEach((r, i) => {
+    [2.7, 3.3, 3.9, 4.5].forEach((r, i) => {
       const m = new Mesh(new RingGeometry(r - 0.008, r + 0.008, 160), new MeshBasicMaterial({ color: "#3358F4", transparent: true, opacity: 0.2, depthWrite: false, toneMapped: false }));
       m.position.z = -1.5; scene.add(m); halos.push({ m, i });
     });

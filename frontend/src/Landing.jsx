@@ -183,7 +183,7 @@ function HeroStage() {
     <div className="grid h-full place-items-center"><Earbud className="lp-float w-[46%] drop-shadow-[0_28px_26px_rgba(20,24,43,.32)]" /></div>
   );
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-[640px]">
+    <div className="relative mx-auto aspect-square w-full max-w-[640px] lg:max-w-[min(640px,max(300px,calc(100svh-230px)))]">
       <div aria-hidden="true" className="absolute inset-[16%] rounded-full bg-gradient-to-br from-azure/20 via-white/0 to-sindoor/15 blur-3xl" />
       <div aria-hidden="true" className="absolute bottom-[12%] left-1/2 h-[5%] w-[46%] -translate-x-1/2 rounded-[50%] bg-ink/20 blur-xl" />
       <div role="img" aria-label="A pair of sleek wireless earbuds floating in front of soft rings. Drag to turn them." className="absolute inset-0">
@@ -217,23 +217,23 @@ function Hero() {
     ["lock", "No audio saved", "Terms and payments only."],
   ];
   return (
-    <section id="hero" className="relative overflow-hidden pt-[88px] lg:pt-[104px]">
+    <section id="hero" className="relative overflow-hidden pt-[88px] lg:pt-[clamp(64px,8vh,88px)]">
       <GridBackground />
       <Spotlight className="inset-0" />
-      <div className="relative mx-auto grid max-w-[1360px] items-center gap-6 px-5 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:px-10">
+      <div className="relative mx-auto grid max-w-[1360px] items-center gap-6 px-5 lg:grid-cols-[1.12fr_1fr] lg:gap-[clamp(16px,3vw,40px)] lg:px-10">
         <div className="text-center lg:text-left">
           <Badge className="lp-pop py-1.5 pl-2 pr-4">
             <span className="rounded-full bg-azure px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.06em] text-white">New</span>
             India runs on voice
           </Badge>
-          <h1 className="poster mt-6 text-[clamp(42px,6.2vw,92px)] font-semibold text-ink">
+          <h1 className="poster mt-6 text-[clamp(40px,10.5vw,64px)] font-semibold text-ink lg:mt-[clamp(10px,2.4vh,24px)] lg:text-[clamp(34px,min(4.9vw,8vh),84px)]">
             A whisper in your ear before you say{" "}
             <FlipWords words={["haan", "yes", "हाँ", "হ্যাঁ"]} className="bg-gradient-to-r from-azure to-sindoor bg-clip-text text-transparent" />.
           </h1>
-          <p className="mx-auto mt-6 max-w-[38rem] text-[clamp(17px,1.5vw,21px)] leading-relaxed text-ink-soft lg:mx-0">
+          <p className="mx-auto mt-6 max-w-[38rem] text-[clamp(16px,1.5vw,21px)] leading-relaxed lg:mt-[clamp(10px,2.4vh,24px)] lg:text-[clamp(15px,min(1.5vw,2.3vh),21px)] text-ink-soft lg:mx-0">
             Crores of Indians borrow on a spoken promise and nobody tells them what it really costs. Birbal hears the deal in the language you speak and <strong className="font-semibold text-ink">whispers the real cost into your earbuds</strong>.
           </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-4 lg:justify-start">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-4 lg:mt-[clamp(14px,3.4vh,32px)] lg:justify-start">
             <MovingButton large>Try Birbal</MovingButton>
             <ButtonLink href="#idea" variant="ghost" size="lg" className="!px-5">
               Why it works <ArrowRight size={18} className="rotate-90 transition-transform group-hover:translate-y-0.5" aria-hidden="true" />
@@ -243,7 +243,7 @@ function Hero() {
         <HeroStage />
       </div>
 
-      <ul className="relative mx-auto mt-6 grid max-w-[1100px] gap-3 px-5 text-left min-[600px]:grid-cols-2 lg:mt-2 lg:grid-cols-4 lg:px-10" aria-label="Features">
+      <ul className="relative mx-auto mt-10 grid max-w-[1360px] gap-3 px-5 text-left min-[600px]:grid-cols-2 lg:mt-0 lg:grid-cols-4 lg:gap-4 lg:px-10" aria-label="Features">
         {buds.map(([kind, title, line], i) => (
           <li key={title}>
             <Reveal delay={i * 110} className="h-full">
@@ -256,7 +256,7 @@ function Hero() {
         ))}
       </ul>
 
-      <ContainerScroll className="mt-14 px-5 lg:mt-16 lg:px-10">
+      <ContainerScroll className="mt-10 px-5 lg:mt-8 lg:px-10">
         <Showcase />
       </ContainerScroll>
 
@@ -428,12 +428,18 @@ function Idea() {
     <section id="idea" className="relative mx-auto max-w-[1360px] px-5 py-12 lg:px-10 lg:py-20">
       <Reveal>
         <Eyebrow n="00">The idea</Eyebrow>
-        <h2 className="poster max-w-[22ch] text-[clamp(34px,5vw,68px)]">
-          We behave when we might be <span className="text-ink-soft">caught</span>. Birbal brings that to <span className="text-sindoor">the borrower’s side</span>.
+        <h2 className="poster max-w-[18ch] text-[clamp(36px,5.4vw,72px)]">
+          A promise sounds different when{" "}
+          <span className="bg-gradient-to-r from-azure to-sindoor bg-clip-text text-transparent">someone is listening</span>.
         </h2>
-        <p className="mt-5 max-w-[44rem] text-[17px] leading-relaxed text-ink-soft">
-          A scam needs a quiet corner. Cameras and traffic police do not catch everyone. They work because everyone knows they might. Birbal puts that fear in the one place it has never been: a spoken loan.
+        <p className="mt-5 max-w-[46rem] text-[17px] leading-relaxed text-ink-soft lg:text-[19px]">
+          Nobody lies to a camera they can see. It does not catch everyone; the thought of being caught keeps everyone careful. Birbal puts that thought into a spoken loan, where it has never been, so both people say real numbers.
         </p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <span className="inline-flex items-center gap-2 rounded-full border border-rule bg-white px-4 py-2 text-[14px] font-semibold shadow-edge"><Ear size={16} className="text-azure" aria-hidden="true" />Borrower: hears the real cost</span>
+          <span className="inline-flex items-center gap-2 rounded-full border border-rule bg-white px-4 py-2 text-[14px] font-semibold shadow-edge"><Scale size={16} className="text-sindoor" aria-hidden="true" />Lender: knows it was heard and can be checked</span>
+          <span className="inline-flex items-center gap-2 rounded-full border border-rule bg-white px-4 py-2 text-[14px] font-semibold shadow-edge"><ShieldCheck size={16} className="text-bank" aria-hidden="true" />Both: one fair record</span>
+        </div>
       </Reveal>
       <div className="mt-10 grid gap-5 lg:grid-cols-3">
         {cards.map(([kind, title, text, dark], i) => (
