@@ -180,20 +180,135 @@ function HeroStage() {
   const [flat, setFlat] = useState(false);
   const fail = useCallback(() => setFlat(true), []);
   const still = (
-    <div className="grid h-full place-items-center"><Earbud className="lp-float w-[46%] drop-shadow-[0_28px_26px_rgba(20,24,43,.32)]" /></div>
+    <div className="grid h-full place-items-center"><Earbud className="lp-float h-[70%] drop-shadow-[0_28px_26px_rgba(20,24,43,.25)]" /></div>
   );
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-[640px] lg:max-w-[min(640px,max(300px,calc(100svh-230px)))]">
-      <div aria-hidden="true" className="absolute inset-[16%] rounded-full bg-gradient-to-br from-azure/20 via-white/0 to-sindoor/15 blur-3xl" />
-      <div aria-hidden="true" className="absolute bottom-[12%] left-1/2 h-[5%] w-[46%] -translate-x-1/2 rounded-[50%] bg-ink/20 blur-xl" />
-      <div role="img" aria-label="A pair of sleek wireless earbuds floating in front of soft rings. Drag to turn them." className="absolute inset-0">
+    <div className="absolute inset-0">
+      <div aria-hidden="true" className="lp-orb-in absolute bottom-[4%] left-1/2 aspect-square h-[76%] -translate-x-1/2 rounded-full bg-gradient-to-b from-[#F6F8FD] via-[#DDE4F8] to-[#B9C6EE] shadow-[0_50px_120px_-40px_rgba(51,88,244,.45),inset_0_2px_0_#fff]" />
+      <div role="img" aria-label="A pair of white wireless earbuds floating in front of soft rings. Drag to turn them." className="absolute inset-0">
         {flat ? still : <Suspense fallback={still}><EarbudScene className="h-full w-full" onFail={fail} /></Suspense>}
       </div>
-      <Chip icon={Ear} className="lp-float pointer-events-none absolute left-[-2%] top-[12%] hidden lg:inline-flex" style={{ "--r": "0deg" }}>“Yeh saal ka 36% hai.”</Chip>
-      <Chip icon={Headphones} tone="ink" className="lp-float pointer-events-none absolute bottom-[10%] right-[-2%] hidden lg:inline-flex" style={{ animationDelay: "-2.4s" }}>Only you hear this</Chip>
-      <span className="pointer-events-none absolute bottom-[2%] left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-rule bg-white/80 px-3 py-1 text-[12px] font-semibold text-ink-soft backdrop-blur">
-        <Rotate3d size={14} aria-hidden="true" />Drag to turn
-      </span>
+    </div>
+  );
+}
+
+const bento = "relative overflow-hidden rounded-[28px] border border-white/80 shadow-float";
+
+const inr = (n) => `₹${Math.round(n).toLocaleString("en-IN")}`;
+const BANK_RATE = 7; // a year; the Kisan Credit Card rate, the same reference the app's calculator uses
+
+/** "Try the maths": a worked example with its formula shown. It plays once on load, then you can drag it. */
+function HeroMaths() {
+  const [rate, setRate] = useState(1);
+  const touched = useRef(false);
+  useEffect(() => {
+    if (reducedMotion()) { setRate(3); return undefined; }
+    let raf = 0; const t0 = performance.now() + 1100;
+    const tick = (now) => {
+      if (touched.current) return;
+      const k = Math.min(1, Math.max(0, (now - t0) / 1700));
+      setRate(Math.round((1 + 2 * (1 - Math.pow(1 - k, 3))) * 10) / 10);
+      if (k < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+  const principal = 20000, months = 12;
+  const interest = (principal * rate * months) / 100, annual = rate * 12;
+  return (
+    <div className="p-4 lg:p-5">
+      <div className="flex items-center justify-between">
+        <p className="label text-azure">Try the maths</p>
+        <span className="rounded-full bg-white/70 px-2.5 py-1 text-[11px] font-semibold text-ink-soft">Example loan</span>
+      </div>
+      <p className="mt-3 text-[13px] text-ink-soft">{inr(principal)} for {months} months, at <strong className="text-ink">{rate.toFixed(1).replace(".0", "")} rupaye sainkda</strong> a month</p>
+      <input type="range" min="1" max="5" step="0.5" value={rate} aria-label="Interest per hundred rupees, per month"
+        onChange={(e) => { touched.current = true; setRate(+e.target.value); }}
+        className="mt-3 h-2 w-full cursor-pointer accent-azure" />
+      <div className="mt-4 flex items-end gap-2">
+        <p className="poster text-[clamp(40px,min(4.4vw,7.4vh),66px)] font-normal leading-none tracking-[-0.045em] text-sindoor tabular-nums">{annual % 1 ? annual.toFixed(1) : annual}%</p>
+        <p className="pb-1.5 text-[14px] font-semibold text-ink-soft">a year</p>
+      </div>
+      <p className="mt-2 rounded-xl bg-white/70 px-3 py-2 text-[13px] font-semibold tabular-nums text-ink">{inr(principal)} × {rate}% × {months} = <span className="text-sindoor">{inr(interest)}</span> interest</p>
+      <div className="mt-3 space-y-2 text-[12px] font-semibold text-ink-soft">
+        {[["Their rate", annual, "bg-sindoor"], ["Bank (Kisan card)", BANK_RATE, "bg-bank"]].map(([name, v, c]) => (
+          <div key={name} className="flex items-center gap-2"><span className="w-[104px] shrink-0">{name}</span><span className="h-2 flex-1 overflow-hidden rounded-full bg-white/70"><span className={cn("block h-full rounded-full transition-[width] duration-300", c)} style={{ width: `${Math.min(100, (v / 60) * 100)}%` }} /></span><span className="w-9 text-right tabular-nums text-ink">{v % 1 ? v.toFixed(1) : v}%</span></div>
+        ))}
+      </div>
+      <p className="mt-3 text-[11px] leading-snug text-ink-soft [@media(max-height:780px)]:hidden">Birbal’s own code does this sum and shows it. The AI never works out a number.</p>
+    </div>
+  );
+}
+
+const LANG_DEMO = [
+  ["teen rupaye sainkda", "Hinglish"],
+  ["মাসে দুই টাকা সুদ", "বাংলা · Bengali"],
+  ["बीस हज़ार, महीने का तीन रुपये सैकड़ा", "हिन्दी · Hindi"],
+  ["three percent a month", "English"],
+];
+
+/** Auto language detection, shown live: a phrase is "heard" letter by letter, then its language is named. */
+function HeroLang() {
+  const [i, setI] = useState(0);
+  const [n, setN] = useState(reducedMotion() ? 99 : 0);
+  useEffect(() => {
+    if (reducedMotion()) return undefined;
+    let t = 0;
+    const phrase = LANG_DEMO[i][0];
+    const step = () => {
+      setN((c) => {
+        if (c < phrase.length) { t = setTimeout(step, 55); return c + 1; }
+        t = setTimeout(() => { setN(0); setI((k) => (k + 1) % LANG_DEMO.length); }, 1900);
+        return c;
+      });
+    };
+    t = setTimeout(step, 400);
+    return () => clearTimeout(t);
+  }, [i]);
+  const [phrase, name] = LANG_DEMO[i];
+  const done = n >= phrase.length;
+  return (
+    <div className="p-4">
+      <div className="flex items-center justify-between">
+        <p className="label inline-flex items-center gap-1.5 text-azure"><Globe size={13} aria-hidden="true" />Auto language</p>
+        <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-ink-soft"><span className="lp-rec h-1.5 w-1.5 rounded-full bg-sindoor" />live</span>
+      </div>
+      <p className="mt-2 min-h-[26px] text-[17px] font-semibold leading-snug text-ink" aria-live="off">“{phrase.slice(0, n)}<span className="ml-0.5 inline-block h-[1em] w-[2px] translate-y-[2px] bg-azure/70" />”</p>
+      <div className="mt-2 flex flex-wrap items-center gap-1.5">
+        {LANG_DEMO.map(([, l], k) => (
+          <span key={l} className={cn("rounded-full px-2.5 py-1 text-[11px] font-bold transition-colors duration-300", k === i && done ? "bg-azure text-white" : "bg-white/70 text-ink-soft")}>{l.split(" · ")[0]}</span>
+        ))}
+      </div>
+      <p className="mt-2 text-[11px] leading-snug text-ink-soft">{done ? `Heard as ${name}. Replies follow.` : "Listening…"} No picking a language first.</p>
+    </div>
+  );
+}
+
+/** Sets --p (0 to 1) on the hero as it scrolls out, so its layers can drift at different speeds. */
+function useHeroScroll(ref) {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || reducedMotion()) return undefined;
+    let raf = 0;
+    const on = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => { raf = 0; el.style.setProperty("--p", Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.9))).toFixed(3)); });
+    };
+    window.addEventListener("scroll", on, { passive: true });
+    return () => { window.removeEventListener("scroll", on); cancelAnimationFrame(raf); };
+  }, [ref]);
+}
+
+const glass = "rounded-[24px] border border-white/70 bg-white/45 shadow-[0_24px_70px_-24px_rgba(51,88,244,.4),inset_0_1px_0_rgba(255,255,255,.95)] backdrop-blur-2xl";
+
+/** The mini spoken receipt drawn in plain markup (the sample deal from the demos). */
+function MiniReceipt() {
+  return (
+    <div className="mx-auto w-[82%] rounded-2xl border border-rule bg-white p-3.5 shadow-lift">
+      <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.08em] text-ink-soft"><span className="whitespace-nowrap">Rasid v1</span><span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-bank/10 px-2 py-0.5 text-[10px] text-bank"><Check size={11} strokeWidth={3} aria-hidden="true" />Dono ne sign kiya</span></div>
+      {[["Raqam", "₹20,000"], ["Byaaj", "2 rupaye sainkda"], ["Muddat", "10 mahine"]].map(([k, v]) => (
+        <div key={k} className="mt-2 flex items-baseline justify-between border-b border-dashed border-rule pb-1.5 text-[13px]"><span className="text-ink-soft">{k}</span><span className="font-semibold text-ink">{v}</span></div>
+      ))}
     </div>
   );
 }
@@ -210,6 +325,8 @@ function FeatureIcon({ kind }) {
 }
 
 function Hero() {
+  const heroRef = useRef(null);
+  useHeroScroll(heroRef);
   const buds = [
     ["bud", "Private in your earbud", "Only the borrower hears the cost."],
     ["tap", "Double-tap to start", "No phone held up mid-deal."],
@@ -217,33 +334,64 @@ function Hero() {
     ["lock", "No audio saved", "Terms and payments only."],
   ];
   return (
-    <section id="hero" className="relative overflow-hidden pt-[88px] lg:pt-[clamp(64px,8vh,88px)]">
+    <section id="hero" ref={heroRef} className="relative overflow-hidden pt-[76px] lg:pt-[84px]">
       <GridBackground />
       <Spotlight className="inset-0" />
-      <div className="relative mx-auto grid max-w-[1360px] items-center gap-6 px-5 lg:grid-cols-[1.12fr_1fr] lg:gap-[clamp(16px,3vw,40px)] lg:px-10">
-        <div className="text-center lg:text-left">
-          <Badge className="lp-pop py-1.5 pl-2 pr-4">
+      <div className="relative mx-auto grid max-w-[1360px] gap-5 px-5 lg:h-[clamp(560px,calc(100svh-92px),880px)] lg:grid-cols-12 lg:grid-rows-[minmax(0,1fr)_auto] lg:gap-x-6 lg:px-8">
+        {/* the headline, free on the page */}
+        <div className="relative z-10 flex flex-col justify-center lg:col-span-7 lg:row-start-1 lg:pr-6 [transform:translateY(calc(var(--p,0)*-46px))] [opacity:calc(1-var(--p,0)*0.9)]">
+          <Badge className="lp-pop w-fit py-1.5 pl-2 pr-4">
             <span className="rounded-full bg-azure px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.06em] text-white">New</span>
             India runs on voice
           </Badge>
-          <h1 className="poster mt-6 text-[clamp(40px,10.5vw,64px)] font-semibold text-ink lg:mt-[clamp(10px,2.4vh,24px)] lg:text-[clamp(34px,min(4.9vw,8vh),84px)]">
-            A whisper in your ear before you say{" "}
-            <FlipWords words={["haan", "yes", "हाँ", "হ্যাঁ"]} className="bg-gradient-to-r from-azure to-sindoor bg-clip-text text-transparent" />.
+          <h1 className="poster mt-5 max-w-[11ch] text-[clamp(42px,11vw,64px)] font-normal leading-[1] tracking-[-0.05em] text-ink lg:mt-[clamp(14px,3vh,30px)] lg:max-w-[12ch] lg:text-[clamp(44px,min(6vw,9.6vh),104px)]">
+            <span className="lp-mask [text-wrap:balance]"><span>A whisper in your ear before <span className="bg-gradient-to-b from-[#3A4573] to-[#7C8DD0] bg-clip-text text-transparent">you say </span><FlipWords words={["haan", "yes", "हाँ", "হ্যাঁ"]} className="bg-gradient-to-r from-azure to-sindoor bg-clip-text text-transparent" /><span className="text-[#7C8DD0]">.</span></span></span>
           </h1>
-          <p className="mx-auto mt-6 max-w-[38rem] text-[clamp(16px,1.5vw,21px)] leading-relaxed lg:mt-[clamp(10px,2.4vh,24px)] lg:text-[clamp(15px,min(1.5vw,2.3vh),21px)] text-ink-soft lg:mx-0">
-            Crores of Indians borrow on a spoken promise and nobody tells them what it really costs. Birbal hears the deal in the language you speak and <strong className="font-semibold text-ink">whispers the real cost into your earbuds</strong>.
+          <p className="mt-4 max-w-[27rem] text-[clamp(15px,1.3vw,18px)] leading-relaxed text-ink-soft lg:mt-[clamp(10px,2.4vh,22px)] [@media(max-height:720px)]:hidden">
+            Birbal hears your loan deal in the language you speak and <strong className="font-semibold text-ink">whispers the real cost into your earbuds</strong>, before you say yes.
           </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-4 lg:mt-[clamp(14px,3.4vh,32px)] lg:justify-start">
+          <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3 lg:mt-[clamp(12px,3vh,28px)]">
             <MovingButton large>Try Birbal</MovingButton>
-            <ButtonLink href="#idea" variant="ghost" size="lg" className="!px-5">
-              Why it works <ArrowRight size={18} className="rotate-90 transition-transform group-hover:translate-y-0.5" aria-hidden="true" />
-            </ButtonLink>
+            <ButtonLink href="#idea" variant="ghost" size="lg" className="!px-5">Why it works <ArrowRight size={18} className="rotate-90" aria-hidden="true" /></ButtonLink>
           </div>
         </div>
-        <HeroStage />
+
+        {/* the 3D earbuds, behind everything */}
+        <div className="relative z-0 -mx-5 h-[380px] lg:absolute lg:bottom-[72px] lg:left-[30%] lg:right-[24%] lg:top-0 lg:mx-0 lg:h-auto [transform:translateY(calc(var(--p,0)*-26px))]">
+          <HeroStage />
+          <Chip icon={Ear} className="lp-float pointer-events-none absolute left-[6%] top-[12%] hidden lg:inline-flex" style={{ "--r": "0deg" }}>“Yeh saal ka 36% hai.”</Chip>
+          <Chip icon={Headphones} tone="ink" className="lp-float pointer-events-none absolute bottom-[16%] left-[2%] hidden lg:inline-flex" style={{ animationDelay: "-2.4s" }}>Only you hear this</Chip>
+          <span className="pointer-events-none absolute bottom-[9%] left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-rule bg-white/80 px-3 py-1 text-[12px] font-semibold text-ink-soft backdrop-blur"><Rotate3d size={14} aria-hidden="true" />Drag to turn</span>
+        </div>
+
+        {/* glass cards on the right */}
+        <div className="relative z-10 flex flex-col justify-center gap-4 lg:col-span-4 lg:col-start-9 lg:row-start-1 lg:gap-5">
+          <div className="[transform:translateY(calc(var(--p,0)*-70px))]"><div className="lp-card-in" style={{ "--d": "0.55s" }}>
+            <div className={cn(glass, "lp-float")} style={{ animationDelay: "-1s" }}><HeroMaths /></div>
+          </div></div>
+          <div className="[transform:translateY(calc(var(--p,0)*-52px))]"><div className="lp-card-in" style={{ "--d": "0.7s" }}>
+            <div className={cn(glass, "lp-float")} style={{ animationDelay: "-2.2s" }}><HeroLang /></div>
+          </div></div>
+          <div className="[transform:translateY(calc(var(--p,0)*-34px))] [@media(max-height:820px)]:hidden"><div className="lp-card-in" style={{ "--d": "0.9s" }}>
+            <a href={APP} className={cn(glass, "group block p-4 transition-all duration-300 hover:-translate-y-1")}>
+              <div className="flex items-center justify-between gap-2"><p className="text-[15px] font-bold leading-tight">A spoken receipt</p><span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-bank/10 px-2 py-0.5 text-[10px] font-bold text-bank"><Check size={11} strokeWidth={3} aria-hidden="true" />Dono ne sign kiya</span></div>
+              <p className="mt-2 text-[13px] font-semibold tabular-nums text-ink">₹20,000 · 2 rupaye sainkda · 10 mahine</p>
+              <p className="mt-1 text-[12px] leading-snug text-ink-soft">Three taps to confirm. The lender signs on their own phone.</p>
+              <span className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.08em] text-sindoor">See it <ArrowRight size={12} className="transition-transform group-hover:translate-x-1" aria-hidden="true" /></span>
+            </a>
+          </div></div>
+        </div>
+
+        {/* a plain strip, no boxes */}
+        <div className="relative z-10 flex flex-wrap items-center gap-x-10 gap-y-3 border-t border-ink/10 pt-4 pb-1 lg:col-span-12 lg:row-start-2 [opacity:calc(1-var(--p,0)*1.4)]">
+          {[[<CountUp key="a" to={36} suffix="%" />, "a year: what “teen rupaye sainkda” really is"], [<CountUp key="b" to={0} />, "audio saved on our server"], [<span key="c">&lt;<CountUp to={2} />s</span>, "to whisper (our target)"]].map(([n, t], i) => (
+            <p key={i} className="flex items-baseline gap-2.5"><span className="poster text-[clamp(24px,2.4vw,34px)] font-normal tracking-[-0.04em] tabular-nums">{n}</span><span className="max-w-[16rem] text-[13px] leading-snug text-ink-soft">{t}</span></p>
+          ))}
+          <a href="#idea" className="ml-auto inline-flex items-center gap-1.5 text-[13px] font-bold text-ink underline decoration-azure decoration-2 underline-offset-4">Discover the idea <ArrowRight size={14} className="rotate-90 lp-nod" aria-hidden="true" /></a>
+        </div>
       </div>
 
-      <ul className="relative mx-auto mt-10 grid max-w-[1360px] gap-3 px-5 text-left min-[600px]:grid-cols-2 lg:mt-0 lg:grid-cols-4 lg:gap-4 lg:px-10" aria-label="Features">
+      <ul className="relative mx-auto mt-8 grid max-w-[1120px] gap-3 px-5 text-left min-[600px]:grid-cols-2 lg:mt-10 lg:grid-cols-4 lg:gap-4 lg:px-10" aria-label="Features">
         {buds.map(([kind, title, line], i) => (
           <li key={title}>
             <Reveal delay={i * 110} className="h-full">
@@ -428,18 +576,33 @@ function Idea() {
     <section id="idea" className="relative mx-auto max-w-[1360px] px-5 py-12 lg:px-10 lg:py-20">
       <Reveal>
         <Eyebrow n="00">The idea</Eyebrow>
-        <h2 className="poster max-w-[18ch] text-[clamp(36px,5.4vw,72px)]">
+        <h2 className="poster max-w-[24ch] text-[clamp(36px,5vw,68px)]">
           A promise sounds different when{" "}
           <span className="bg-gradient-to-r from-azure to-sindoor bg-clip-text text-transparent">someone is listening</span>.
         </h2>
         <p className="mt-5 max-w-[46rem] text-[17px] leading-relaxed text-ink-soft lg:text-[19px]">
           Nobody lies to a camera they can see. It does not catch everyone; the thought of being caught keeps everyone careful. Birbal puts that thought into a spoken loan, where it has never been, so both people say real numbers.
         </p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <span className="inline-flex items-center gap-2 rounded-full border border-rule bg-white px-4 py-2 text-[14px] font-semibold shadow-edge"><Ear size={16} className="text-azure" aria-hidden="true" />Borrower: hears the real cost</span>
-          <span className="inline-flex items-center gap-2 rounded-full border border-rule bg-white px-4 py-2 text-[14px] font-semibold shadow-edge"><Scale size={16} className="text-sindoor" aria-hidden="true" />Lender: knows it was heard and can be checked</span>
-          <span className="inline-flex items-center gap-2 rounded-full border border-rule bg-white px-4 py-2 text-[14px] font-semibold shadow-edge"><ShieldCheck size={16} className="text-bank" aria-hidden="true" />Both: one fair record</span>
+        <div className="relative mt-8 grid items-stretch gap-3 lg:grid-cols-[1fr_auto_1fr] lg:gap-0">
+          <div className="relative overflow-hidden rounded-3xl border border-azure/15 bg-gradient-to-br from-azure/[0.10] via-white to-white p-5 shadow-float lg:rounded-r-none lg:pr-12">
+            <span className="grid h-10 w-10 place-items-center rounded-xl bg-azure text-white"><Ear size={19} aria-hidden="true" /></span>
+            <p className="label mt-4 text-azure">The borrower</p>
+            <p className="mt-1 text-[18px] font-semibold leading-snug text-ink">Hears the real cost, privately, before saying haan.</p>
+          </div>
+          <div className="relative z-10 mx-auto -my-1 grid place-items-center lg:-mx-7 lg:my-0">
+            <span aria-hidden="true" className="lp-softring absolute h-24 w-24 rounded-full border border-ink/20" />
+            <span aria-hidden="true" className="lp-softring absolute h-24 w-24 rounded-full border border-ink/20" style={{ animationDelay: "0.9s" }} />
+            <span className="relative grid h-[84px] w-[84px] place-items-center rounded-full bg-ink text-white shadow-lift ring-8 ring-paper">
+              <span className="text-center text-[11px] font-bold uppercase leading-tight tracking-[0.08em]"><Ear size={20} className="mx-auto mb-0.5 text-haldi" aria-hidden="true" />Heard</span>
+            </span>
+          </div>
+          <div className="relative overflow-hidden rounded-3xl border border-sindoor/15 bg-gradient-to-bl from-sindoor/[0.10] via-white to-white p-5 shadow-float lg:rounded-l-none lg:pl-12 lg:text-right">
+            <span className="grid h-10 w-10 place-items-center rounded-xl bg-sindoor text-white lg:ml-auto"><Scale size={19} aria-hidden="true" /></span>
+            <p className="label mt-4 text-sindoor">The lender</p>
+            <p className="mt-1 text-[18px] font-semibold leading-snug text-ink">Knows the deal was heard and can be checked, so the number gets said.</p>
+          </div>
         </div>
+        <p className="mt-4 flex items-center justify-center gap-2 text-center text-[14px] font-semibold text-ink-soft"><ShieldCheck size={16} className="text-bank" aria-hidden="true" />Both sides end with one fair record of what was agreed.</p>
       </Reveal>
       <div className="mt-10 grid gap-5 lg:grid-cols-3">
         {cards.map(([kind, title, text, dark], i) => (
@@ -951,7 +1114,7 @@ function Footer() {
   const col = "flex min-w-[150px] flex-col gap-3 text-[14px]";
   const head = "mb-1 text-[13px] font-semibold text-white";
   return (
-    <footer id="footer" className="relative overflow-hidden bg-[#0B0E1D] text-white">
+    <footer id="footer" className="relative overflow-hidden bg-[#0B0E1D] text-white py-2 lg:py-6">
       <div aria-hidden="true" className="pointer-events-none absolute -left-24 top-0 h-[360px] w-[360px] rounded-full bg-azure/25 blur-3xl" />
       <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-10 h-[320px] w-[320px] rounded-full bg-sindoor/15 blur-3xl" />
       <div className="relative mx-auto max-w-[1360px] px-5 pt-16 lg:px-10 lg:pt-20">

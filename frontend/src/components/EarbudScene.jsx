@@ -1,4 +1,4 @@
-// The home page's 3D hero: a pair of graphite, glossy earbuds floating in front of quiet concentric
+// The home page's 3D hero: a pair of white, glossy earbuds floating in front of quiet concentric
 // rings, built from plain geometry (no model file, nothing downloaded). Move the pointer and they
 // turn toward it; drag to spin them; every few seconds a "whisper" leaves the speakers and the
 // rings light up outward, then fade.
@@ -53,9 +53,9 @@ function makeBud(m) {
   glow.rotation.y = Math.PI / 2; glow.position.set(-0.7, 0.24, 0.02); bud.add(glow);
 
   // A chrome sensor on the head and a slim force strip down the stem.
-  const sensor = new Mesh(new SphereGeometry(0.028, 20, 14), m.chrome);
+  const sensor = new Mesh(new SphereGeometry(0.03, 20, 14), m.dark);
   sensor.position.set(0.2, 0.62, 0.34); bud.add(sensor);
-  const strip = new Mesh(new CapsuleGeometry(0.014, 0.42, 8, 16), m.chrome);
+  const strip = new Mesh(new CapsuleGeometry(0.012, 0.42, 8, 16), m.dark);
   strip.position.set(0.3, -0.45, 0.085); strip.rotation.z = 0.1; strip.scale.set(1, 1, 0.5); bud.add(strip);
   return bud;
 }
@@ -74,7 +74,7 @@ export default function EarbudScene({ className = "", onFail }) {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setClearColor(0x000000, 0);
     renderer.toneMapping = ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.1;
+    renderer.toneMappingExposure = 0.98;
     const canvas = renderer.domElement;
     canvas.style.cssText = "display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab";
     canvas.setAttribute("aria-hidden", "true");
@@ -90,18 +90,18 @@ export default function EarbudScene({ className = "", onFail }) {
 
     scene.add(new AmbientLight(0xffffff, 0.25));
     const key = new DirectionalLight(0xffffff, 2.4); key.position.set(3, 5, 6); scene.add(key);
-    const rimA = new PointLight("#4A6BFF", 110, 16, 2); rimA.position.set(-5, 1.5, 2); scene.add(rimA);
-    const rimC = new PointLight("#FF7A5C", 70, 16, 2); rimC.position.set(5, -2, 2.5); scene.add(rimC);
+    const rimA = new PointLight("#4A6BFF", 45, 16, 2); rimA.position.set(-5, 1.5, 2); scene.add(rimA);
+    const rimC = new PointLight("#FF7A5C", 22, 16, 2); rimC.position.set(5, -2, 2.5); scene.add(rimC);
 
     const mats = {
-      body: new MeshPhysicalMaterial({ color: "#161B33", roughness: 0.16, metalness: 0.25, clearcoat: 1, clearcoatRoughness: 0.06 }),
-      tip: new MeshPhysicalMaterial({ color: "#2A3156", roughness: 0.7, metalness: 0 }),
-      dark: new MeshPhysicalMaterial({ color: "#05070F", roughness: 0.6, metalness: 0.3 }),
-      chrome: new MeshPhysicalMaterial({ color: "#E7ECFF", roughness: 0.12, metalness: 1 }),
+      body: new MeshPhysicalMaterial({ color: "#F7F8FB", roughness: 0.28, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.08, sheen: 0.4, sheenColor: new Color("#DCE3F5") }),
+      tip: new MeshPhysicalMaterial({ color: "#ECEEF4", roughness: 0.85, metalness: 0 }),
+      dark: new MeshPhysicalMaterial({ color: "#2B3042", roughness: 0.7, metalness: 0.2 }),
+      chrome: new MeshPhysicalMaterial({ color: "#C9CFDC", roughness: 0.2, metalness: 1 }),
       glow: new MeshBasicMaterial({ color: IDLE, toneMapped: false }),
     };
 
-    const pair = new Group(); pair.scale.setScalar(1.6); scene.add(pair);
+    const pair = new Group(); pair.scale.setScalar(2); scene.add(pair);
     const right = makeBud(mats);
     right.position.set(1.05, 0.05, 0); right.rotation.set(0, -0.4, -0.14);
     const left = makeBud(mats);
@@ -120,7 +120,7 @@ export default function EarbudScene({ className = "", onFail }) {
 
     // Quiet concentric rings behind the pair; a whisper lights them up from the middle outward.
     const halos = [];
-    [2.7, 3.3, 3.9, 4.5].forEach((r, i) => {
+    [2.1, 2.6, 3.1].forEach((r, i) => {
       const m = new Mesh(new RingGeometry(r - 0.008, r + 0.008, 160), new MeshBasicMaterial({ color: "#3358F4", transparent: true, opacity: 0.2, depthWrite: false, toneMapped: false }));
       m.position.z = -1.5; scene.add(m); halos.push({ m, i });
     });
@@ -129,6 +129,7 @@ export default function EarbudScene({ className = "", onFail }) {
       const w = el.clientWidth || 1, h = el.clientHeight || 1;
       renderer.setSize(w, h, false);
       camera.aspect = w / h; camera.updateProjectionMatrix();
+      pair.scale.setScalar(MathUtils.clamp(2 * Math.min(1, (w / h) / 1.55), 1.15, 2));
       camera.position.z = w / h < 0.9 ? (12 / Math.max(0.62, w / h)) * 0.95 : 12;
     };
     size();
@@ -160,9 +161,13 @@ export default function EarbudScene({ className = "", onFail }) {
       const t = clock.getElapsedTime();
       cur.x += (want.x - cur.x) * 0.06; cur.y += (want.y - cur.y) * 0.06;
       if (!drag) { spin += spinV; spinV *= 0.92; spin *= 0.985; }
-      pair.rotation.y = cur.x * 0.5 + Math.sin(t * 0.5) * 0.12 + spin;
-      pair.rotation.x = cur.y * 0.22;
-      pair.position.y = Math.sin(t * 1.1) * 0.08;
+      // Intro: the buds rise from below, turning, and settle (ease-out with a small overshoot).
+      const k = Math.min(1, t / 1.9), e = 1 + 2.2 * Math.pow(k - 1, 3) + 1.2 * Math.pow(k - 1, 2);
+      // Scroll: as the page moves on, the pair lifts and turns away.
+      const sc = MathUtils.clamp(window.scrollY / Math.max(1, window.innerHeight), 0, 1);
+      pair.rotation.y = cur.x * 0.5 + Math.sin(t * 0.5) * 0.12 + spin + (1 - e) * 1.9 + sc * 0.9;
+      pair.rotation.x = cur.y * 0.22 - sc * 0.25;
+      pair.position.y = -0.35 + Math.sin(t * 1.1) * 0.08 - (1 - e) * 4 + sc * 0.9;
       right.position.y = 0.05 + Math.sin(t * 1.4 + 1) * 0.05; left.position.y = -0.12 + Math.sin(t * 1.3 + 2) * 0.05;
       // A whisper every ~4.6 s: rings leave the speakers, the halos light up from the middle out.
       const phase = (t % 4.6) / 4.6, pulse = phase < 0.5 ? Math.sin((phase / 0.5) * Math.PI) : 0;
@@ -175,7 +180,7 @@ export default function EarbudScene({ className = "", onFail }) {
         m.material.opacity = 0.12 + k * 0.5; m.scale.setScalar(1 + k * 0.025);
       });
       mats.glow.color.copy(IDLE).lerp(AMBER, pulse * 0.7);
-      rimA.intensity = 110 + pulse * 70;
+      rimA.intensity = 45 + pulse * 40;
       renderer.render(scene, camera);
       raf = requestAnimationFrame(frame);
     };

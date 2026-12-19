@@ -268,3 +268,13 @@
   background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.85) 50%, transparent 70%); }
 .is-in .lp-sheen::after, .is-in.lp-sheen::after { animation: lp-sheen-sweep 1.3s .35s ease-out both; }
 @keyframes lp-sheen-sweep { to { transform: translateX(120%); } }
+
+/* Hero entrance: headline lines rise out of a mask, spec cards drift in, the sphere swells. */
+@keyframes lp-rise { from { transform: translateY(108%); } to { transform: none; } }
+@keyframes lp-card-in { from { opacity: 0; transform: translateY(36px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes lp-orb-in { from { opacity: 0; transform: translateX(-50%) scale(.55); } to { opacity: 1; transform: translateX(-50%) scale(1); } }
+.lp-mask { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
+.lp-mask > span { display: block; animation: lp-rise 1s cubic-bezier(.16,.84,.24,1) both; animation-delay: var(--d, 0s); }
+.lp-card-in { animation: lp-card-in .9s cubic-bezier(.16,.84,.24,1) both; animation-delay: var(--d, 0s); }
+.lp-orb-in { animation: lp-orb-in 1.3s cubic-bezier(.16,.84,.24,1) both; }
+@media (prefers-reduced-motion: reduce) { .lp-mask > span, .lp-card-in, .lp-orb-in { animation: none; } }
