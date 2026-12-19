@@ -39,7 +39,7 @@ function Primary({ onClick, children, small, tone = "ink" }) {
 function Ghost({ onClick, children, small }) {
   return (
     <button type="button" onClick={onClick}
-      className="w-full rounded-full border-[1.5px] border-ink bg-card/70 px-5 py-2.5 text-center font-body font-semibold text-ink transition active:scale-[0.98]">
+      className="w-full rounded-full border border-rule/70 bg-card shadow-edge px-5 py-2.5 text-center font-body font-semibold text-ink transition active:scale-[0.98]">
       <span className="block text-[14px] leading-tight">{children}</span>
       {small && <span className="block text-[11px] font-normal leading-tight text-ink-soft">{small}</span>}
     </button>
@@ -79,9 +79,9 @@ export function Onboarding({ lang, onLang, earbudSupported, onArmEarbuds, onDemo
   if (step === "welcome") {
     body = (
       <div className="flex flex-1 flex-col items-center justify-center text-center">
-        <div className="relative grid h-[190px] w-[190px] place-items-center rounded-full border-[1.5px] border-dashed border-sindoor">
-          <div className="grid h-[82%] w-[82%] place-items-center rounded-full bg-sindoor/[0.12]">
-            <span className="relative block h-[78%] w-[78%] overflow-hidden rounded-full bg-gradient-to-b from-haldi/50 to-card ring-4 ring-sindoor">
+        <div className="relative grid h-[190px] w-[190px] place-items-center rounded-full orb-shell">
+          <div className="orb-well grid h-[82%] w-[82%] place-items-center rounded-full">
+            <span className="relative block h-[78%] w-[78%] overflow-hidden rounded-full bg-gradient-to-b from-haldi/50 to-card ring-[5px] ring-white shadow-[0_14px_34px_-10px_rgba(20,24,43,0.35)]">
               <BirbalAvatar state="idle" />
             </span>
           </div>

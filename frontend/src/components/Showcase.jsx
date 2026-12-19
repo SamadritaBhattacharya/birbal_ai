@@ -131,7 +131,7 @@ function LiveScreen() {
 
 function Laptop({ className = "" }) {
   return (
-    <div className={className}>
+    <div className={`keep-light ${className}`}>
       {/* lid */}
       <div className="rounded-[1.6cqw] bg-[#0B0E1D] p-[.9cqw] shadow-device">
         <div className="relative overflow-hidden rounded-[1cqw] bg-paper" style={{ containerType: "inline-size", aspectRatio: "16 / 10" }}>
@@ -152,7 +152,7 @@ function Laptop({ className = "" }) {
 
 function Phone({ className = "" }) {
   return (
-    <div className={className}>
+    <div className={`keep-light ${className}`}>
       <div className="rounded-[15%/7%] bg-[#0B0E1D] p-[3.2%] shadow-device">
         <div className="relative overflow-hidden rounded-[13%/6%] bg-paper" style={{ containerType: "inline-size", aspectRatio: "9 / 19" }}>
           <div className="flex h-full flex-col items-center px-[7%] pb-[8%] pt-[8%] text-ink" style={{ fontSize: "6cqw" }}>

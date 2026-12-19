@@ -5,6 +5,7 @@
  * Contrast (WCAG AA, paper / card): ink 16.6 / 17.6, ink-soft 5.6 / 6.0, sindoor 4.9 / 5.2,
  * bank 4.6 / 5.0, azure 5.4 / 5.8; ink on haldi 10.4; paper on ink 16.6. */
 export default {
+  darkMode: "class", // the home page has a dark theme (a .dark class on its root); the app screens stay light for now
   content: ["./index.html", "./sign.html", "./agreement.html", "./src/**/*.{js,jsx}"],
   theme: {
     // From 900px the column is centred and Try a demo sits beside it; from 1280px the

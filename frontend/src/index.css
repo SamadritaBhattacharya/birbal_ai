@@ -278,3 +278,165 @@
 .lp-card-in { animation: lp-card-in .9s cubic-bezier(.16,.84,.24,1) both; animation-delay: var(--d, 0s); }
 .lp-orb-in { animation: lp-orb-in 1.3s cubic-bezier(.16,.84,.24,1) both; }
 @media (prefers-reduced-motion: reduce) { .lp-mask > span, .lp-card-in, .lp-orb-in { animation: none; } }
+
+/* --- Dark theme (home page only: a .dark class on its root, toggled in the nav) -------------------
+   Backgrounds that are navy in the light theme stay navy panels; text tokens flip to light; white
+   cards and glass become dark glass. .keep-light marks product screenshots (the laptop and phone
+   mock-ups) that must stay as the light app. */
+html.lp-dark-html { background: #070A14; color-scheme: dark; }
+.lp-dark { background: #070A14; color: #EEF1FA; }
+.lp-dark::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    radial-gradient(48% 40% at 12% 0%, rgba(80, 110, 255, 0.22), transparent 70%),
+    radial-gradient(42% 36% at 92% 6%, rgba(255, 100, 90, 0.13), transparent 70%),
+    radial-gradient(50% 40% at 50% 100%, rgba(80, 110, 255, 0.10), transparent 70%);
+}
+:root { --mf-off: rgba(20, 24, 43, 0.16); --mf-on: #14182B; --mf-hot: #C93C37; }
+.dark { --mf-off: rgba(238, 241, 250, 0.16); --mf-on: #EEF1FA; --mf-hot: #FF7A70; }
+.dark .text-ink { color: #EEF1FA; }
+.dark .lp-eq, .dark .bg-ink\/15, .dark .bg-ink\/20, .dark .bg-ink\/25, .dark .bg-ink\/30, .dark .bg-ink\/40 { background-color: rgba(238, 241, 250, 0.28); }
+.dark .bg-haldi { color: #14182B; }
+.dark .bg-haldi .text-ink { color: #14182B; }
+.dark .bg-haldi .text-ink-soft { color: rgba(20, 24, 43, 0.72); }
+.dark .keep-light { color: #14182B; }
+.dark [class*="border-ink/"] { border-color: rgba(238, 241, 250, 0.18); }
+.dark [class*="hover:bg-ink/"]:hover { background-color: rgba(238, 241, 250, 0.08); }
+.dark .bg-rule, .dark [class*="bg-rule/"] { background-color: rgba(255, 255, 255, 0.09); }
+.dark [class*="bg-mist/"] { background-color: rgba(255, 255, 255, 0.05); }
+.dark [class*="bg-paper/"] { background-color: rgba(7, 10, 20, 0.7); }
+.dark .text-ink-soft { color: #9AA3C4; }
+.dark .text-sindoor { color: #FF7A70; }
+.dark .text-bank { color: #34D399; }
+.dark .text-azure { color: #7C98FF; }
+.dark .bg-paper { background-color: #070A14; }
+.dark .bg-card, .dark .bg-white { background-color: #0E1326; }
+.dark .bg-mist { background-color: #151B33; }
+.dark .bg-ink { background-color: #10152B; }
+.dark [class*="bg-card/"] { background-color: rgba(14, 19, 38, 0.88); }
+.dark .border-rule { border-color: rgba(255, 255, 255, 0.09); }
+.dark .border-ink { border-color: rgba(255, 255, 255, 0.14); }
+.dark [class*="bg-white/"] { background-color: rgba(255, 255, 255, 0.06); }
+.dark [class*="border-white/"] { border-color: rgba(255, 255, 255, 0.13); }
+.dark .glass { background-color: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.13); box-shadow: 0 18px 50px -20px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+.dark .surface, .dark .pinned { background-color: #0E1326; border-color: rgba(255, 255, 255, 0.09); }
+.dark .from-white { --tw-gradient-from: #0E1326 var(--tw-gradient-from-position); --tw-gradient-to: rgb(14 19 38 / 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.dark .via-white { --tw-gradient-stops: var(--tw-gradient-from), #0E1326 var(--tw-gradient-via-position), var(--tw-gradient-to); }
+.dark .to-white { --tw-gradient-to: #0E1326 var(--tw-gradient-to-position); }
+.dark .lp-grid-bg { background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px); }
+.dark .shadow-float, .dark .shadow-lift, .dark .shadow-edge, .dark .shadow-pin { --tw-shadow-color: rgba(0, 0, 0, 0.55); box-shadow: 0 18px 50px -22px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06); }
+.dark ::selection { background: rgba(124, 152, 255, 0.35); }
+/* product screenshots stay light */
+.dark .keep-light .text-ink { color: #14182B; }
+.dark .keep-light .text-ink-soft { color: #5B6280; }
+.dark .keep-light .text-sindoor { color: #C93C37; }
+.dark .keep-light .text-bank { color: #16825A; }
+.dark .keep-light .text-azure { color: #3358F4; }
+.dark .keep-light .bg-paper { background-color: #F5F7FB; }
+.dark .keep-light .bg-card, .dark .keep-light .bg-white { background-color: #fff; }
+.dark .keep-light .bg-mist { background-color: #EEF1FA; }
+.dark .keep-light .bg-ink { background-color: #14182B; }
+.dark .keep-light .lp-eq { background-color: rgba(20, 24, 43, 0.3); }
+.dark .keep-light .border-rule { border-color: #E3E7F1; }
+.dark .keep-light [class*="bg-white/"] { background-color: rgba(255, 255, 255, 0.7); }
+.dark .keep-light [class*="border-white/"] { border-color: rgba(255, 255, 255, 0.7); }
+.dark .keep-light .glass { background-color: rgba(255, 255, 255, 0.7); border-color: rgba(255, 255, 255, 0.7); }
+
+/* Opening screen: rings spread from one earbud; a circle wipe opens the page. */
+@keyframes lp-load-ring { from { transform: scale(.5); opacity: .7; } to { transform: scale(1.55); opacity: 0; } }
+@keyframes lp-draw-underline { from { stroke-dashoffset: 320; } to { stroke-dashoffset: 0; } }
+.lp-load-ring { animation: lp-load-ring 2.4s cubic-bezier(.2,.6,.3,1) infinite; }
+.lp-loader { clip-path: circle(150% at 50% 46%); }
+.lp-loader.is-out { clip-path: circle(0% at 50% 46%); transition: clip-path 1s cubic-bezier(.7,0,.2,1); }
+.lp-loader .lp-load-core { transition: transform .7s cubic-bezier(.5,0,.3,1), opacity .5s ease; }
+.lp-loader.is-out .lp-load-core { transform: translateY(-36px) scale(.82); opacity: 0; }
+html.lp-loading { overflow: hidden; }
+.lp-paused *, .lp-paused *::before, .lp-paused *::after { animation-play-state: paused !important; }
+.lp-underline { stroke-dasharray: 320; stroke-dashoffset: 320; animation: lp-draw-underline 1.1s .9s cubic-bezier(.6,0,.2,1) forwards; }
+@media (prefers-reduced-motion: reduce) { .lp-underline { stroke-dashoffset: 0; animation: none; } .lp-load-ring { animation: none; opacity: .3; } }
+
+/* --- Dark theme on the app screens (the same .dark class, on <html>) ----------------------------- */
+html.dark body::before { display: none; }
+.dark .app-bg {
+  background-color: #070A14;
+  background-image:
+    radial-gradient(60% 40% at 15% 0%, rgba(51, 88, 244, 0.16), transparent 70%),
+    radial-gradient(50% 34% at 100% 0%, rgba(201, 60, 55, 0.10), transparent 70%),
+    radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1.2px);
+}
+.dark .btn-primary { background-color: #EEF1FA; color: #0B0F1E; }
+.dark .btn-primary:hover { background-color: #7C98FF; }
+.dark .btn-quiet { background-color: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.14); color: #EEF1FA; }
+.dark .btn-quiet:hover { background-color: rgba(255, 255, 255, 0.12); }
+.dark select, .dark input, .dark textarea { color-scheme: dark; }
+.dark .\!text-ink { color: #EEF1FA !important; }
+
+/* The app's dark: warm graphite, not navy. A soft grey stage, a charcoal phone, hairline cards, and amber for the one action. */
+html.app-dark { background: radial-gradient(70% 60% at 50% 38%, #4B4E57 0%, #2B2D33 52%, #17181C 100%) fixed; }
+.dark .dev-inner { border-color: #0C0D10 !important; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.20), 0 0 0 7px rgba(255, 255, 255, 0.06), 0 50px 100px -24px rgba(0, 0, 0, 0.75) !important; }
+.dark .app-bg {
+  background-color: #17181C;
+  background-image:
+    radial-gradient(70% 36% at 50% 0%, rgba(247, 198, 91, 0.10), transparent 72%),
+    radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1.2px);
+}
+html.app-dark .surface, html.app-dark .pinned, html.app-dark .bg-card { background-color: #212329; border-color: rgba(255, 255, 255, 0.09); }
+html.app-dark .bg-mist { background-color: #2B2E36; }
+html.app-dark [class*="bg-white/"] { background-color: rgba(33, 35, 41, 0.92); }
+html.app-dark .bg-ink { background-color: #0E0F12; }
+html.app-dark .border-rule { border-color: rgba(255, 255, 255, 0.10); }
+html.app-dark .border-ink { border-color: rgba(255, 255, 255, 0.22); }
+html.app-dark .text-ink-soft { color: #A6A9B4; }
+html.app-dark .text-azure { color: #F7C65B; }
+html.app-dark .btn-primary { background-color: #F7C65B; color: #17181C; }
+html.app-dark .btn-primary:hover { background-color: #FFD982; }
+html.app-dark .btn-quiet { background-color: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.14); color: #F1F2F5; }
+html.app-dark .bg-azure { background-color: #F7C65B; color: #17181C; }
+html.app-dark .bg-azure svg { color: #17181C; }
+html.app-dark .hover\:bg-azure:hover { background-color: #F7C65B; color: #17181C; }
+html.app-dark a.fixed.rounded-full { background-color: rgba(33, 35, 41, 0.95); color: #F1F2F5; border-color: rgba(255, 255, 255, 0.18); }
+
+/* ---- The app, sleeker: soft plates, hairlines and quiet shadows (after Nothing's ear app) ---- */
+.orb-shell {
+  background: radial-gradient(circle at 50% 30%, #fff 0%, #EEF1F7 70%, #E3E8F3 100%);
+  box-shadow: 0 30px 60px -28px rgba(20,24,43,.30), inset 0 2px 0 #fff, inset 0 -10px 24px rgba(20,24,43,.05);
+}
+.orb-well {
+  background: radial-gradient(circle at 50% 35%, #F7F9FD, #E8ECF5);
+  box-shadow: inset 0 6px 16px rgba(20,24,43,.10), inset 0 -2px 0 #fff;
+}
+.dark .orb-shell { background: radial-gradient(circle at 50% 30%, #2D3039, #1E2026 75%); box-shadow: 0 30px 60px -28px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.08); }
+.dark .orb-well { background: radial-gradient(circle at 50% 35%, #262930, #1B1D22); box-shadow: inset 0 8px 18px rgba(0,0,0,.45), inset 0 -1px 0 rgba(255,255,255,.05); }
+.dark .ring-white { --tw-ring-color: #2F333C; }
+
+.app-bg .surface, .app-bg .pinned { border-radius: 24px; border-color: rgba(227,231,241,.7); box-shadow: 0 1px 0 #fff inset, 0 14px 34px -22px rgba(20,24,43,.25); }
+.app-bg .label { letter-spacing: .14em; font-family: "Figtree", ui-monospace, monospace; }
+.app-bg .btn-primary { border-radius: 999px; }
+.app-bg .btn-quiet { border-radius: 999px; background: #fff; border: 1px solid rgba(227,231,241,.9); box-shadow: 0 6px 16px -10px rgba(20,24,43,.25); }
+.dark .app-bg .btn-quiet { background: #2B2E36; border-color: rgba(255,255,255,.08); }
+.dark .app-bg .surface, .dark .app-bg .pinned { box-shadow: 0 1px 0 rgba(255,255,255,.05) inset, 0 14px 34px -22px rgba(0,0,0,.7); border-color: rgba(255,255,255,.06); }
+
+/* Loader earbuds: a pair turning in real perspective. */
+.lp-stage3d { perspective: 700px; transform-style: preserve-3d; }
+@keyframes lp-turn-a { 0%,100% { transform: translateY(0) rotateY(-34deg) rotateZ(-6deg); } 50% { transform: translateY(-12px) rotateY(30deg) rotateZ(-2deg); } }
+@keyframes lp-turn-b { 0%,100% { transform: translateY(-8px) rotateY(30deg) rotateZ(6deg); } 50% { transform: translateY(4px) rotateY(-34deg) rotateZ(2deg); } }
+.lp-turn-a { animation: lp-turn-a 4.2s ease-in-out infinite; transform-style: preserve-3d; filter: drop-shadow(0 18px 16px rgba(20,24,43,.25)); }
+.lp-turn-b { animation: lp-turn-b 4.2s ease-in-out infinite; transform-style: preserve-3d; filter: drop-shadow(0 18px 16px rgba(20,24,43,.25)); }
+@media (prefers-reduced-motion: reduce) { .lp-turn-a, .lp-turn-b { animation: none; } }
+
+/* Dark: hover and focus fills on the deals table (the light "mist" colour made rows white). */
+html.app-dark .hover\:bg-mist:hover,
+html.app-dark .group:hover .group-hover\:bg-mist,
+html.app-dark .focus-visible\:bg-mist:focus-visible { background-color: #333743; }
+html.app-dark .hover\:bg-mist:hover, html.app-dark .group:hover .group-hover\:bg-mist { color: #F2F3F7; }
+
+/* Loader, take two: big earbuds turning in perspective with cards orbiting them. */
+.lp-world { perspective: 1500px; transform-style: preserve-3d; --R: min(38vw, 430px); }
+.lp-bigbuds { height: min(66vh, 600px); width: min(96vw, 760px); transform: translate(-50%, -50%); transform-style: preserve-3d; }
+.lp-orbit { position: absolute; left: 0; top: 0; transform-style: preserve-3d; animation: lp-orbit 26s linear infinite; transform: rotateX(-9deg); }
+.lp-orbit-slot { position: absolute; left: 0; top: 0; transform-style: preserve-3d; transform: rotateY(var(--a)) translateZ(var(--R)); }
+.lp-orbit-card { position: absolute; left: -100px; top: -30px; animation: lp-unspin 26s linear infinite; }
+@keyframes lp-orbit { from { transform: rotateX(-9deg) rotateY(0deg); } to { transform: rotateX(-9deg) rotateY(360deg); } }
+@keyframes lp-unspin { from { transform: rotateY(calc(var(--a) * -1)) rotateX(9deg); } to { transform: rotateY(calc(var(--a) * -1 - 360deg)) rotateX(9deg); } }
+.lp-bigbuds .lp-turn-a, .lp-bigbuds .lp-turn-b { filter: drop-shadow(0 40px 30px rgba(20,24,43,.28)); }
+@media (prefers-reduced-motion: reduce) { .lp-orbit, .lp-orbit-card { animation: none; } }

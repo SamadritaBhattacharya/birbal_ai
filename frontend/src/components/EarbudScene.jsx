@@ -154,6 +154,7 @@ export default function EarbudScene({ className = "", onFail }) {
     }
 
     let running = !still, visible = true, raf = 0;
+    let introT0 = 0;
     const clock = new Clock();
     const frame = () => {
       raf = 0;
@@ -162,7 +163,9 @@ export default function EarbudScene({ className = "", onFail }) {
       cur.x += (want.x - cur.x) * 0.06; cur.y += (want.y - cur.y) * 0.06;
       if (!drag) { spin += spinV; spinV *= 0.92; spin *= 0.985; }
       // Intro: the buds rise from below, turning, and settle (ease-out with a small overshoot).
-      const k = Math.min(1, t / 1.9), e = 1 + 2.2 * Math.pow(k - 1, 3) + 1.2 * Math.pow(k - 1, 2);
+      // The intro clock waits while the opening screen is up.
+      if (document.documentElement.classList.contains("lp-loading")) introT0 = t;
+      const k = Math.min(1, (t - introT0) / 1.9), e = 1 + 2.2 * Math.pow(k - 1, 3) + 1.2 * Math.pow(k - 1, 2);
       // Scroll: as the page moves on, the pair lifts and turns away.
       const sc = MathUtils.clamp(window.scrollY / Math.max(1, window.innerHeight), 0, 1);
       pair.rotation.y = cur.x * 0.5 + Math.sin(t * 0.5) * 0.12 + spin + (1 - e) * 1.9 + sc * 0.9;

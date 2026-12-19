@@ -248,22 +248,22 @@ export function BirbalStage({ lang, listening, working, speaking, onToggle, voic
   );
 }
 
-/** The voice button: Birbal himself in a red ring; ripples spread while he listens. */
+/** The voice button: Birbal himself on a soft plate; ripples spread while he listens. */
 export function VoiceOrb({ lang, listening, working, speaking, level, onToggle }) {
   const locked = useContext(CallLock);
   const key = listening ? "stop" : "start";
   const sub = en(lang, key);
   const state = speaking ? "speaking" : listening ? "listening" : working ? "working" : "idle";
   return (
-    <div className="relative grid h-[min(230px,28dvh)] w-[min(230px,28dvh)] place-items-center rounded-full border-[1.5px] border-dashed border-sindoor">
-      <div className="relative grid h-[80%] w-[80%] place-items-center rounded-full bg-sindoor/[0.12]">
+    <div className="orb-shell relative grid h-[min(230px,28dvh)] w-[min(230px,28dvh)] place-items-center rounded-full">
+      <div className="orb-well relative grid h-[80%] w-[80%] place-items-center rounded-full">
         {state !== "idle" && state !== "working" && [0, 0.7].map((d) => (
           <span key={d} aria-hidden="true" style={{ animationDelay: `${d}s` }}
-            className={cx("absolute h-[72%] w-[72%] rounded-full border-2 motion-safe:animate-ripple", state === "speaking" ? "border-haldi" : "border-sindoor/60")} />
+            className={cx("absolute h-[72%] w-[72%] rounded-full border-2 motion-safe:animate-ripple", state === "speaking" ? "border-haldi" : "border-azure/40")} />
         ))}
         <button type="button" onClick={onToggle} aria-pressed={listening} disabled={locked}
           aria-label={sub ? `${t(lang, key)} / ${sub}` : t(lang, key)}
-          className="relative block h-[72%] w-[72%] overflow-hidden rounded-full bg-gradient-to-b from-haldi/50 to-card shadow-[0_10px_30px_rgba(184,66,58,0.35)] ring-4 ring-sindoor transition duration-300 ease-out hover:scale-[1.03] active:scale-95 disabled:cursor-not-allowed disabled:opacity-50">
+          className="relative block h-[72%] w-[72%] overflow-hidden rounded-full bg-gradient-to-b from-haldi/50 to-card shadow-[0_14px_34px_-10px_rgba(20,24,43,0.35)] ring-[5px] ring-white transition duration-300 ease-out hover:scale-[1.03] active:scale-95 disabled:cursor-not-allowed disabled:opacity-50">
           <BirbalAvatar state={state} />
         </button>
       </div>
@@ -409,10 +409,10 @@ export function ListenDock({ lang, listening, working, speaking, level, engineLi
   return (
     <div className="px-2 pt-2">
       <button type="button" onClick={onToggle} aria-pressed={listening} disabled={locked}
-        className={cx("group flex min-h-[60px] w-full items-center gap-3 rounded-full border-2 border-ink pl-2 pr-5 text-left transition-colors",
+        className={cx("group flex min-h-[60px] w-full items-center gap-3 rounded-full border border-rule/70 pl-2 pr-5 text-left shadow-float transition-colors",
           listening ? "bg-ink text-paper shadow-lift" : "bg-card text-ink hover:bg-ink hover:text-paper",
           speaking && "motion-safe:animate-speak-glow shadow-[0_0_0_3px_rgba(247,198,91,0.55),0_0_26px_6px_rgba(247,198,91,0.45)]")}>
-        <span className="relative block h-12 w-12 flex-none overflow-hidden rounded-full border-2 border-ink bg-haldi/40"><BirbalAvatar state={state} wave={false} /></span>
+        <span className="relative block h-12 w-12 flex-none overflow-hidden rounded-full ring-2 ring-white bg-haldi/40"><BirbalAvatar state={state} wave={false} /></span>
         <span className="grid min-w-0 flex-1 leading-tight">
           <span className="poster truncate text-[18px]">{t(lang, key)}</span>
           <small className={cx("truncate font-serif text-[15px] normal-case italic tracking-normal", listening ? "text-paper/80" : "text-ink-soft group-hover:text-paper/80")}>{status}</small>
