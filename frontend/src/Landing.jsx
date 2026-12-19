@@ -342,13 +342,13 @@ function Hero() {
         <div className="relative z-10 flex flex-col justify-center lg:col-span-7 lg:row-start-1 lg:pr-6 [transform:translateY(calc(var(--p,0)*-46px))] [opacity:calc(1-var(--p,0)*0.9)]">
           <Badge className="lp-pop w-fit py-1.5 pl-2 pr-4">
             <span className="rounded-full bg-azure px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.06em] text-white">New</span>
-            India runs on voice
+            Say it out loud. It gets heard.
           </Badge>
-          <h1 className="poster mt-5 max-w-[11ch] text-[clamp(42px,11vw,64px)] font-normal leading-[1] tracking-[-0.05em] text-ink lg:mt-[clamp(14px,3vh,30px)] lg:max-w-[12ch] lg:text-[clamp(44px,min(6vw,9.6vh),104px)]">
-            <span className="lp-mask [text-wrap:balance]"><span>A whisper in your ear before <span className="bg-gradient-to-b from-[#3A4573] to-[#7C8DD0] bg-clip-text text-transparent">you say </span><FlipWords words={["haan", "yes", "हाँ", "হ্যাঁ"]} className="bg-gradient-to-r from-azure to-sindoor bg-clip-text text-transparent" /><span className="text-[#7C8DD0]">.</span></span></span>
+          <h1 className="poster mt-5 max-w-[14ch] text-[clamp(38px,10vw,60px)] font-normal leading-[1] tracking-[-0.05em] text-ink lg:mt-[clamp(14px,3vh,30px)] lg:max-w-[13ch] lg:text-[clamp(40px,min(5.4vw,8.8vh),96px)]">
+            <span className="lp-mask [text-wrap:balance]"><span>Sainkda sounds small. <span className="whitespace-nowrap bg-gradient-to-r from-sindoor to-[#E8794F] bg-clip-text text-transparent">36% a year</span> doesn’t.</span></span>
           </h1>
           <p className="mt-4 max-w-[27rem] text-[clamp(15px,1.3vw,18px)] leading-relaxed text-ink-soft lg:mt-[clamp(10px,2.4vh,22px)] [@media(max-height:720px)]:hidden">
-            Birbal hears your loan deal in the language you speak and <strong className="font-semibold text-ink">whispers the real cost into your earbuds</strong>, before you say yes.
+            Birbal listens to your loan deal in the language you speak and <strong className="font-semibold text-ink">whispers the real cost into your earbud</strong> before you say haan. When a deal is heard and checked, vague numbers have nowhere to hide.
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3 lg:mt-[clamp(12px,3vh,28px)]">
             <MovingButton large>Try Birbal</MovingButton>
