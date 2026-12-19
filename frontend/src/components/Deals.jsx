@@ -8,6 +8,14 @@ import { cx, inr } from "../lib/text.js";
 import { CallLock } from "./CallPhone.jsx";
 import { RecordingCheck } from "./Recording.jsx";
 
+// Dates follow the screen's language, not the language the deal was spoken in.
+const LOCALE = { en: "en-IN", hi: "hi-IN", bn: "bn-IN", "hi-Latn": "en-IN" };
+const dateIn = (iso, lang, fallback) => {
+  const d = new Date(iso);
+  if (!iso || Number.isNaN(d.getTime())) return fallback;
+  return d.toLocaleDateString(LOCALE[lang] || "en-IN", { day: "numeric", month: "short", year: "numeric" });
+};
+
 // Who has signed the latest receipt version (older receipts have no status to show). Balance and
 // claims follow the latest version signed by both, if any (ruling S16).
 const SIGN_STATUS = {
@@ -62,7 +70,7 @@ export function DealPage({ deal, lang, onAskBalance, onPlay, onNewQr }) {
     <article className="pinned p-5 shadow-edge">
       <header className="flex items-baseline justify-between gap-2 border-b border-rule pb-3">
         <h3 className="poster m-0 text-[28px]">{deal.counterparty || "—"}</h3>
-        <span className="label tabular-nums">{deal.date_text}</span>
+        <span className="label tabular-nums">{dateIn(deal.created_at, lang, deal.date_text)}</span>
       </header>
       {deal.receipt && <p className="m-0 mb-3 mt-3 font-serif text-[21px] italic leading-snug text-ink">{deal.receipt.readback}</p>}
       {status && (
@@ -94,7 +102,7 @@ export function DealPage({ deal, lang, onAskBalance, onPlay, onNewQr }) {
                   {p.confirmed_by_lender && <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12l5 5L19 7" /></svg>}
                 </span>
                 <span className="min-w-0 flex-1 text-[14px]">
-                  <span className="tabular-nums">{p.date_text}</span>
+                  <span className="tabular-nums">{dateIn(p.paid_on, lang, p.date_text)}</span>
                   <span className="block text-[12px] text-ink-soft">
                     {p.confirmed_by_lender ? t(lang, "lenderStamp") : t(lang, "byYou")} · {inr(shownRunning)}
                   </span>
@@ -165,7 +173,7 @@ function DealsTable({ deals, lang, onOpen }) {
                   onClick={open} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } }}
                   className="group cursor-pointer outline-none transition-colors hover:bg-mist focus-visible:bg-mist focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-azure">
                   <th scope="row" className={cx(cell, "sticky left-0 z-[1] bg-card text-left font-semibold group-hover:bg-mist")}>{deal.counterparty || "—"}</th>
-                  <td className={cell}>{deal.date_text}</td>
+                  <td className={cell}>{dateIn(deal.created_at, lang, deal.date_text)}</td>
                   <td className={cx(cell, "text-right")}>{r.amount === null ? "—" : inr(r.amount)}</td>
                   <td className={cell}>
                     {r.status ? <span className={cx("inline-block rounded-full px-2.5 py-1 text-[12px] font-semibold", r.status[1])}>{t(lang, r.status[0])}</span> : "—"}

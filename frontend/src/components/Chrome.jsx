@@ -32,7 +32,7 @@ export function Icon({ name, className = "h-5 w-5" }) {
 export function Header({ lang, picked, onLang, muted, onToggleMute, canSpeak, onDetails, dark, onToggleTheme }) {
   const locked = useContext(CallLock);
   const muteLabel = t(lang, muted ? "unmute" : "mute");
-  const iconButton = "grid h-9 w-9 flex-none place-items-center rounded-full border-[1.5px] border-ink text-ink transition hover:bg-ink hover:text-paper active:scale-95";
+  const iconButton = "grid h-9 w-9 flex-none place-items-center rounded-full border border-rule/70 bg-card text-ink shadow-edge transition hover:bg-mist active:scale-95";
   return (
     <header className="z-10 flex flex-none items-center gap-1.5 px-4 pb-2.5 pt-[max(0.75rem,env(safe-area-inset-top))] lg:pt-[52px]">
       <a href="#" aria-label={t(lang, "homeBtn")} title={t(lang, "homeBtn")} className={cx(iconButton, "lg:hidden")}>
@@ -42,7 +42,7 @@ export function Header({ lang, picked, onLang, muted, onToggleMute, canSpeak, on
       <label className="relative">
         <span className="sr-only">Language</span>
         <select value={picked ?? lang} onChange={(e) => onLang(e.target.value)} disabled={locked}
-          className="h-9 max-w-[5.6rem] cursor-pointer appearance-none rounded-full border-[1.5px] border-ink bg-transparent pl-3.5 pr-8 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-ink transition hover:bg-ink hover:text-paper disabled:cursor-not-allowed disabled:opacity-50">
+          className="h-9 max-w-[5.6rem] cursor-pointer appearance-none rounded-full border border-rule/70 bg-card pl-3.5 pr-8 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-ink shadow-edge transition hover:bg-mist disabled:cursor-not-allowed disabled:opacity-50">
           {LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.label}</option>)}
         </select>
         <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-current opacity-70" />

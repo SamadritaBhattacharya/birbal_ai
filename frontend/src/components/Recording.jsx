@@ -33,7 +33,7 @@ export function RecordSwitch({ lang, available, done, on, onToggle, recordingSin
   return (
     <div className="mb-3 flex flex-wrap items-center gap-3 self-start">
       <button type="button" role="switch" aria-checked={on && usable} disabled={!usable} onClick={onToggle}
-        className="inline-flex min-h-[48px] items-center gap-3 rounded-full border-[1.5px] border-ink bg-card pl-2 pr-4 text-[14px] font-semibold text-ink transition hover:bg-paper disabled:cursor-not-allowed disabled:opacity-50">
+        className="inline-flex min-h-[48px] items-center gap-3 rounded-full border border-rule/70 bg-card shadow-edge pl-2 pr-4 text-[14px] font-semibold text-ink transition hover:bg-paper disabled:cursor-not-allowed disabled:opacity-50">
         <span aria-hidden="true" className={cx("relative h-6 w-10 rounded-full transition-colors", on && usable ? "bg-sindoor" : "bg-rule")}>
           <span className={cx("absolute top-0.5 h-5 w-5 rounded-full bg-card shadow transition-all", on && usable ? "left-[18px]" : "left-0.5")} />
         </span>

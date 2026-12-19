@@ -5,7 +5,7 @@
 
 import {
   ArrowRight, Calculator, Cctv, Moon, Sun, Check, CircleHelp, Ear, GraduationCap, Globe, Headphones, Languages, Lock, Mic, ReceiptText, Rotate3d, Scale,
-  PhoneCall, Scissors, Siren, Smartphone, Wheat,
+  MoveHorizontal, PhoneCall, Scissors, Siren, Smartphone, Wheat,
   ShieldCheck, WifiOff,
 } from "lucide-react";
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
@@ -193,6 +193,7 @@ function HeroStage({ ready }) {
       <div aria-hidden="true" className="lp-orb-in absolute bottom-[4%] left-1/2 aspect-square h-[76%] -translate-x-1/2 rounded-full bg-gradient-to-b from-white via-[#EEF6F7] to-[#D5DBEE] shadow-[0_50px_110px_-44px_rgba(20,24,43,.28),inset_0_2px_0_#fff] dark:from-[#232C55] dark:via-[#161C3D] dark:to-[#0C1128] dark:shadow-[0_0_140px_-20px_rgba(80,110,255,.5),inset_0_2px_0_rgba(255,255,255,.12)]" />
       <div role="img" aria-label="A pair of white wireless earbuds floating in front of soft rings. Drag to turn them." className="absolute inset-0">
         {flat || !ready ? still : <Suspense fallback={still}><EarbudScene className="h-full w-full" onFail={fail} /></Suspense>}
+        {!flat && ready && <p className="pointer-events-none absolute bottom-[3%] left-1/2 m-0 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-white/70 px-3 py-1 text-[11px] font-semibold tracking-wide text-ink-soft shadow-edge backdrop-blur dark:bg-white/10 dark:text-white/70"><MoveHorizontal className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />Drag to turn</p>}
       </div>
     </div>
   );
@@ -1224,6 +1225,32 @@ function Footer() {
 const GREET = ["Sun raha hoon…", "শুনছি…", "Listening…", "सुन रहा हूँ…"];
 
 /** The opening screen: one earbud, rings spreading from it, a count to 100, then a circle wipe opens the page. */
+/** A glossy earbud drawn in SVG: pearl shell, silicone tip with a speaker grille, a stem, a soft contact shadow. */
+function LoaderBud({ className = "" }) {
+  return (
+    <svg viewBox="0 0 160 230" className={className} aria-hidden="true">
+      <defs>
+        <radialGradient id="lbShell" cx="38%" cy="26%" r="80%"><stop offset="0" stopColor="#FFFFFF" /><stop offset=".45" stopColor="#EEF1FA" /><stop offset="1" stopColor="#B7C0DB" /></radialGradient>
+        <linearGradient id="lbStem" x1="0" x2="1"><stop offset="0" stopColor="#C9D0E4" /><stop offset=".35" stopColor="#FFFFFF" /><stop offset="1" stopColor="#B4BDD8" /></linearGradient>
+        <radialGradient id="lbTip" cx="40%" cy="35%" r="75%"><stop offset="0" stopColor="#D9DEEE" /><stop offset="1" stopColor="#7F8BB0" /></radialGradient>
+        <radialGradient id="lbGlow"><stop offset="0" stopColor="#3DDC97" /><stop offset="1" stopColor="#3DDC97" stopOpacity="0" /></radialGradient>
+        <filter id="lbBlur"><feGaussianBlur stdDeviation="4" /></filter>
+      </defs>
+      <ellipse cx="86" cy="218" rx="30" ry="6" fill="#14182B" opacity=".28" filter="url(#lbBlur)" />
+      <rect x="72" y="96" width="30" height="116" rx="15" fill="url(#lbStem)" />
+      <rect x="82" y="120" width="4" height="46" rx="2" fill="#2B3350" opacity=".85" />
+      <path d="M44 72 C42 38 70 20 100 26 C130 32 140 66 124 96 C112 118 88 124 68 116 C52 109 45 92 44 72 Z" fill="url(#lbShell)" />
+      <path d="M62 44 C74 32 98 30 112 40" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" opacity=".95" />
+      <ellipse cx="108" cy="58" rx="7" ry="4" fill="#fff" opacity=".7" transform="rotate(-28 108 58)" />
+      <ellipse cx="36" cy="78" rx="18" ry="23" fill="url(#lbTip)" />
+      <ellipse cx="33" cy="78" rx="10" ry="15" fill="#2A3158" />
+      {[[30, 70], [35, 76], [30, 82], [36, 88], [31, 63], [36, 69], [31, 76], [36, 82]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="1.5" fill="#6D79A8" />)}
+      <circle cx="112" cy="92" r="9" fill="url(#lbGlow)" /><circle cx="112" cy="92" r="3.2" fill="#16825A" />
+      {[0, 1, 2].map((i) => <path key={i} className="lp-ring" d={`M${14 - i * 9} ${60 - i * 5} q-8 ${18 + i * 5} 0 ${36 + i * 10}`} fill="none" stroke="#3358F4" strokeWidth="3.5" strokeLinecap="round" style={{ animationDelay: `${i * 0.4}s` }} />)}
+    </svg>
+  );
+}
+
 function Loader({ dark, onDone }) {
   const [pct, setPct] = useState(0);
   const [out, setOut] = useState(false);
@@ -1251,17 +1278,27 @@ function Loader({ dark, onDone }) {
       <div aria-hidden="true" className="absolute inset-0 [background-image:radial-gradient(46%_40%_at_14%_8%,rgba(51,88,244,.16),transparent_70%),radial-gradient(40%_36%_at_88%_12%,rgba(201,60,55,.12),transparent_70%),radial-gradient(50%_40%_at_50%_100%,rgba(51,88,244,.10),transparent_70%)]" />
       <div aria-hidden="true" className="absolute inset-0 opacity-60 [background-image:linear-gradient(rgba(120,130,170,.10)_1px,transparent_1px),linear-gradient(90deg,rgba(120,130,170,.10)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(60%_55%_at_50%_45%,#000,transparent)]" />
       <div className="lp-load-core relative flex flex-col items-center">
-        <div className="relative grid h-[min(62vw,300px)] w-[min(62vw,300px)] place-items-center">
-          {[0, 0.8, 1.6].map((d) => <span key={d} className="lp-load-ring absolute inset-0 rounded-full border-2 border-azure/50" style={{ animationDelay: `${d}s` }} />)}
-          <span className="absolute inset-[14%] rounded-full bg-gradient-to-b from-white via-[#E4EAFB] to-[#BFCBF0] shadow-[0_30px_80px_-24px_rgba(51,88,244,.55),inset_0_2px_0_#fff] dark:from-[#26305E] dark:via-[#171E42] dark:to-[#0C1128] dark:shadow-[0_0_90px_-10px_rgba(80,110,255,.6),inset_0_2px_0_rgba(255,255,255,.12)]" />
-          <Earbud className="lp-float relative w-[44%] drop-shadow-[0_22px_22px_rgba(20,24,43,.3)]" />
+        <div className="relative grid h-[min(78vw,340px)] w-[min(78vw,340px)] place-items-center">
+          {/* ripples that keep leaving the centre */}
+          {[0, 0.9, 1.8].map((d) => <span key={d} className="lp-load-ring absolute inset-[22%] rounded-full border border-azure/40" style={{ animationDelay: `${d}s` }} />)}
+          {/* the rings fill in from the middle out as the page loads: each one darkens, the last is traced by an arc */}
+          <svg aria-hidden="true" viewBox="0 0 320 320" className="absolute inset-0 h-full w-full overflow-visible">
+            {[0, 1, 2, 3, 4].map((i) => {
+              const k = Math.max(0, Math.min(1, (pct / 100) * 5 - i));
+              const from = dark ? [66, 82, 150] : [165, 181, 255], to = dark ? [168, 186, 255] : [24, 44, 170];
+              const c = from.map((v, n) => Math.round(v + (to[n] - v) * k));
+              return <circle key={i} cx="160" cy="160" r={62 + i * 21} fill="none" stroke={`rgb(${c})`} strokeWidth={1.4 + k * 1.6} opacity={0.35 + 0.65 * k} />;
+            })}
+            <circle cx="160" cy="160" r="160" fill="none" stroke={dark ? "#A8BAFF" : "#14182B"} strokeWidth="3" strokeLinecap="round" pathLength="100" strokeDasharray={`${pct} 100`} transform="rotate(-90 160 160)" />
+          </svg>
+          <span className="absolute inset-[22%] rounded-full bg-gradient-to-b from-white via-[#E9EEFC] to-[#C3CEF0] shadow-[0_30px_70px_-22px_rgba(51,88,244,.55),inset_0_2px_0_#fff] dark:from-[#26305E] dark:via-[#171E42] dark:to-[#0C1128] dark:shadow-[0_0_80px_-10px_rgba(80,110,255,.6),inset_0_2px_0_rgba(255,255,255,.12)]" />
+          <div aria-hidden="true" className="lp-stage3d relative flex w-[62%] items-end justify-center">
+            <LoaderBud className="lp-turn-a relative -mr-[6%] w-[48%]" />
+            <LoaderBud className="lp-turn-b relative -ml-[6%] w-[48%] [scale:-1_1]" />
+          </div>
         </div>
-        <div className="mt-6 leading-none"><Wordmark className="text-[38px]" /></div>
-        <p className="mt-3 h-5 text-[14px] font-semibold text-ink-soft" key={Math.floor(pct / 26)}><span className="lp-pop inline-block">{GREET[Math.min(3, Math.floor(pct / 26))]}</span></p>
-        <div className="mt-6 flex w-[min(70vw,300px)] items-center gap-3">
-          <span className="h-[5px] flex-1 overflow-hidden rounded-full bg-ink/10"><span className="block h-full rounded-full bg-gradient-to-r from-azure to-sindoor" style={{ width: `${pct}%` }} /></span>
-          <span className="w-10 text-right text-[13px] font-bold tabular-nums text-ink-soft">{pct}%</span>
-        </div>
+        <div className="mt-5 leading-none"><Wordmark className="text-[36px]" /></div>
+        <p className="mt-3 flex h-5 items-center gap-2 text-[14px] font-semibold text-ink-soft" key={Math.floor(pct / 26)}><span className="lp-pop inline-block">{GREET[Math.min(3, Math.floor(pct / 26))]}</span><span className="tabular-nums text-ink">{pct}%</span></p>
       </div>
     </div>
   );

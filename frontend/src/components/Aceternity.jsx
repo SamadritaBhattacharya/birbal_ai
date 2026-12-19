@@ -10,33 +10,42 @@ const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matc
  *  middle of the screen (Aceternity's "container scroll animation"). */
 export function ContainerScroll({ children, className = "" }) {
   const ref = useRef(null);
+  const tilt = useRef(null);
+  const glow = useRef(null);
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return undefined;
-    const set = (p) => {
-      el.style.setProperty("--rot", `${((1 - p) * 24).toFixed(2)}deg`);
-      el.style.setProperty("--sc", (0.93 + 0.07 * p).toFixed(3));
-      el.style.setProperty("--ty", `${((1 - p) * 36).toFixed(1)}px`);
-      el.style.setProperty("--glow", (0.25 + 0.75 * p).toFixed(2));
+    const el = ref.current, inner = tilt.current, halo = glow.current;
+    if (!el || !inner) return undefined;
+    // Written straight to the element (no CSS variables), so a frame never restyles the whole mock-up.
+    const paint = (p) => {
+      const e = p * p * (3 - 2 * p); // smoothstep: eases in and out at both ends
+      inner.style.transform = `translate3d(0, ${((1 - e) * 36).toFixed(1)}px, 0) rotateX(${((1 - e) * 22).toFixed(2)}deg) scale(${(0.94 + 0.06 * e).toFixed(4)})`;
+      if (halo) halo.style.opacity = (0.25 + 0.75 * e).toFixed(3);
     };
-    if (reduced()) { set(1); return undefined; }
-    let raf = 0;
-    const on = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const r = el.getBoundingClientRect(), vh = window.innerHeight;
-        set(Math.max(0, Math.min(1, (vh * 0.95 - r.top) / (vh * 0.7))));
-      });
+    if (reduced()) { paint(1); return undefined; }
+    let target = 0, current = null, raf = 0;
+    const measure = () => {
+      const r = el.getBoundingClientRect(), vh = window.innerHeight;
+      target = Math.max(0, Math.min(1, (vh * 0.98 - r.top) / (vh * 0.85)));
+      if (current === null) current = target;
     };
+    // Follow the scroll with a little inertia instead of jumping to it.
+    const frame = () => {
+      raf = 0;
+      current += (target - current) * 0.14;
+      if (Math.abs(target - current) < 0.0008) current = target;
+      paint(current);
+      if (current !== target) raf = requestAnimationFrame(frame);
+    };
+    const on = () => { measure(); if (!raf) raf = requestAnimationFrame(frame); };
     on();
     window.addEventListener("scroll", on, { passive: true });
     window.addEventListener("resize", on);
     return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", on); window.removeEventListener("resize", on); };
   }, []);
   return (
-    <div ref={ref} className={`relative ${className}`} style={{ perspective: "1400px" }}>
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-[8%] bottom-0 h-[40%] rounded-[50%] bg-azure/25 blur-3xl" style={{ opacity: "var(--glow, 1)" }} />
-      <div className="will-change-transform" style={{ transform: "translateY(var(--ty, 0)) rotateX(var(--rot, 0deg)) scale(var(--sc, 1))", transformOrigin: "50% 0%" }}>
+    <div ref={ref} className={`relative ${className}`} style={{ perspective: "1600px" }}>
+      <div ref={glow} aria-hidden="true" className="pointer-events-none absolute inset-x-[8%] bottom-0 h-[40%] rounded-[50%] bg-azure/25 blur-3xl" style={{ opacity: 0.25 }} />
+      <div ref={tilt} className="will-change-transform [backface-visibility:hidden]" style={{ transformOrigin: "50% 0%", transform: "translate3d(0, 36px, 0) rotateX(22deg) scale(.94)" }}>
         {children}
       </div>
     </div>

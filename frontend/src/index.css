@@ -371,19 +371,61 @@ html.dark body::before { display: none; }
 .dark select, .dark input, .dark textarea { color-scheme: dark; }
 .dark .\!text-ink { color: #EEF1FA !important; }
 
-/* A lighter dark for the app: the page glows behind a visible phone, and the screen is navy, not black. */
-html.app-dark { background: radial-gradient(60% 55% at 50% 42%, #1B2552 0%, #0E1430 55%, #080B18 100%) fixed; }
-.dark .dev-inner { border-color: #343E6B !important; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 40px 110px -20px rgba(70, 100, 255, 0.45) !important; }
+/* The app's dark: warm graphite, not navy. A soft grey stage, a charcoal phone, hairline cards, and amber for the one action. */
+html.app-dark { background: radial-gradient(70% 60% at 50% 38%, #4B4E57 0%, #2B2D33 52%, #17181C 100%) fixed; }
+.dark .dev-inner { border-color: #0C0D10 !important; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.20), 0 0 0 7px rgba(255, 255, 255, 0.06), 0 50px 100px -24px rgba(0, 0, 0, 0.75) !important; }
 .dark .app-bg {
-  background-color: #121936;
+  background-color: #17181C;
   background-image:
-    radial-gradient(60% 40% at 15% 0%, rgba(80, 110, 255, 0.20), transparent 70%),
-    radial-gradient(50% 34% at 100% 0%, rgba(255, 110, 100, 0.10), transparent 70%),
-    radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1.2px);
+    radial-gradient(70% 36% at 50% 0%, rgba(247, 198, 91, 0.10), transparent 72%),
+    radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1.2px);
 }
-html.app-dark .surface, html.app-dark .pinned, html.app-dark .bg-card { background-color: #1A2347; border-color: rgba(255, 255, 255, 0.12); }
-html.app-dark .bg-mist { background-color: #232D5A; }
-html.app-dark [class*="bg-white/"] { background-color: rgba(26, 35, 71, 0.9); }
-html.app-dark .bg-ink { background-color: #0D1230; }
-html.app-dark .border-rule { border-color: rgba(255, 255, 255, 0.12); }
-.dark a.fixed.rounded-full { background-color: rgba(26, 35, 71, 0.92); color: #EEF1FA; border-color: rgba(255, 255, 255, 0.16); }
+html.app-dark .surface, html.app-dark .pinned, html.app-dark .bg-card { background-color: #212329; border-color: rgba(255, 255, 255, 0.09); }
+html.app-dark .bg-mist { background-color: #2B2E36; }
+html.app-dark [class*="bg-white/"] { background-color: rgba(33, 35, 41, 0.92); }
+html.app-dark .bg-ink { background-color: #0E0F12; }
+html.app-dark .border-rule { border-color: rgba(255, 255, 255, 0.10); }
+html.app-dark .border-ink { border-color: rgba(255, 255, 255, 0.22); }
+html.app-dark .text-ink-soft { color: #A6A9B4; }
+html.app-dark .text-azure { color: #F7C65B; }
+html.app-dark .btn-primary { background-color: #F7C65B; color: #17181C; }
+html.app-dark .btn-primary:hover { background-color: #FFD982; }
+html.app-dark .btn-quiet { background-color: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.14); color: #F1F2F5; }
+html.app-dark .bg-azure { background-color: #F7C65B; color: #17181C; }
+html.app-dark .bg-azure svg { color: #17181C; }
+html.app-dark .hover\:bg-azure:hover { background-color: #F7C65B; color: #17181C; }
+html.app-dark a.fixed.rounded-full { background-color: rgba(33, 35, 41, 0.95); color: #F1F2F5; border-color: rgba(255, 255, 255, 0.18); }
+
+/* ---- The app, sleeker: soft plates, hairlines and quiet shadows (after Nothing's ear app) ---- */
+.orb-shell {
+  background: radial-gradient(circle at 50% 30%, #fff 0%, #EEF1F7 70%, #E3E8F3 100%);
+  box-shadow: 0 30px 60px -28px rgba(20,24,43,.30), inset 0 2px 0 #fff, inset 0 -10px 24px rgba(20,24,43,.05);
+}
+.orb-well {
+  background: radial-gradient(circle at 50% 35%, #F7F9FD, #E8ECF5);
+  box-shadow: inset 0 6px 16px rgba(20,24,43,.10), inset 0 -2px 0 #fff;
+}
+.dark .orb-shell { background: radial-gradient(circle at 50% 30%, #2D3039, #1E2026 75%); box-shadow: 0 30px 60px -28px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.08); }
+.dark .orb-well { background: radial-gradient(circle at 50% 35%, #262930, #1B1D22); box-shadow: inset 0 8px 18px rgba(0,0,0,.45), inset 0 -1px 0 rgba(255,255,255,.05); }
+.dark .ring-white { --tw-ring-color: #2F333C; }
+
+.app-bg .surface, .app-bg .pinned { border-radius: 24px; border-color: rgba(227,231,241,.7); box-shadow: 0 1px 0 #fff inset, 0 14px 34px -22px rgba(20,24,43,.25); }
+.app-bg .label { letter-spacing: .14em; font-family: "Figtree", ui-monospace, monospace; }
+.app-bg .btn-primary { border-radius: 999px; }
+.app-bg .btn-quiet { border-radius: 999px; background: #fff; border: 1px solid rgba(227,231,241,.9); box-shadow: 0 6px 16px -10px rgba(20,24,43,.25); }
+.dark .app-bg .btn-quiet { background: #2B2E36; border-color: rgba(255,255,255,.08); }
+.dark .app-bg .surface, .dark .app-bg .pinned { box-shadow: 0 1px 0 rgba(255,255,255,.05) inset, 0 14px 34px -22px rgba(0,0,0,.7); border-color: rgba(255,255,255,.06); }
+
+/* Loader earbuds: a pair turning in real perspective. */
+.lp-stage3d { perspective: 700px; transform-style: preserve-3d; }
+@keyframes lp-turn-a { 0%,100% { transform: translateY(0) rotateY(-34deg) rotateZ(-6deg); } 50% { transform: translateY(-12px) rotateY(30deg) rotateZ(-2deg); } }
+@keyframes lp-turn-b { 0%,100% { transform: translateY(-8px) rotateY(30deg) rotateZ(6deg); } 50% { transform: translateY(4px) rotateY(-34deg) rotateZ(2deg); } }
+.lp-turn-a { animation: lp-turn-a 4.2s ease-in-out infinite; transform-style: preserve-3d; filter: drop-shadow(0 18px 16px rgba(20,24,43,.25)); }
+.lp-turn-b { animation: lp-turn-b 4.2s ease-in-out infinite; transform-style: preserve-3d; filter: drop-shadow(0 18px 16px rgba(20,24,43,.25)); }
+@media (prefers-reduced-motion: reduce) { .lp-turn-a, .lp-turn-b { animation: none; } }
+
+/* Dark: hover and focus fills on the deals table (the light "mist" colour made rows white). */
+html.app-dark .hover\:bg-mist:hover,
+html.app-dark .group:hover .group-hover\:bg-mist,
+html.app-dark .focus-visible\:bg-mist:focus-visible { background-color: #333743; }
+html.app-dark .hover\:bg-mist:hover, html.app-dark .group:hover .group-hover\:bg-mist { color: #F2F3F7; }
