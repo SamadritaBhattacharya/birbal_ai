@@ -14,7 +14,9 @@ import { BirbalAvatar } from "./components/BirbalAvatar.jsx";
 import { ContainerScroll, FlipWords, GridBackground, Spotlight } from "./components/Aceternity.jsx";
 import { Chip, Earbud, EarbudPair, Showcase } from "./components/Showcase.jsx";
 
-const EarbudScene = lazy(() => import("./components/EarbudScene.jsx"));
+const loadScene = () => import("./components/EarbudScene.jsx");
+const EarbudScene = lazy(loadScene);
+if (typeof window !== "undefined") window.setTimeout(loadScene, 0); // fetch the chunk while the opening screen plays; the scene itself mounts after it
 import { Badge, ButtonLink, Card, cn } from "./components/ui.jsx";
 
 const APP = "#/app";
@@ -180,7 +182,7 @@ const PHRASES = [
 ];
 
 /** The 3D earbuds (three.js, loaded only here), with a flat picture while it loads or if WebGL is missing. */
-function HeroStage() {
+function HeroStage({ ready }) {
   const [flat, setFlat] = useState(false);
   const fail = useCallback(() => setFlat(true), []);
   const still = (
@@ -190,7 +192,7 @@ function HeroStage() {
     <div className="absolute inset-0">
       <div aria-hidden="true" className="lp-orb-in absolute bottom-[4%] left-1/2 aspect-square h-[76%] -translate-x-1/2 rounded-full bg-gradient-to-b from-[#F6F8FD] via-[#DDE4F8] to-[#B9C6EE] shadow-[0_50px_120px_-40px_rgba(51,88,244,.45),inset_0_2px_0_#fff] dark:from-[#232C55] dark:via-[#161C3D] dark:to-[#0C1128] dark:shadow-[0_0_140px_-20px_rgba(80,110,255,.5),inset_0_2px_0_rgba(255,255,255,.12)]" />
       <div role="img" aria-label="A pair of white wireless earbuds floating in front of soft rings. Drag to turn them." className="absolute inset-0">
-        {flat ? still : <Suspense fallback={still}><EarbudScene className="h-full w-full" onFail={fail} /></Suspense>}
+        {flat || !ready ? still : <Suspense fallback={still}><EarbudScene className="h-full w-full" onFail={fail} /></Suspense>}
       </div>
     </div>
   );
@@ -220,26 +222,25 @@ function HeroMaths() {
   const principal = 20000, months = 12;
   const interest = (principal * rate * months) / 100, annual = rate * 12;
   return (
-    <div className="p-4 lg:p-5">
+    <div className="p-4">
       <div className="flex items-center justify-between">
         <p className="label text-azure">Try the maths</p>
         <span className="rounded-full bg-white/70 px-2.5 py-1 text-[11px] font-semibold text-ink-soft">Example loan</span>
       </div>
-      <p className="mt-3 text-[13px] text-ink-soft">{inr(principal)} for {months} months, at <strong className="text-ink">{rate.toFixed(1).replace(".0", "")} rupaye sainkda</strong> a month</p>
+      <p className="mt-2.5 text-[12px] text-ink-soft">{inr(principal)} for {months} months, at <strong className="text-ink">{rate.toFixed(1).replace(".0", "")} rupaye sainkda</strong> a month</p>
       <input type="range" min="1" max="5" step="0.5" value={rate} aria-label="Interest per hundred rupees, per month"
         onChange={(e) => { touched.current = true; setRate(+e.target.value); }}
-        className="mt-3 h-2 w-full cursor-pointer accent-azure" />
-      <div className="mt-4 flex items-end gap-2">
-        <p className="poster text-[clamp(40px,min(4.4vw,7.4vh),66px)] font-normal leading-none tracking-[-0.045em] text-sindoor tabular-nums">{annual % 1 ? annual.toFixed(1) : annual}%</p>
-        <p className="pb-1.5 text-[14px] font-semibold text-ink-soft">a year</p>
+        className="mt-2 h-2 w-full cursor-pointer accent-azure" />
+      <div className="mt-3 flex items-end gap-2">
+        <p className="poster text-[clamp(32px,min(3.2vw,5.6vh),48px)] font-normal leading-none tracking-[-0.045em] text-sindoor tabular-nums">{annual % 1 ? annual.toFixed(1) : annual}%</p>
+        <p className="pb-1 text-[13px] font-semibold text-ink-soft">a year</p>
       </div>
-      <p className="mt-2 rounded-xl bg-white/70 px-3 py-2 text-[13px] font-semibold tabular-nums text-ink">{inr(principal)} × {rate}% × {months} = <span className="text-sindoor">{inr(interest)}</span> interest</p>
-      <div className="mt-3 space-y-2 text-[12px] font-semibold text-ink-soft">
+      <p className="mt-2 rounded-xl bg-white/70 px-2.5 py-1.5 text-[12px] font-semibold tabular-nums text-ink">{inr(principal)} × {rate}% × {months} = <span className="text-sindoor">{inr(interest)}</span> interest</p>
+      <div className="mt-2.5 space-y-1.5 text-[11px] font-semibold text-ink-soft">
         {[["Their rate", annual, "bg-sindoor"], ["Bank (Kisan card)", BANK_RATE, "bg-bank"]].map(([name, v, c]) => (
-          <div key={name} className="flex items-center gap-2"><span className="w-[104px] shrink-0">{name}</span><span className="h-2 flex-1 overflow-hidden rounded-full bg-white/70"><span className={cn("block h-full rounded-full transition-[width] duration-300", c)} style={{ width: `${Math.min(100, (v / 60) * 100)}%` }} /></span><span className="w-9 text-right tabular-nums text-ink">{v % 1 ? v.toFixed(1) : v}%</span></div>
+          <div key={name} className="flex items-center gap-2"><span className="w-[92px] shrink-0">{name}</span><span className="h-2 flex-1 overflow-hidden rounded-full bg-white/70"><span className={cn("block h-full rounded-full transition-[width] duration-300", c)} style={{ width: `${Math.min(100, (v / 60) * 100)}%` }} /></span><span className="w-9 text-right tabular-nums text-ink">{v % 1 ? v.toFixed(1) : v}%</span></div>
         ))}
       </div>
-      <p className="mt-3 text-[11px] leading-snug text-ink-soft [@media(max-height:780px)]:hidden">Birbal’s own code does this sum and shows it. The AI never works out a number.</p>
     </div>
   );
 }
@@ -272,18 +273,17 @@ function HeroLang() {
   const [phrase, name] = LANG_DEMO[i];
   const done = n >= phrase.length;
   return (
-    <div className="p-4">
+    <div className="p-3.5">
       <div className="flex items-center justify-between">
         <p className="label inline-flex items-center gap-1.5 text-azure"><Globe size={13} aria-hidden="true" />Auto language</p>
         <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-ink-soft"><span className="lp-rec h-1.5 w-1.5 rounded-full bg-sindoor" />live</span>
       </div>
-      <p className="mt-2 min-h-[26px] text-[17px] font-semibold leading-snug text-ink" aria-live="off">“{phrase.slice(0, n)}<span className="ml-0.5 inline-block h-[1em] w-[2px] translate-y-[2px] bg-azure/70" />”</p>
+      <p className="mt-1.5 min-h-[22px] text-[15px] font-semibold leading-snug text-ink" aria-live="off">“{phrase.slice(0, n)}<span className="ml-0.5 inline-block h-[1em] w-[2px] translate-y-[2px] bg-azure/70" />”</p>
       <div className="mt-2 flex flex-wrap items-center gap-1.5">
         {LANG_DEMO.map(([, l], k) => (
           <span key={l} className={cn("rounded-full px-2.5 py-1 text-[11px] font-bold transition-colors duration-300", k === i && done ? "bg-azure text-white" : "bg-white/70 text-ink-soft")}>{l.split(" · ")[0]}</span>
         ))}
       </div>
-      <p className="mt-2 text-[11px] leading-snug text-ink-soft">{done ? `Heard as ${name}. Replies follow.` : "Listening…"} No picking a language first.</p>
     </div>
   );
 }
@@ -328,7 +328,7 @@ function FeatureIcon({ kind }) {
   );
 }
 
-function Hero() {
+function Hero({ ready }) {
   const heroRef = useRef(null);
   useHeroScroll(heroRef);
   const buds = [
@@ -343,16 +343,17 @@ function Hero() {
       <Spotlight className="inset-0" />
       <div className="relative mx-auto grid max-w-[1360px] gap-5 px-5 lg:h-[clamp(560px,calc(100svh-92px),880px)] lg:grid-cols-12 lg:grid-rows-[minmax(0,1fr)_auto] lg:gap-x-6 lg:px-8">
         {/* the headline, free on the page */}
-        <div className="relative z-10 flex flex-col justify-center lg:col-span-7 lg:row-start-1 lg:pr-6 [transform:translateY(calc(var(--p,0)*-46px))] [opacity:calc(1-var(--p,0)*0.9)]">
-          <Badge className="lp-pop w-fit py-1.5 pl-2 pr-4">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-sindoor px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.08em] text-white"><span className="lp-rec h-1.5 w-1.5 rounded-full bg-white" />Rec</span>
-            The fear of being heard
-          </Badge>
+        <div className="relative z-10 flex flex-col justify-center lg:col-span-6 lg:row-start-1 lg:pr-6 [transform:translateY(calc(var(--p,0)*-46px))] [opacity:calc(1-var(--p,0)*0.9)]">
+          <div className="lp-pop flex w-fit items-center gap-3 rounded-full border border-sindoor/25 bg-sindoor/10 py-2 pl-2.5 pr-5 shadow-edge">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-sindoor px-3 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-white"><span className="lp-rec h-1.5 w-1.5 rounded-full bg-white" />Rec</span>
+            <span className="text-[15px] font-bold uppercase tracking-[0.1em] text-sindoor lg:text-[16px]">Fear of being heard</span>
+            <span aria-hidden="true" className="hidden items-end gap-[3px] min-[480px]:inline-flex">{Array.from({ length: 7 }, (_, i) => <span key={i} className="lp-eq w-[3px] rounded-full bg-sindoor/70" style={{ height: `${8 + ((i * 5) % 12)}px`, animationDelay: `${-i * 120}ms` }} />)}</span>
+          </div>
           <h1 className="poster mt-5 max-w-[14ch] text-[clamp(38px,10vw,60px)] font-normal leading-[1] tracking-[-0.05em] text-ink lg:mt-[clamp(14px,3vh,30px)] lg:max-w-[13ch] lg:text-[clamp(40px,min(5.4vw,8.8vh),96px)]">
-            <span className="lp-mask [text-wrap:balance]"><span>Sainkda sounds small. <span className="whitespace-nowrap bg-gradient-to-r from-sindoor to-[#E8794F] bg-clip-text text-transparent">36% a year</span> doesn’t.</span></span>
+            <span className="lp-mask [text-wrap:balance]"><span>Sainkda sounds small. <span className="relative whitespace-nowrap bg-gradient-to-r from-sindoor to-[#E8794F] bg-clip-text text-transparent">36% a year<svg aria-hidden="true" viewBox="0 0 300 14" preserveAspectRatio="none" className="absolute bottom-[0.02em] left-0 h-[0.12em] w-full overflow-visible"><path d="M3 9 C60 2, 130 13, 190 6 S270 4, 297 8" fill="none" stroke="#E8794F" strokeWidth="5" strokeLinecap="round" className="lp-underline" /></svg></span> doesn’t.</span></span>
           </h1>
-          <p className="mt-4 max-w-[29rem] text-[clamp(15px,1.3vw,18px)] leading-relaxed text-ink-soft lg:mt-[clamp(10px,2.4vh,22px)] [@media(max-height:720px)]:hidden">
-            A CCTV camera does not catch everyone. The fear of being caught keeps everyone honest. Birbal brings that fear of being heard to a spoken loan, and <strong className="font-semibold text-ink">whispers the real cost into your earbud</strong> before you say haan.
+          <p className="mt-4 max-w-[31rem] text-[clamp(15px,1.3vw,18px)] leading-relaxed text-ink-soft lg:mt-[clamp(10px,2.4vh,22px)] [@media(max-height:720px)]:hidden">
+            Nobody lies to a camera they can see. It does not catch everyone; the fear of being caught keeps everyone honest. Birbal brings that to the loan table: when a deal is <strong className="font-semibold text-ink">heard and checked</strong>, “teen rupaye sainkda” has to become a real number. It reaches only your earbud, before you say haan.
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3 lg:mt-[clamp(12px,3vh,28px)]">
             <MovingButton large>Try Birbal</MovingButton>
@@ -361,29 +362,18 @@ function Hero() {
         </div>
 
         {/* the 3D earbuds, behind everything */}
-        <div className="relative z-0 -mx-5 h-[380px] lg:absolute lg:bottom-[72px] lg:left-[30%] lg:right-[24%] lg:top-0 lg:mx-0 lg:h-auto [transform:translateY(calc(var(--p,0)*-26px))]">
-          <HeroStage />
+        <div className="relative z-0 -mx-5 h-[380px] lg:absolute lg:bottom-[72px] lg:left-[42%] lg:right-[20%] lg:top-0 lg:mx-0 lg:h-auto [transform:translateY(calc(var(--p,0)*-26px))]">
+          <HeroStage ready={ready} />
           <Chip icon={Ear} className="lp-float pointer-events-none absolute left-[6%] top-[12%] hidden lg:inline-flex" style={{ "--r": "0deg" }}>“Yeh saal ka 36% hai.”</Chip>
-          <Chip icon={Cctv} tone="bank" className="lp-float pointer-events-none absolute right-[16%] top-[2%] hidden lg:inline-flex" style={{ animationDelay: "-1.6s" }}>Like CCTV, for a loan</Chip>
-          <Chip icon={Headphones} tone="ink" className="lp-float pointer-events-none absolute bottom-[16%] left-[2%] hidden lg:inline-flex" style={{ animationDelay: "-2.4s" }}>Only you hear this</Chip>
-          <span className="pointer-events-none absolute bottom-[9%] left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-rule bg-white/80 px-3 py-1 text-[12px] font-semibold text-ink-soft backdrop-blur"><Rotate3d size={14} aria-hidden="true" />Drag to turn</span>
         </div>
 
         {/* glass cards on the right */}
-        <div className="relative z-10 flex flex-col justify-center gap-4 lg:col-span-4 lg:col-start-9 lg:row-start-1 lg:gap-5">
+        <div className="relative z-10 flex flex-col justify-center gap-4 lg:col-span-3 lg:col-start-10 lg:row-start-1 lg:gap-4">
           <div className="[transform:translateY(calc(var(--p,0)*-70px))]"><div className="lp-card-in" style={{ "--d": "0.55s" }}>
             <div className={cn(glass, "lp-float")} style={{ animationDelay: "-1s" }}><HeroMaths /></div>
           </div></div>
           <div className="[transform:translateY(calc(var(--p,0)*-52px))]"><div className="lp-card-in" style={{ "--d": "0.7s" }}>
             <div className={cn(glass, "lp-float")} style={{ animationDelay: "-2.2s" }}><HeroLang /></div>
-          </div></div>
-          <div className="[transform:translateY(calc(var(--p,0)*-34px))] [@media(max-height:820px)]:hidden"><div className="lp-card-in" style={{ "--d": "0.9s" }}>
-            <a href={APP} className={cn(glass, "group block p-4 transition-all duration-300 hover:-translate-y-1")}>
-              <div className="flex items-center justify-between gap-2"><p className="text-[15px] font-bold leading-tight">A spoken receipt</p><span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-bank/10 px-2 py-0.5 text-[10px] font-bold text-bank"><Check size={11} strokeWidth={3} aria-hidden="true" />Dono ne sign kiya</span></div>
-              <p className="mt-2 text-[13px] font-semibold tabular-nums text-ink">₹20,000 · 2 rupaye sainkda · 10 mahine</p>
-              <p className="mt-1 text-[12px] leading-snug text-ink-soft">Three taps to confirm. The lender signs on their own phone.</p>
-              <span className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.08em] text-sindoor">See it <ArrowRight size={12} className="transition-transform group-hover:translate-x-1" aria-hidden="true" /></span>
-            </a>
           </div></div>
         </div>
 
@@ -1174,9 +1164,61 @@ function Footer() {
   );
 }
 
+const GREET = ["Sun raha hoon…", "শুনছি…", "Listening…", "सुन रहा हूँ…"];
+
+/** The opening screen: one earbud, rings spreading from it, a count to 100, then a circle wipe opens the page. */
+function Loader({ dark, onDone }) {
+  const [pct, setPct] = useState(0);
+  const [out, setOut] = useState(false);
+  useEffect(() => {
+    const quick = reducedMotion();
+    const dur = quick ? 500 : 2400;
+    let ready = false, iv = 0, timer = 0;
+    const fonts = document.fonts?.ready ?? Promise.resolve();
+    const loaded = document.readyState === "complete" ? Promise.resolve() : new Promise((res) => window.addEventListener("load", res, { once: true }));
+    Promise.all([fonts, loaded]).then(() => { ready = true; });
+    const cap = setTimeout(() => { ready = true; }, 4000);
+    const t0 = performance.now();
+    const tick = () => {
+      const k = Math.min(1, (performance.now() - t0) / dur);
+      let p = 1 - Math.pow(1 - k, 2.2);
+      if (!ready) p = Math.min(p, 0.92);
+      setPct(Math.round(p * 100));
+      if (p >= 1) { clearInterval(iv); setOut(true); timer = setTimeout(onDone, quick ? 150 : 1050); }
+    };
+    iv = setInterval(tick, 33); // a timer, not rAF: the 3D scene under the loader can starve animation frames
+    return () => { clearInterval(iv); clearTimeout(timer); clearTimeout(cap); };
+  }, [onDone]);
+  return (
+    <div role="status" aria-label="Loading Birbal" className={cn("lp-loader fixed inset-0 z-[100] grid place-items-center overflow-hidden", dark ? "dark bg-[#070A14] text-[#EEF1FA]" : "bg-[#F5F7FB] text-ink", out && "is-out")}>
+      <div aria-hidden="true" className="absolute inset-0 [background-image:radial-gradient(46%_40%_at_14%_8%,rgba(51,88,244,.16),transparent_70%),radial-gradient(40%_36%_at_88%_12%,rgba(201,60,55,.12),transparent_70%),radial-gradient(50%_40%_at_50%_100%,rgba(51,88,244,.10),transparent_70%)]" />
+      <div aria-hidden="true" className="absolute inset-0 opacity-60 [background-image:linear-gradient(rgba(120,130,170,.10)_1px,transparent_1px),linear-gradient(90deg,rgba(120,130,170,.10)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(60%_55%_at_50%_45%,#000,transparent)]" />
+      <div className="lp-load-core relative flex flex-col items-center">
+        <div className="relative grid h-[min(62vw,300px)] w-[min(62vw,300px)] place-items-center">
+          {[0, 0.8, 1.6].map((d) => <span key={d} className="lp-load-ring absolute inset-0 rounded-full border-2 border-azure/50" style={{ animationDelay: `${d}s` }} />)}
+          <span className="absolute inset-[14%] rounded-full bg-gradient-to-b from-white via-[#E4EAFB] to-[#BFCBF0] shadow-[0_30px_80px_-24px_rgba(51,88,244,.55),inset_0_2px_0_#fff] dark:from-[#26305E] dark:via-[#171E42] dark:to-[#0C1128] dark:shadow-[0_0_90px_-10px_rgba(80,110,255,.6),inset_0_2px_0_rgba(255,255,255,.12)]" />
+          <Earbud className="lp-float relative w-[44%] drop-shadow-[0_22px_22px_rgba(20,24,43,.3)]" />
+        </div>
+        <div className="mt-6 leading-none"><Wordmark className="text-[38px]" /></div>
+        <p className="mt-3 h-5 text-[14px] font-semibold text-ink-soft" key={Math.floor(pct / 26)}><span className="lp-pop inline-block">{GREET[Math.min(3, Math.floor(pct / 26))]}</span></p>
+        <div className="mt-6 flex w-[min(70vw,300px)] items-center gap-3">
+          <span className="h-[5px] flex-1 overflow-hidden rounded-full bg-ink/10"><span className="block h-full rounded-full bg-gradient-to-r from-azure to-sindoor" style={{ width: `${pct}%` }} /></span>
+          <span className="w-10 text-right text-[13px] font-bold tabular-nums text-ink-soft">{pct}%</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function Landing() {
   const root = useRef(null);
   const [dark, setDark] = useState(() => { try { return localStorage.getItem("birbal.theme") === "dark"; } catch { return false; } });
+  const [loading, setLoading] = useState(true);
+  const doneLoading = useCallback(() => setLoading(false), []);
+  useEffect(() => {
+    document.documentElement.classList.toggle("lp-loading", loading);
+    return () => document.documentElement.classList.remove("lp-loading");
+  }, [loading]);
   const toggleTheme = useCallback(() => setDark((d) => { const n = !d; try { localStorage.setItem("birbal.theme", n ? "dark" : "light"); } catch { /* private mode */ } return n; }), []);
   useEffect(() => {
     document.documentElement.classList.toggle("lp-dark-html", dark);
@@ -1204,12 +1246,13 @@ export default function Landing() {
     return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", on); };
   }, []);
   return (
-    <div id="top" ref={root} className={cn("relative isolate overflow-x-clip", dark && "dark lp-dark")}>
+    <div id="top" ref={root} className={cn("relative isolate overflow-x-clip", dark && "dark lp-dark", loading && "lp-paused")}>
+      {loading && <Loader dark={dark} onDone={doneLoading} />}
       <a href="#earbuds" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-paper">Skip to content</a>
       <ScrollBar />
       <Nav dark={dark} onToggle={toggleTheme} />
       <main>
-        <Hero />
+        <Hero ready={!loading} />
         <Manifesto />
         <Stats />
         <Idea />
