@@ -15,7 +15,17 @@ Nobody tells the borrower the real cost while the deal is being spoken. Birbal d
 - **The maths is fixed code, not AI.** Every number comes from `backend/calculator.py`.
 - **A spoken receipt** both people hear: the borrower confirms with three taps, and the lender signs on their own phone by scanning a QR code. It carries a SHA-256 fingerprint, and Birbal checks a claim like "3 rupaye bola tha" against what was agreed.
 
-**Private whisper.** The whisper is meant for one earbud, so only the borrower hears it. Today it starts with a tap on the page. *Next:* start it with an earbud double-tap (needs a native app, not built yet).
+**Private whisper, in your earbud.** The whisper is meant for one earbud, so only the borrower hears it. On Android Chrome you can start it with an earbud double-tap and say the receipt's final yes with a triple-tap (see *Earbuds* below); the Android app does the same with the earbud media buttons.
+
+## The idea: the fear of being heard
+
+A CCTV camera prevents crime mostly because people fear being **watched and caught**, not because someone watches every second. Birbal applies the same logic to spoken deals: a lender is less likely to be vague about a number when they know the deal is being **heard and checked**.
+
+- **Armed in private.** The real cost and the line to say back reach only the borrower, through an earbud.
+- **Visible in public.** Birbal says aloud when it starts a receipt or a recording, like the sign beside a camera, so the other side knows.
+- **Not surveillance.** Nobody at Birbal listens, the server never receives or saves audio, a recording happens only if the borrower switches it on, and a receipt is never called legal proof.
+
+This is a design idea we have not yet tested in the field. The full argument, and its limits, is in [docs/CONCEPT.md](docs/CONCEPT.md).
 
 ## The hidden cost
 
@@ -143,12 +153,12 @@ Also in the demo panel: a farmer's loan from a village moneylender (Hinglish: 36
 |---|---|
 | **Real** | Speech to text (browser or ElevenLabs Scribe), the parser, the calculator, the spoken receipt and its SHA-256 fingerprint, and the deals and payments saved in the database. |
 | **Scripted** | The demo conversations and the sample lender lines. They are played through the same pipeline as live speech. The loan demos are always answered by the built-in rules, so they play the same every time, with or without keys. The three non-loan demos are answered by the AI (they need an AI key and `MONEY_KINDS=all`), so their answers can vary. |
-| **Not done yet** | Automatic speaker separation, a test of the direct Wispr API with a live key, and a field study. There is no measured accuracy on recorded real speech yet: the tests below check the rules on written phrases, and [docs/EVAL_RESULTS.md](docs/EVAL_RESULTS.md) has a 20-phrase typed-text check. |
+| **Not done yet** | A test of the direct Wispr API with a live key, speaker labels measured on real conversations, and a field study. There is no measured accuracy on recorded real speech yet: the tests below check the rules on written phrases, and [docs/EVAL_RESULTS.md](docs/EVAL_RESULTS.md) has a 20-phrase typed-text check. |
 | **Free-tier limits** | The AI path depends on free quotas. When they run out or a provider is down, loans fall back to Birbal's built-in rules, and the loan demos are unaffected. Deals that aren't loans, and the three non-loan demos, show "Birbal can't work this out right now" until the quota resets. |
 
 **Tested with people.** Tested informally by 4 people (two friends, a team member and a family member) in English, Hindi, Hinglish and Bengali. It found a loop bug, missing language detection and UI bugs, all since fixed. These were not scored; the scored results so far are in [docs/EVAL_RESULTS.md](docs/EVAL_RESULTS.md).
 
-**Two people, one microphone.** Birbal does not identify speakers yet. It hears one stream of speech and does not know whether the lender or you said a line. When a line is unclear, it asks instead of guessing. Automatic speaker separation is the next step.
+**Two people, one microphone.** By default Birbal hears one stream of speech and does not know who said a line; when a line is unclear it asks instead of guessing. With `ELEVENLABS_STT_DIARIZE=on` (off by default, Scribe `scribe_v3_live` only), the web and Android apps ask Scribe to tell the voices apart: the person who pressed Start speaks first ("Pehle aap boliye"), their first phrase is held in the app's memory (at most 4 seconds, never saved or sent to our server) and replayed to Scribe on each new connection so the labels stay consistent. In the person's own voice, a term that would change one the deal already has is held, and the wrong-figure check runs only on the other side's phrases. This is built but not yet measured on real conversations.
 
 ## What Birbal will and won't do
 
@@ -159,11 +169,11 @@ Also in the demo panel: a farmer's loan from a village moneylender (Hinglish: 36
 
 ## Next: hands-free, in your ear
 
-Today it starts with a tap. Next, a double-tap on your earbud starts it, so the whisper stays private and your hands stay free.
+The whisper stays private and your hands stay free: a double-tap on your earbud starts listening (Android Chrome and the Android app), and a triple-tap is the receipt's final yes.
 
 Today's app is a demo of the engine: it needs a browser, a microphone and a screen, and the cards (the real cost, the question to ask, the receipt) are on the screen as well as spoken. The intended use is a private whisper in an earbud, started hands-free with a double-tap, so you don't have to look at a phone during a deal. Most people already own earbuds.
 
-The whisper is ordinary audio, so it plays wherever the device's sound is routed, but we have not tested it through earbuds.
+The whisper is ordinary audio, so it plays wherever the device's sound is routed. Earbud control depends on the earbuds' own tap settings (brands differ), so each gesture can be learned in *Details*.
 
 **Also planned, not built:** an optional setting that runs a web search alongside the deal and shows other lending options, such as a bank or self-help group scheme, if there are any. It would be off unless the user turns it on. Two rules would carry over: Birbal would show what it found as information, never as advice to accept or reject, and every rate or amount would be shown as found on a named source, not as a figure from Birbal's calculator. Because it sends text to a search service, the Privacy section would be updated before it ships.
 
@@ -173,7 +183,7 @@ What is built today towards this: the spoken whisper, a receipt both people hear
 
 - **In short:** audio is never saved. Without keys, the only thing sent to an outside service is your speech, to be turned into text; what was heard goes to this app's own server, not to an AI.
 - **Birbal never saves audio.** Speech is sent to the speech service only to be turned into text: ElevenLabs Scribe (your browser streams each phrase straight to ElevenLabs; see ElevenLabs' privacy policy for how long they keep it), Wispr Flow, or without keys the browser's own recognition service (Google's, in Chrome).
-- **On a phone call** (off unless you set it up, always off on the live link), the call audio goes through Twilio and the phone network to ElevenLabs to be turned into text, and ElevenLabs speaks Birbal's whispers. Birbal saves no audio and doesn't store your number on our server (this browser remembers it on this device so you don't retype it); with an AI key set, the words heard on the call go to the AI like any other phrase; Twilio keeps call records (numbers, times, duration) under its own policy.
+- **On a phone call** (off unless you set it up, always off on the live link), through Bolna (the default) the call audio goes through Bolna and the phone network; Bolna turns it into text and speaks Birbal's replies, and may keep recordings and call records under its own policy. Through Twilio (`PHONE_PROVIDER=twilio`), the call audio goes through Twilio and the phone network to ElevenLabs to be turned into text, ElevenLabs speaks Birbal's whispers, and Twilio recording is off. Either way Birbal saves no audio and doesn't store your number on our server (this browser remembers it on this device so you don't retype it); with an AI key set, the words heard on the call go to the AI like any other phrase (never audio); the phone provider keeps call records (numbers, times, duration) under its own policy.
 - **Recording a deal** ("Record this deal", in the web app and the Android app) is off unless you switch it on for that deal, and works only while ElevenLabs Scribe is listening. Birbal first says aloud that it is recording. The recording is kept in the phone's or the browser tab's memory; you choose to save it to your device, share it (for example on WhatsApp, as a document) or delete it. Closing the tab or the app without saving deletes it. It is never sent to our server: the server keeps only its fingerprint (a SHA-256 of the file) and its length with the deal, so you can later check that a file is the one recorded. Scribe still hears the same speech to turn it into text. The fingerprint shows a file is unchanged; it is not legal proof.
 - **With an ElevenLabs key**, the text of each whisper (not your speech) is sent to ElevenLabs to be spoken. Turn off "use my data for training" in your ElevenLabs settings.
 - **With an AI key set**, the text of every phrase Birbal hears, the recent conversation, the deal terms heard so far and the AI's own notes are sent to Gemini (or Groq, then OpenRouter, as backups). Never audio. On Gemini's free tier, Google may use what is sent to improve its products. The AI's notes (a few short lines about the deal, no names) are kept on the server for the deal in progress and deleted on *New deal* or after an hour without a change.
@@ -246,4 +256,4 @@ Run `docker compose up` for the backend, then in `frontend/`: `npm install` and 
 
 ## Credits
 
-Fonts: Baloo 2, Baloo Da 2, Hind and Hind Siliguri, under the SIL Open Font License (`frontend/public/fonts/OFL.txt`). Sample deals use fictional first names.
+Fonts: Bricolage Grotesque, Figtree, Baloo 2, Baloo Da 2, Hind and Hind Siliguri, under the SIL Open Font License (`frontend/public/fonts/OFL*.txt`). Sample deals use fictional first names.

@@ -47,7 +47,7 @@ export function DemoPanel({ lang, samples, aiReady, kindsOff = false, playing, p
               className="group flex w-full flex-col items-start gap-2 rounded-[18px] border border-rule/60 bg-paper p-3.5 text-left font-body text-[14px] font-semibold leading-snug text-ink shadow-edge transition duration-200 hover:-translate-y-0.5 hover:bg-white disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:bg-paper"
             >
               {/* Locked: only the play icon and the title dim; the reason stays at full contrast. */}
-              <span aria-hidden="true" className={"grid h-9 w-9 flex-none place-items-center rounded-full bg-sindoor" + (locked ? " opacity-60" : "")}>
+              <span aria-hidden="true" className={"grid h-9 w-9 flex-none place-items-center rounded-full bg-azure" + (locked ? " opacity-60" : "")}>
                 <span className="ml-0.5 border-y-[5px] border-l-[8px] border-y-transparent border-l-paper" />
               </span>
               <span className={locked ? "opacity-60" : undefined}>{sample.title}</span>

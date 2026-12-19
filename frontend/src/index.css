@@ -2,24 +2,24 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Self-hosted fonts (SIL Open Font License: /fonts/OFL.txt). Latin poster, serif and
-   mono faces; Devanagari and Bengali text falls through to Baloo and Hind. Bengali
-   faces load only when Bengali text is on screen. */
+/* Self-hosted fonts (SIL Open Font License: /fonts/OFL*.txt). Bricolage Grotesque for headings,
+   Figtree for body, both variable; Devanagari and Bengali text falls through to Baloo and Hind.
+   Bengali faces load only when Bengali text is on screen. */
 @font-face {
-  font-family: "Anton"; src: url("/fonts/Anton.woff2") format("woff2");
-  font-weight: 400; font-display: swap; unicode-range: U+0000-024F, U+20B9, U+2018-201F;
+  font-family: "Bricolage Grotesque"; src: url("/fonts/BricolageGrotesque-latin.woff2") format("woff2");
+  font-weight: 200 800; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Instrument Serif"; src: url("/fonts/InstrumentSerif-Regular.woff2") format("woff2");
-  font-style: normal; font-weight: 400; font-display: swap; unicode-range: U+0000-024F, U+20B9, U+2018-201F;
+  font-family: "Bricolage Grotesque"; src: url("/fonts/BricolageGrotesque-latin-ext.woff2") format("woff2");
+  font-weight: 200 800; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: "Instrument Serif"; src: url("/fonts/InstrumentSerif-Italic.woff2") format("woff2");
-  font-style: italic; font-weight: 400; font-display: swap; unicode-range: U+0000-024F, U+20B9, U+2018-201F;
+  font-family: "Figtree"; src: url("/fonts/Figtree-latin.woff2") format("woff2");
+  font-weight: 300 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "JetBrains Mono"; src: url("/fonts/JetBrainsMono.woff2") format("woff2");
-  font-weight: 400 700; font-display: swap; unicode-range: U+0000-024F, U+20B9;
+  font-family: "Figtree"; src: url("/fonts/Figtree-latin-ext.woff2") format("woff2");
+  font-weight: 300 900; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
   font-family: "Baloo 2"; src: url("/fonts/Baloo2.woff2") format("woff2");
@@ -51,49 +51,50 @@
   body {
     @apply font-body text-base text-ink antialiased;
     font-synthesis: weight;
+    font-feature-settings: "ss01", "cv11";
     -webkit-tap-highlight-color: transparent;
   }
-  /* Cream graph paper that fades out toward the edges, with a warm haldi glow at the top. */
+  /* A clean page: two very soft colour washes (azure top-left, coral top-right) on off-white. */
   body::before {
     content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
     background-image:
-      radial-gradient(60% 40% at 50% 0%, rgba(230, 176, 75, 0.18), transparent 70%),
-      linear-gradient(theme("colors.grid") 1px, transparent 1px),
-      linear-gradient(90deg, theme("colors.grid") 1px, transparent 1px);
-    background-size: 100% 100%, 72px 72px, 72px 72px;
-    -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, #000 40%, transparent 100%);
-    mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, #000 40%, transparent 100%);
+      radial-gradient(48% 36% at 12% 0%, rgba(51, 88, 244, 0.09), transparent 70%),
+      radial-gradient(42% 32% at 92% 4%, rgba(201, 60, 55, 0.07), transparent 70%);
   }
-  h1, h2, h3 { @apply font-display font-normal; }
-  :focus-visible { outline: 3px solid theme("colors.sindoor"); outline-offset: 2px; border-radius: 8px; }
+  h1, h2, h3 { @apply font-display font-semibold; letter-spacing: -0.02em; }
+  :focus-visible { outline: 3px solid theme("colors.azure"); outline-offset: 2px; border-radius: 8px; }
 }
 
 @layer components {
-  .label { @apply font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-ink-soft; }
-  .poster { @apply font-poster uppercase leading-[0.92] tracking-[0.005em]; }
-  .stop { @apply ml-[0.06em] inline-block h-[0.2em] w-[0.2em] bg-sindoor align-baseline; }
-  .bar { @apply inline bg-haldi px-[0.25em] [box-decoration-break:clone]; }
+  .label { @apply font-body text-[12px] font-semibold uppercase tracking-[0.08em] text-ink-soft; }
+  .poster { @apply font-poster font-bold leading-[1.02] tracking-[-0.035em]; }
+  /* The coral square after the wordmark stays as Birbal's one signature mark. */
+  .stop { @apply ml-[0.07em] inline-block h-[0.17em] w-[0.17em] rounded-[2px] bg-sindoor align-baseline; }
+  /* A highlighter swipe behind a few words. */
+  .bar { @apply inline rounded-[0.2em] bg-haldi/80 px-[0.2em] [box-decoration-break:clone]; }
   /* Cards: white, a hairline border and a soft shadow. One radius, one elevation, everywhere. */
-  .surface { @apply rounded-[18px] border border-rule/60 bg-card shadow-edge; }
-  .pinned { @apply rounded-[18px] border border-rule/60 bg-card shadow-edge; }
+  .surface { @apply rounded-[20px] border border-rule bg-card shadow-edge; }
+  .pinned { @apply rounded-[20px] border border-rule bg-card shadow-pin; }
   .money {
     text-decoration: underline;
     text-decoration-color: theme("colors.haldi");
-    text-decoration-thickness: 2px;
+    text-decoration-thickness: 3px;
     text-underline-offset: 4px;
   }
   .btn { @apply inline-flex min-h-tap items-center justify-center gap-2 rounded-full px-5 font-body font-semibold transition duration-200 active:scale-[0.985]; }
-  .btn-primary { @apply btn bg-ink text-paper hover:bg-[#30387A]; }
-  .btn-quiet { @apply btn border-[1.5px] border-ink bg-transparent text-ink hover:bg-ink hover:text-paper; }
+  .btn-primary { @apply btn bg-ink text-white shadow-edge-ink hover:bg-azure; }
+  .btn-quiet { @apply btn border border-rule bg-card text-ink shadow-soft hover:border-ink/30 hover:bg-mist; }
   /* A confirmation mark: a calm green badge. */
   .stamp {
-    @apply inline-flex items-center gap-1.5 rounded-full border border-bank/30 bg-bank/10 px-3 py-1 font-body text-[13px] font-semibold normal-case tracking-normal text-bank;
+    @apply inline-flex items-center gap-1.5 rounded-full border border-bank/25 bg-bank/10 px-3 py-1 font-body text-[13px] font-semibold normal-case tracking-normal text-bank;
   }
   .stamp::before { content: "✓"; font-weight: 700; }
   /* The conversation is plain lines, not a ruled notebook. */
   .ruled { line-height: 1.5; }
   /* Scroll-in for items that appear in lists. */
   .rise { @apply motion-safe:animate-rise; }
+  /* Glass: a frosted white panel for things that float over other things. */
+  .glass { @apply border border-white/70 bg-white/70 shadow-float backdrop-blur-xl; }
 }
 
 /* Wide tracking suits Latin capitals; it breaks Devanagari and Bengali letters apart. */
@@ -161,16 +162,14 @@
 * { scrollbar-width: none; }
 *::-webkit-scrollbar { display: none; }
 
-/* Phones: cards sit straight (no tilt, in the animation or at rest). */
+/* Cards sit straight (no tilt, in the animation or at rest). */
 @keyframes card-in-flat {
   from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: none; }
 }
-@media (max-width: 899px) {
-  .animate-card-in { animation-name: card-in-flat !important; }
-  .\[transform\:rotate\(-1\.2deg\)\],
-  .\[transform\:rotate\(-0\.8deg\)\] { transform: none !important; }
-}
+.animate-card-in { animation-name: card-in-flat !important; }
+.\[transform\:rotate\(-1\.2deg\)\],
+.\[transform\:rotate\(-0\.8deg\)\] { transform: none !important; }
 
 /* --- Home page (Landing.jsx) --------------------------------------------------------------
    Aceternity-style effects (moving border, cursor spotlight, marquee, reveal) in plain CSS,
@@ -186,7 +185,7 @@
 @keyframes lp-pop { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
 
 .lp-moving-border {
-  background: conic-gradient(from var(--lp-ang), rgba(34,40,90,.18) 0 55%, #E6B04B 78%, #B9423A 100%);
+  background: conic-gradient(from var(--lp-ang), rgba(20,24,43,.12) 0 55%, #3358F4 78%, #C93C37 100%);
   animation: lp-spin 4.5s linear infinite;
 }
 .lp-marquee { display: flex; width: max-content; animation: lp-marquee 48s linear infinite; }
@@ -201,10 +200,10 @@
 .lp-spot { position: relative; overflow: hidden; }
 .lp-spot::before {
   content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 240ms;
-  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(230,176,75,.22), transparent 65%);
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(247,198,91,.22), transparent 65%);
 }
 .lp-spot:hover::before { opacity: 1; }
-.lp-spot-dark::before { background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(230,176,75,.20), transparent 65%); }
+.lp-spot-dark::before { background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(247,198,91,.20), transparent 65%); }
 
 .lp-reveal { opacity: 0; transform: translateY(22px); transition: opacity 700ms cubic-bezier(.2,.8,.2,1), transform 700ms cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0ms); }
 .lp-reveal.is-in { opacity: 1; transform: none; }
@@ -219,19 +218,53 @@
 .lp-bob { animation: lp-bob 5s ease-in-out infinite; }
 .lp-ring3 { animation: lp-ring3 2.6s ease-out infinite; }
 
-/* Home page: larger, calmer graph-paper squares (the app keeps its finer grid). */
-html.is-landing body::before {
-  background-size: 100% 100%, 96px 96px, 96px 96px;
-  -webkit-mask-image: radial-gradient(ellipse 110% 90% at 50% 25%, #000 45%, transparent 100%);
-  mask-image: radial-gradient(ellipse 110% 90% at 50% 25%, #000 45%, transparent 100%);
-}
-
-/* The app screen: cream paper with a fine, veiled graph grid (as in the phone mock-ups). */
+/* The app screen: the same clean page, with a barely-there dotted texture. */
 .app-bg {
   background-color: theme("colors.paper");
   background-image:
-    linear-gradient(rgba(243, 238, 227, 0.84), rgba(243, 238, 227, 0.84)),
-    linear-gradient(theme("colors.rule") 1px, transparent 1px),
-    linear-gradient(90deg, theme("colors.rule") 1px, transparent 1px);
-  background-size: 100% 100%, 32px 32px, 32px 32px;
+    radial-gradient(60% 40% at 15% 0%, rgba(51, 88, 244, 0.08), transparent 70%),
+    radial-gradient(50% 34% at 100% 0%, rgba(201, 60, 55, 0.06), transparent 70%),
+    radial-gradient(rgba(20, 24, 43, 0.07) 1px, transparent 1.2px);
+  background-size: 100% 100%, 100% 100%, 22px 22px;
 }
+
+/* --- Home page, second pass (Aceternity-style effects) ------------------------------------ */
+@keyframes lp-beam { from { opacity: 0; transform: translate(-6%, -6%) rotate(-12deg) scale(.88); } to { opacity: 1; transform: none; } }
+.lp-beam { animation: lp-beam 1.8s .2s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes lp-flip-in { from { opacity: 0; transform: translateY(.3em); filter: blur(10px); } to { opacity: 1; transform: none; filter: none; } }
+.lp-flip { animation: lp-flip-in 560ms cubic-bezier(.2,.8,.2,1) both; }
+@keyframes lp-rec { 50% { opacity: .15; } }
+.lp-rec { animation: lp-rec 1.3s steps(1) infinite; }
+@keyframes lp-scan { from { transform: translateY(-20%); } to { transform: translateY(120%); } }
+.lp-scan { animation: lp-scan 3.2s linear infinite; }
+.lp-grid-bg {
+  background-image: linear-gradient(rgba(20,24,43,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(20,24,43,.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 60% at 50% 24%, #000 25%, transparent 78%);
+  mask-image: radial-gradient(ellipse 75% 60% at 50% 24%, #000 25%, transparent 78%);
+}
+@keyframes lp-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* --- Home page, third pass: stat pictures, feature-card icons, sheen --------------------- */
+@keyframes lp-draw { from { stroke-dashoffset: var(--len); } to { stroke-dashoffset: var(--to); } }
+.lp-draw { stroke-dashoffset: var(--len); }
+.is-in .lp-draw { animation: lp-draw 1.6s .25s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes lp-draw-loop { 0% { stroke-dashoffset: var(--len); opacity: 1; } 55%, 80% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+.lp-draw-loop { stroke-dashoffset: var(--len); }
+.is-in .lp-draw-loop { animation: lp-draw-loop 3.4s ease-in-out infinite; }
+@keyframes lp-glyphs { to { transform: translateY(calc(-52px * 6)); } }
+.lp-glyphs { animation: lp-glyphs 9s steps(6, end) infinite; }
+@keyframes lp-dtap { 0% { transform: scale(.85); opacity: .8; } 14% { transform: scale(1.55); opacity: 0; } 100% { transform: scale(1.55); opacity: 0; } }
+.lp-dtap { animation: lp-dtap 2.6s ease-out infinite; }
+@keyframes lp-softring { 0% { transform: scale(.9); opacity: .6; } 70%, 100% { transform: scale(1.6); opacity: 0; } }
+.lp-softring { animation: lp-softring 2.6s ease-out infinite; }
+@keyframes lp-wiggle { 0%, 60%, 100% { transform: rotate(0); } 66% { transform: rotate(-14deg); } 72% { transform: rotate(12deg); } 78% { transform: rotate(-10deg); } 84% { transform: rotate(8deg); } 90% { transform: rotate(0); } }
+.lp-wiggle { animation: lp-wiggle 3.2s ease-in-out infinite; }
+@keyframes lp-nod { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+.lp-nod { animation: lp-nod 2.6s ease-in-out infinite; }
+/* A soft light that sweeps across a card once when it appears. */
+.lp-sheen { position: relative; overflow: hidden; }
+.lp-sheen::after { content: ""; position: absolute; inset: 0; pointer-events: none; transform: translateX(-120%);
+  background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.85) 50%, transparent 70%); }
+.is-in .lp-sheen::after, .is-in.lp-sheen::after { animation: lp-sheen-sweep 1.3s .35s ease-out both; }
+@keyframes lp-sheen-sweep { to { transform: translateX(120%); } }

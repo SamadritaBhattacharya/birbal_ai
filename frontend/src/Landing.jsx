@@ -4,12 +4,18 @@
 // React + Tailwind + CSS, so no extra dependency.
 
 import {
-  ArrowRight, Calculator, Check, CircleHelp, Ear, Globe, Headphones, Languages, Lock, Mic, ReceiptText, Rotate3d, Scale,
+  ArrowRight, Calculator, Cctv, Check, CircleHelp, Ear, GraduationCap, Globe, Headphones, Languages, Lock, Mic, ReceiptText, Rotate3d, Scale,
+  PhoneCall, Scissors, Siren, Wheat,
   ShieldCheck, WifiOff,
 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
 
 import { BirbalAvatar } from "./components/BirbalAvatar.jsx";
+import { ContainerScroll, FlipWords, GridBackground, Spotlight } from "./components/Aceternity.jsx";
+import { Chip, Earbud, EarbudPair, Showcase } from "./components/Showcase.jsx";
+
+const EarbudScene = lazy(() => import("./components/EarbudScene.jsx"));
+import { Badge, ButtonLink, Card, cn } from "./components/ui.jsx";
 
 const APP = "#/app";
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -65,43 +71,9 @@ const Wordmark = ({ className = "text-[23px]" }) => (
   <span className={`poster inline-flex items-end leading-none ${className}`}>Birbal<span className="stop mb-[0.08em]" /></span>
 );
 
-// --- the earbuds illustration -----------------------------------------------------------------
-
-function Bud({ x, y, rot = 0, flip = false, scale = 1, delay = 0 }) {
-  return (
-    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${flip ? -scale : scale} ${scale})`}>
-      {[0, 1, 2].map((i) => (
-        <path key={i} className="lp-ring" d="M-52 -14 A30 30 0 0 0 -52 34" fill="none" stroke="#E6B04B" strokeWidth="4" strokeLinecap="round"
-          style={{ animationDelay: `${delay + i * 0.9}s` }} />
-      ))}
-      {/* stem */}
-      <path d="M14 16 L36 20 C44 22 44 32 42 40 L30 142 C29 152 11 152 12 142 L8 44Z" fill="#22285A" />
-      <path d="M33 52 L28 138" stroke="#F3EEE3" strokeWidth="3" strokeLinecap="round" opacity=".28" />
-      {/* body */}
-      <path d="M-30 -30 C-6 -52 40 -48 46 -8 C50 22 30 44 4 44 C-22 44 -40 24 -40 0 C-40 -12 -36 -22 -30 -30Z" fill="#22285A" />
-      {/* silicone tip and speaker mesh */}
-      <ellipse cx="-38" cy="6" rx="12" ry="19" fill="#E6B04B" />
-      <ellipse cx="-42" cy="6" rx="5" ry="10" fill="#22285A" />
-      <path d="M2 -34 C18 -34 32 -22 34 -6" stroke="#F3EEE3" strokeWidth="5" strokeLinecap="round" fill="none" opacity=".35" />
-      <circle cx="26" cy="22" r="3.5" fill="#B9423A" />
-    </g>
-  );
-}
-
-function Earbuds({ className = "" }) {
-  return (
-    <svg viewBox="0 0 420 380" role="img" aria-label="A pair of wireless earbuds with sound rings, a whisper arriving at the ear" className={className}>
-      <g className="lp-float" style={{ "--r": "0deg" }}>
-        <Bud x={142} y={178} rot={-14} flip scale={0.95} delay={0.6} />
-        <Bud x={282} y={150} rot={12} delay={0} />
-      </g>
-    </svg>
-  );
-}
-
 // --- navigation --------------------------------------------------------------------------------
 
-const NAV = [["#earbuds", "Earbuds"], ["#language", "Auto language"], ["#languages", "Languages"], ["#how", "How it works"], ["#trust", "Trust"]];
+const NAV = [["#idea", "The idea"], ["#earbuds", "Earbuds"], ["#language", "Auto language"], ["#languages", "Languages"], ["#how", "How it works"], ["#trust", "Trust"]];
 
 function Nav() {
   const [solid, setSolid] = useState(false); // past the hero: the white pill, with the button
@@ -109,7 +81,8 @@ function Nav() {
   useEffect(() => {
     const on = () => {
       const hero = document.getElementById("hero");
-      const end = (hero ? hero.offsetHeight : window.innerHeight) - 96;
+      // The hero is now taller than one screen, so the bar turns into the floating pill once the first screen has scrolled by.
+      const end = Math.min(hero ? hero.offsetHeight : window.innerHeight, window.innerHeight) - 96;
       setLifted(window.scrollY > 24);
       setSolid(window.scrollY > end);
     };
@@ -202,212 +175,95 @@ const PHRASES = [
   "কত বাকি আছে?", "kitna baaki hai?", "रसीद सुनाओ", "mahine ka ya saal ka?", "receipt sunao",
 ];
 
-// The product itself, in 3D: a pair of earbuds built from stacked slices, so they have real depth
-// and turn under your finger. Tap to play a whisper from a real kind of deal.
-const HA = 62, HB = 70, HC = 52; // head half-sizes (x, y, z)
-const DEALS = [
-  { who: "Kisan · village moneylender", said: "“teen rupaye sainkda.”", whisper: "“Yeh saal ka 36% hai.”" },
-  { who: "Gold loan · school fees", said: "“dedh percent mahina.”", whisper: "“Yeh saal ka 18% hai.”" },
-  { who: "Bengal · মহাজন", said: "“মাসে দুই টাকা সুদ।”", whisper: "“এটা বছরে ২৪%।”" },
-];
-// One line about the product for each deal that plays.
-const NOTES = [
-  "Whispers the real cost, in your language.",
-  "Fixed-code maths. It never guesses a number.",
-  "Only you hear it. Birbal never saves audio.",
-];
-const shade = (t) => `rgb(${Math.round(30 + 14 * t)},${Math.round(36 + 16 * t)},${Math.round(88 + 22 * t)})`;
-
-/** side = +1: left bud (speaker faces right); side = -1: right bud (speaker faces left). */
-function Earbud({ side, x, on, delay }) {
-  const slices = Array.from({ length: 19 }, (_, i) => {
-    const z = (i - 9) * (HC / 9);
-    return { z, f: Math.sqrt(Math.max(0, 1 - (z / HC) ** 2)), t: (z + HC) / (2 * HC) };
-  });
+/** The 3D earbuds (three.js, loaded only here), with a flat picture while it loads or if WebGL is missing. */
+function HeroStage() {
+  const [flat, setFlat] = useState(false);
+  const fail = useCallback(() => setFlat(true), []);
+  const still = (
+    <div className="grid h-full place-items-center"><Earbud className="lp-float w-[46%] drop-shadow-[0_28px_26px_rgba(20,24,43,.32)]" /></div>
+  );
   return (
-    <div style={{ position: "absolute", left: 0, top: 0, transformStyle: "preserve-3d", transform: `translate3d(${x}px, 0, 0) rotateY(${side * -20}deg) rotateZ(${on ? side * 7 : 0}deg)`, transition: "transform 700ms cubic-bezier(.3,1.3,.4,1)" }}>
-      <div className="lp-bob" style={{ transformStyle: "preserve-3d", animationDelay: `${delay}s` }}>
-        {/* stem */}
-        <div style={{ position: "absolute", left: -side * 26 - 12, top: HB - 34, width: 24, height: 128, transformStyle: "preserve-3d", transformOrigin: "50% 0", transform: `rotateZ(${side * 9}deg)` }}>
-          {[-3, -2, -1, 0, 1, 2, 3].map((k) => (
-            <div key={k} style={{ position: "absolute", inset: 0, borderRadius: 13, background: shade(0.35 + (k + 3) / 14), transform: `translateZ(${k * 3.4}px) scale(${1 - Math.abs(k) * 0.045})` }} />
-          ))}
-        </div>
-        {/* head, as an ellipsoid of slices */}
-        {slices.map(({ z, f, t }, i) => (
-          <div key={i} style={{ position: "absolute", width: HA * 2 * f, height: HB * 2 * f, left: -HA * f, top: -HB * f, borderRadius: "50%", background: shade(t), transform: `translateZ(${z}px)` }} />
-        ))}
-        {/* gloss and the Birbal red light */}
-        <div style={{ position: "absolute", width: 66, height: 66, left: -33, top: -37, borderRadius: "50%", border: "5px solid transparent", borderTopColor: "rgba(255,255,255,.34)", borderLeftColor: side === 1 ? "rgba(255,255,255,.34)" : "transparent", borderRightColor: side === -1 ? "rgba(255,255,255,.34)" : "transparent", transform: `translateZ(${HC * 0.72}px) rotate(${side * -8}deg)` }} />
-        <div style={{ position: "absolute", width: 7, height: 7, left: -side * 30 - 3.5, top: 22, borderRadius: "50%", background: "#B9423A", boxShadow: on ? "0 0 10px 3px rgba(185,66,58,.7)" : "none", transform: `translateZ(${HC * 0.9}px)` }} />
-        {/* the speaker, facing the ear */}
-        <div style={{ position: "absolute", left: 0, top: 0, transformStyle: "preserve-3d", transform: `translate3d(${side * (HA - 1)}px, -4px, 0) rotateY(90deg)` }}>
-          {[0, 1].map((n) => (
-            <div key={n} style={{ position: "absolute", width: 64 - n * 4, height: 76 - n * 4, left: -(64 - n * 4) / 2, top: -(76 - n * 4) / 2, borderRadius: "50%", background: "#E6B04B", border: "3px solid #22285A", boxShadow: on ? "0 0 22px 6px rgba(230,176,75,.75)" : "none", transform: `translateZ(${n * 7}px)`, transition: "box-shadow 500ms" }} />
-          ))}
-          <div style={{ position: "absolute", width: 26, height: 30, left: -13, top: -15, borderRadius: "50%", background: "#22285A", transform: "translateZ(9px)" }} />
-          {on && [0, 1, 2].map((n) => (
-            <div key={`r${n}`} className="lp-ring3" style={{ position: "absolute", width: 64, height: 76, left: -32, top: -38, borderRadius: "50%", border: "3px solid #E6B04B", transform: "translateZ(8px)", animationDelay: `${n * 0.9}s` }} />
-          ))}
-        </div>
+    <div className="relative mx-auto aspect-square w-full max-w-[640px]">
+      <div aria-hidden="true" className="absolute inset-[16%] rounded-full bg-gradient-to-br from-azure/20 via-white/0 to-sindoor/15 blur-3xl" />
+      <div aria-hidden="true" className="absolute bottom-[12%] left-1/2 h-[5%] w-[46%] -translate-x-1/2 rounded-[50%] bg-ink/20 blur-xl" />
+      <div role="img" aria-label="A pair of sleek wireless earbuds floating in front of soft rings. Drag to turn them." className="absolute inset-0">
+        {flat ? still : <Suspense fallback={still}><EarbudScene className="h-full w-full" onFail={fail} /></Suspense>}
       </div>
+      <Chip icon={Ear} className="lp-float pointer-events-none absolute left-[-2%] top-[12%] hidden lg:inline-flex" style={{ "--r": "0deg" }}>“Yeh saal ka 36% hai.”</Chip>
+      <Chip icon={Headphones} tone="ink" className="lp-float pointer-events-none absolute bottom-[10%] right-[-2%] hidden lg:inline-flex" style={{ animationDelay: "-2.4s" }}>Only you hear this</Chip>
+      <span className="pointer-events-none absolute bottom-[2%] left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-rule bg-white/80 px-3 py-1 text-[12px] font-semibold text-ink-soft backdrop-blur">
+        <Rotate3d size={14} aria-hidden="true" />Drag to turn
+      </span>
     </div>
   );
 }
 
-function EarbudsStage() {
-  const [n, setN] = useState(1); // 1 to 3: the deal being played; they play by default and take turns
-  const stage = useRef(null);
-  const scene = useRef(null);
-  const [k, setK] = useState(1);
-  useEffect(() => {
-    const el = stage.current; if (!el) return undefined;
-    const fit = () => setK(Math.max(0.4, Math.min(1.15, el.clientWidth * 0.94 / 430, el.clientWidth * 0.68 / 300)));
-    fit();
-    const ro = new ResizeObserver(fit); ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-  const st = useRef({ bx: -8, by: 0, hx: 0, cx: -8, cy: 0, down: false, moved: 0, px: 0, py: 0, inside: false, resumeAt: 0 });
-
-  // A slow, gentle sway on its own (a three-quarter view that drifts side to side). Drag to turn it
-  // yourself, within reason; it settles back into the sway a moment after you let go.
-  useEffect(() => {
-    const still = reducedMotion();
-    let raf = 0;
-    const loop = (t) => {
-      const v = st.current;
-      if (!v.down && t > v.resumeAt) v.by *= 0.985;
-      const sway = still ? 0 : Math.sin(t / 1700) * 16;
-      v.cx += (v.bx + v.hx - v.cx) * 0.1;
-      v.cy += (-20 + sway + v.by - v.cy) * 0.08;
-      if (scene.current) scene.current.style.transform = `rotateX(${v.cx.toFixed(2)}deg) rotateY(${v.cy.toFixed(2)}deg)`;
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
-  }, []);
-
-  const next = () => setN((v) => (v % DEALS.length) + 1);
-  const down = (e) => { const v = st.current; v.down = true; v.resumeAt = Infinity; v.moved = 0; v.px = e.clientX; v.py = e.clientY; e.currentTarget.setPointerCapture?.(e.pointerId); };
-  const move = (e) => {
-    const v = st.current;
-    if (v.down) {
-      const dx = e.clientX - v.px, dy = e.clientY - v.py;
-      v.px = e.clientX; v.py = e.clientY; v.moved += Math.abs(dx) + Math.abs(dy);
-      v.by = Math.max(-70, Math.min(70, v.by + dx * 0.55)); v.bx = Math.max(-30, Math.min(18, v.bx - dy * 0.35));
-    } else {
-      const r = stage.current.getBoundingClientRect();
-      v.hx = -((e.clientY - r.top) / r.height - 0.5) * 10;
-    }
-  };
-  const up = () => { const v = st.current; if (v.down && v.moved < 6) next(); v.down = false; v.resumeAt = performance.now() + 2200; };
-  const key = (e) => {
-    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); next(); }
-    if (e.key === "ArrowLeft") { st.current.by = Math.max(-70, st.current.by - 24); st.current.resumeAt = performance.now() + 2200; }
-    if (e.key === "ArrowRight") { st.current.by = Math.min(70, st.current.by + 24); st.current.resumeAt = performance.now() + 2200; }
-  };
-  const on = true;
-  const deal = DEALS[n - 1];
-  // The next deal comes up by itself every few seconds, unless someone is playing with the earbuds.
-  useEffect(() => {
-    if (reducedMotion()) return undefined;
-    const id = setInterval(() => { const v = st.current; if (!v.inside && !v.down) setN((x) => (x % DEALS.length) + 1); }, 5200);
-    return () => clearInterval(id);
-  }, []);
-
+function FeatureIcon({ kind }) {
+  const rings = kind === "tap" ? [0, 0.22] : kind === "phone" ? [0, 0.5] : [0, 0.9];
+  const Icon = { bud: Headphones, tap: Ear, phone: PhoneCall, lock: Lock }[kind];
   return (
-    <div className="mx-auto w-full max-w-[520px]">
-      <div className="relative mx-auto w-[min(100%,clamp(290px,54vh,500px))]">
-        <div
-          ref={stage} role="button" tabIndex={0} aria-pressed={on}
-          aria-label={`Birbal earbuds playing: ${deal.who}. Press for the next deal. Arrow keys turn them.`}
-          onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
-          onPointerEnter={() => { st.current.inside = true; }} onPointerLeave={() => { const v = st.current; v.inside = false; v.hx = 0; }}
-          onKeyDown={key}
-          className="relative aspect-square w-full cursor-grab touch-pan-y select-none overflow-hidden rounded-full border-[3px] border-haldi/70 bg-paper shadow-lift outline-offset-4 active:cursor-grabbing"
-          style={{ perspective: 1200 }}>
-          <div aria-hidden="true" className="absolute inset-0" style={{ background: "radial-gradient(62% 62% at 50% 46%, #FFF9EA 0%, rgba(252,240,205,.9) 55%, rgba(240,205,140,.55) 100%)" }} />
-          <div aria-hidden="true" className="absolute inset-0 opacity-50" style={{ backgroundImage: "radial-gradient(rgba(34,40,90,.16) 1px, transparent 1.3px)", backgroundSize: "20px 20px", WebkitMaskImage: "radial-gradient(70% 70% at 50% 50%, #000 25%, transparent 100%)", maskImage: "radial-gradient(70% 70% at 50% 50%, #000 25%, transparent 100%)" }} />
-          <div className="absolute left-1/2 top-[50%]" style={{ width: 0, height: 0, transformStyle: "preserve-3d", transform: `translateY(${-40 * k}px) scale(${k})` }}>
-            <div ref={scene} style={{ transformStyle: "preserve-3d", position: "absolute", left: 0, top: 0 }}>
-              <Earbud side={1} x={-122} on={on} delay={0} />
-              <Earbud side={-1} x={122} on={on} delay={-1.6} />
-            </div>
-          </div>
-          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-[5%] flex justify-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-rule bg-card/90 px-4 py-2 text-[13px] font-semibold text-ink-soft shadow-float backdrop-blur">
-              <Rotate3d size={16} aria-hidden="true" /> Drag to rotate
-            </span>
-          </div>
-        </div>
-
-        {/* the deal being played: pinned over the edge of the circle */}
-        <div key={n} className="lp-pop pointer-events-none absolute inset-0">
-          <div className="pinned absolute -left-3 top-[5%] w-[42%] max-w-[190px] -rotate-2 p-3 text-left shadow-lift">
-            <p className="label !text-[10px]">The lender says</p>
-            <p className="font-serif text-[18px] italic leading-tight text-ink">{deal.said}</p>
-          </div>
-          <div className="absolute -right-3 bottom-[15%] w-[42%] max-w-[190px] rotate-2 rounded-2xl bg-ink p-3 text-left text-paper shadow-lift">
-            <p className="label !text-[10px] !text-haldi">Birbal, in your ear</p>
-            <p className="font-serif text-[18px] italic leading-tight">{deal.whisper}</p>
-            <div className="mt-2 flex h-4 items-end gap-[3px]" aria-hidden="true">
-              {Array.from({ length: 18 }, (_, i) => <span key={i} className="lp-eq w-[3px] rounded-full bg-haldi" style={{ height: `${6 + ((i * 7) % 11)}px`, animationDelay: `${-(i * 83) % 1100}ms` }} />)}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="mt-4 text-center">
-        <p className="label !text-[10px] !text-sindoor">{deal.who}</p>
-        <p key={n} className="lp-pop mt-1 font-serif text-[clamp(19px,2vw,24px)] italic leading-tight text-ink">{NOTES[n - 1]}</p>
-        <div className="mt-3 flex items-center justify-center gap-2" role="group" aria-label="Choose a deal">
-          {DEALS.map((d, k) => (
-            <button key={d.who} type="button" aria-label={`Deal ${k + 1} of ${DEALS.length}: ${d.who}`} aria-current={k + 1 === n} onClick={() => setN(k + 1)}
-              className={`h-2.5 rounded-full transition-all duration-300 ${k + 1 === n ? "w-7 bg-sindoor" : "w-2.5 bg-ink/25 hover:bg-ink/50"}`} />
-          ))}
-        </div>
-      </div>
-    </div>
+    <span className="relative grid h-11 w-11 flex-none place-items-center">
+      {rings.map((d) => <span key={d} aria-hidden="true" className={cn("absolute inset-0 rounded-xl border-2", kind === "lock" ? "border-bank/60" : "border-azure/60", kind === "tap" ? "lp-dtap" : "lp-softring")} style={{ animationDelay: `${d}s` }} />)}
+      <span className={cn("relative grid h-11 w-11 place-items-center rounded-xl bg-ink text-white shadow-edge-ink", kind === "phone" && "lp-wiggle", kind === "bud" && "lp-nod")}><Icon size={19} strokeWidth={2.2} aria-hidden="true" /></span>
+    </span>
   );
 }
 
 function Hero() {
-  const scripts = [["अ", "Hindi"], ["অ", "Bengali"], ["A", "English"], ["த", "Tamil"], ["+8", "more"]];
+  const buds = [
+    ["bud", "Private in your earbud", "Only the borrower hears the cost."],
+    ["tap", "Double-tap to start", "No phone held up mid-deal."],
+    ["phone", "Works on a phone call", "Optional: Birbal rings you. No app."],
+    ["lock", "No audio saved", "Terms and payments only."],
+  ];
   return (
-    <section id="hero" className="relative flex min-h-[100svh] flex-col overflow-hidden pt-[72px] lg:h-[100svh] lg:min-h-[580px]">
-      <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-20 h-[520px] w-[520px] rounded-full bg-haldi/25 blur-3xl" />
-      <div className="relative mx-auto grid w-full max-w-[1360px] flex-1 items-center gap-8 px-5 py-5 lg:grid-cols-[1.08fr_1fr] lg:gap-16 lg:px-10">
-        <div>
-          <p className="lp-pop label mb-5 flex items-center gap-3"><span className="inline-block h-2.5 w-2.5 bg-sindoor" aria-hidden="true" />India runs on voice</p>
-          <p className="font-serif text-[clamp(24px,2.9vw,37px)] italic leading-none text-ink">akbar had birbal.</p>
-          <h1 className="poster mt-1 flex items-end text-[clamp(60px,min(10.5vw,19vh),155px)] text-ink">Birbal<span className="stop mb-[0.07em]" /></h1>
-          <p className="font-serif text-[clamp(24px,2.9vw,37px)] italic leading-[1.05] text-sindoor">now you have one in your ear.</p>
-          <p className="mt-[clamp(10px,2.4vh,24px)] max-w-[33rem] text-[clamp(15px,min(1.4vw,2.1vh),17px)] leading-relaxed text-ink-soft">
-            Crores of Indians borrow on a spoken promise and nobody tells them what it really costs. Birbal hears the deal in whichever language you speak and <strong className="font-semibold text-ink">whispers the real cost into your earbuds</strong> before you say haan.
+    <section id="hero" className="relative overflow-hidden pt-[88px] lg:pt-[104px]">
+      <GridBackground />
+      <Spotlight className="inset-0" />
+      <div className="relative mx-auto grid max-w-[1360px] items-center gap-6 px-5 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:px-10">
+        <div className="text-center lg:text-left">
+          <Badge className="lp-pop py-1.5 pl-2 pr-4">
+            <span className="rounded-full bg-azure px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.06em] text-white">New</span>
+            India runs on voice
+          </Badge>
+          <h1 className="poster mt-6 text-[clamp(42px,6.2vw,92px)] font-semibold text-ink">
+            A whisper in your ear before you say{" "}
+            <FlipWords words={["haan", "yes", "हाँ", "হ্যাঁ"]} className="bg-gradient-to-r from-azure to-sindoor bg-clip-text text-transparent" />.
+          </h1>
+          <p className="mx-auto mt-6 max-w-[38rem] text-[clamp(17px,1.5vw,21px)] leading-relaxed text-ink-soft lg:mx-0">
+            Crores of Indians borrow on a spoken promise and nobody tells them what it really costs. Birbal hears the deal in the language you speak and <strong className="font-semibold text-ink">whispers the real cost into your earbuds</strong>.
           </p>
-          <div className="mt-[clamp(12px,3vh,28px)] flex flex-wrap items-center gap-x-6 gap-y-4">
-            <MovingButton large>Test our product</MovingButton>
-            <a href="#earbuds" className="group inline-flex items-center gap-2 text-[16px] font-semibold text-ink underline decoration-haldi decoration-[3px] underline-offset-[6px] transition-colors hover:text-sindoor">
-              See how it whispers <ArrowRight size={18} className="rotate-90 transition-transform group-hover:translate-y-0.5" aria-hidden="true" />
-            </a>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-4 lg:justify-start">
+            <MovingButton large>Try Birbal</MovingButton>
+            <ButtonLink href="#idea" variant="ghost" size="lg" className="!px-5">
+              Why it works <ArrowRight size={18} className="rotate-90 transition-transform group-hover:translate-y-0.5" aria-hidden="true" />
+            </ButtonLink>
           </div>
-          <ul className="mt-[clamp(12px,3vh,32px)] flex flex-wrap items-center gap-2.5" aria-label="Auto-detected languages">
-            <li className="label mr-1 !text-[10px]">Auto-detects</li>
-            {scripts.map(([g, n]) => (
-              <li key={n} className="flex items-center gap-2 rounded-full border border-rule bg-card/90 py-1 pl-1 pr-3 shadow-soft">
-                <span className="grid h-7 w-7 place-items-center rounded-full bg-ink text-[15px] font-semibold text-paper" style={{ fontFamily: '"Baloo 2","Baloo Da 2",sans-serif' }}>{g}</span>
-                <span className="text-[13px] font-semibold text-ink-soft">{n}</span>
-              </li>
-            ))}
-          </ul>
         </div>
-        <EarbudsStage />
+        <HeroStage />
       </div>
 
-      <div className="lp-marquee-wrap overflow-hidden border-y border-ink bg-ink py-3" aria-label="Phrases Birbal understands">
+      <ul className="relative mx-auto mt-6 grid max-w-[1100px] gap-3 px-5 text-left min-[600px]:grid-cols-2 lg:mt-2 lg:grid-cols-4 lg:px-10" aria-label="Features">
+        {buds.map(([kind, title, line], i) => (
+          <li key={title}>
+            <Reveal delay={i * 110} className="h-full">
+              <div className="lp-sheen glass group flex h-full items-start gap-3.5 rounded-2xl p-4 transition-all duration-300 hover:-translate-y-1 hover:border-azure/30 hover:shadow-lift">
+                <FeatureIcon kind={kind} />
+                <span><span className="block text-[15px] font-semibold leading-tight">{title}</span><span className="mt-0.5 block text-[13px] leading-snug text-ink-soft">{line}</span></span>
+              </div>
+            </Reveal>
+          </li>
+        ))}
+      </ul>
+
+      <ContainerScroll className="mt-14 px-5 lg:mt-16 lg:px-10">
+        <Showcase />
+      </ContainerScroll>
+
+      <div className="lp-marquee-wrap mt-6 overflow-hidden border-y border-rule bg-white py-3.5" aria-label="Phrases Birbal understands">
         <div className="lp-marquee" aria-hidden="true">
           {[...PHRASES, ...PHRASES].map((p, i) => (
-            <span key={i} className="flex items-center gap-8 pr-8 font-serif text-[23px] italic text-paper">{p}<span className="inline-block h-2 w-2 bg-haldi" /></span>
+            <span key={i} className="flex items-center gap-8 pr-8 text-[19px] font-medium text-ink-soft">{p}<span className="inline-block h-1.5 w-1.5 rounded-full bg-azure/60" /></span>
           ))}
         </div>
       </div>
@@ -435,7 +291,7 @@ function Manifesto() {
           <p className="font-serif text-[clamp(29px,4.8vw,63px)] leading-[1.08] text-ink">
             {MANIFESTO.map(([w, k], i) => {
               const on = lit > i;
-              const color = !on ? "rgba(34,40,90,.16)" : k === 2 ? "#B9423A" : k === 1 ? "#B9423A" : "#22285A";
+              const color = !on ? "rgba(20,24,43,.16)" : k === 2 ? "#C93C37" : k === 1 ? "#C93C37" : "#14182B";
               return <span key={i} className={`transition-colors duration-300 ${k === 1 || k === 2 ? "italic" : ""}`} style={{ color }}>{w} </span>;
             })}
           </p>
@@ -447,21 +303,58 @@ function Manifesto() {
 
 // --- numbers ---------------------------------------------------------------------------------------------
 
+const GLYPHS = ["अ", "অ", "A", "த", "తె", "ગ", "अ"];
+
+/** A small animated picture for each number; the drawing starts when the card scrolls into view. */
+function StatVisual({ kind }) {
+  if (kind === "ring") {
+    return (
+      <svg viewBox="0 0 64 64" className="h-16 w-16 -rotate-90" aria-hidden="true">
+        <circle cx="32" cy="32" r="26" fill="none" stroke="#E3E7F1" strokeWidth="7" />
+        <circle cx="32" cy="32" r="26" fill="none" stroke="#C93C37" strokeWidth="7" strokeLinecap="round" className="lp-draw" style={{ "--len": 163, "--to": 163 * 0.64, strokeDasharray: 163 }} />
+      </svg>
+    );
+  }
+  if (kind === "glyphs") {
+    return (
+      <span className="block h-[52px] w-[52px] overflow-hidden rounded-2xl bg-mist" aria-hidden="true">
+        <span className="lp-glyphs block" style={{ fontFamily: '"Baloo 2","Baloo Da 2",sans-serif' }}>
+          {GLYPHS.map((g, i) => <span key={i} className="grid h-[52px] w-[52px] place-items-center text-[26px] font-semibold text-ink">{g}</span>)}
+        </span>
+      </span>
+    );
+  }
+  if (kind === "flat") {
+    return (
+      <span className="flex h-16 w-16 items-center gap-[3px] [mask-image:linear-gradient(90deg,#000_20%,transparent)]" aria-hidden="true">
+        {Array.from({ length: 12 }, (_, i) => <span key={i} className="lp-eq w-[3px] rounded-full bg-ink/40" style={{ height: `${10 + ((i * 5) % 20)}px`, animationDelay: `${-i * 110}ms` }} />)}
+      </span>
+    );
+  }
+  return (
+    <svg viewBox="0 0 64 64" className="h-16 w-16 -rotate-90" aria-hidden="true">
+      <circle cx="32" cy="32" r="26" fill="none" stroke="#E3E7F1" strokeWidth="7" />
+      <circle cx="32" cy="32" r="26" fill="none" stroke="#3358F4" strokeWidth="7" strokeLinecap="round" className="lp-draw-loop" style={{ "--len": 163, strokeDasharray: 163 }} />
+    </svg>
+  );
+}
+
 function Stats() {
   const items = [
-    [<CountUp key="a" to={36} suffix="%" />, "a year", "what “teen rupaye sainkda” really is"],
-    [<CountUp key="b" to={12} />, "languages", "four with no key, eight with an AI key"],
-    [<CountUp key="c" to={0} />, "audio saved", "terms and payments only, never recordings"],
-    [<span key="d">&lt;<CountUp to={2} />s</span>, "to whisper", "our target from end of phrase to first words"],
+    ["ring", <CountUp key="a" to={36} suffix="%" />, "a year", "what “teen rupaye sainkda” really is"],
+    ["glyphs", <CountUp key="b" to={12} />, "languages", "four with no key, eight with an AI key"],
+    ["flat", <CountUp key="c" to={0} />, "audio saved", "terms and payments only, never recordings"],
+    ["clock", <span key="d">&lt;<CountUp to={2} />s</span>, "to whisper", "our target from end of phrase to first words"],
   ];
   return (
     <section aria-label="Birbal in numbers" className="mx-auto max-w-[1360px] px-5 pb-10 lg:px-10">
       <div className="grid gap-px overflow-hidden rounded-3xl border border-rule bg-rule shadow-float min-[600px]:grid-cols-2 lg:grid-cols-4">
-        {items.map(([n, t, d], i) => (
-          <Reveal key={t} delay={i * 80} className="bg-card p-6">
+        {items.map(([kind, n, t, d], i) => (
+          <Reveal key={t} delay={i * 120} className="group relative bg-card p-6 transition-colors duration-300 hover:bg-mist/50">
+            <span className="absolute right-5 top-5 opacity-90 transition-transform duration-500 group-hover:scale-110"><StatVisual kind={kind} /></span>
             <p className="poster text-[clamp(48px,5.5vw,70px)] leading-[.9] text-ink">{n}</p>
             <p className="mt-2 text-[16px] font-semibold text-sindoor">{t}</p>
-            <p className="mt-1 text-[14px] leading-snug text-ink-soft">{d}</p>
+            <p className="mt-1 max-w-[16rem] text-[14px] leading-snug text-ink-soft">{d}</p>
           </Reveal>
         ))}
       </div>
@@ -476,6 +369,116 @@ const STEPS = [
   ["02", "Birbal does the maths", "3 per ₹100 a month, over 12 months, is 36% a year.", "Fixed, tested code does every figure. An AI model may read the words, but it never works out or says a number."],
   ["03", "A whisper reaches only you", "“Yeh saal ka 36% hai. Bolo: 2 rupaye sainkda.”", "Spoken quietly in your language through your earbuds, with a fair line to say back. Never accept or reject."],
 ];
+
+// --- the idea: the fear of being heard ---------------------------------------------------------------
+
+const IDEA_ROWS = [
+  ["The sign says", "“You are on camera.”", "Birbal says aloud: “Main yeh deal record kar raha hoon.”"],
+  ["What deters", "The chance of being seen and caught", "The chance of being heard and checked"],
+  ["What it stops", "The act", "The vague, hidden or changing number"],
+  ["Afterwards", "Footage", "A spoken receipt and its fingerprint"],
+];
+
+/** The top panel of an idea card: a small animated picture. */
+function IdeaVisual({ kind }) {
+  if (kind === "camera") {
+    return (
+      <div className="relative grid h-full place-items-center bg-gradient-to-br from-[#E9ECF5] to-[#D9DEEC]">
+        <span aria-hidden="true" className="absolute inset-5 rounded-xl border border-ink/10" />
+        {["left-5 top-5 border-l-2 border-t-2", "right-5 top-5 border-r-2 border-t-2", "bottom-5 left-5 border-b-2 border-l-2", "bottom-5 right-5 border-b-2 border-r-2"].map((c) => (
+          <span key={c} aria-hidden="true" className={`absolute h-5 w-5 border-ink/60 ${c}`} />
+        ))}
+        <span aria-hidden="true" className="lp-scan absolute inset-x-5 top-5 h-[2px] bg-gradient-to-r from-transparent via-sindoor/70 to-transparent" />
+        <span className="absolute left-7 top-7 inline-flex items-center gap-1.5 text-[12px] font-bold tracking-[0.08em] text-sindoor"><span className="lp-rec h-2 w-2 rounded-full bg-sindoor" />REC</span>
+        <Cctv size={56} strokeWidth={1.6} className="text-ink" aria-hidden="true" />
+      </div>
+    );
+  }
+  if (kind === "police") {
+    return (
+      <div className="relative grid h-full place-items-center overflow-hidden bg-gradient-to-br from-[#EAF0FF] to-[#FBE9E7]">
+        <span aria-hidden="true" className="absolute left-0 right-0 top-[62%] h-[3px] bg-ink/15" />
+        <span aria-hidden="true" className="absolute left-[8%] top-[calc(62%-1px)] h-[5px] w-[18%] rounded-full bg-white" />
+        <span aria-hidden="true" className="absolute left-[40%] top-[calc(62%-1px)] h-[5px] w-[18%] rounded-full bg-white" />
+        <span aria-hidden="true" className="absolute left-[72%] top-[calc(62%-1px)] h-[5px] w-[18%] rounded-full bg-white" />
+        <span aria-hidden="true" className="absolute h-24 w-24 rounded-full bg-azure/20 motion-safe:animate-ripple" />
+        <span aria-hidden="true" className="absolute h-24 w-24 rounded-full bg-sindoor/20 motion-safe:animate-ripple" style={{ animationDelay: ".9s" }} />
+        <Siren size={56} strokeWidth={1.6} className="relative text-ink" aria-hidden="true" />
+        <span className="absolute right-7 top-7 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[12px] font-bold text-bank shadow-soft"><Check size={13} strokeWidth={3} aria-hidden="true" />Seat belt on</span>
+      </div>
+    );
+  }
+  return (
+    <div className="relative grid h-full place-items-center overflow-hidden bg-ink">
+      <span aria-hidden="true" className="lp-dots absolute inset-0" />
+      {[0, 1, 2].map((i) => <span key={i} aria-hidden="true" className="absolute h-24 w-24 rounded-full border border-haldi/60 motion-safe:animate-ripple" style={{ animationDelay: `${i * 0.6}s` }} />)}
+      <Ear size={56} strokeWidth={1.6} className="relative text-haldi" aria-hidden="true" />
+      <span className="absolute left-7 top-7 inline-flex items-center gap-1.5 text-[12px] font-bold tracking-[0.08em] text-haldi"><span className="lp-rec h-2 w-2 rounded-full bg-haldi" />HEARD</span>
+    </div>
+  );
+}
+
+function Idea() {
+  const cards = [
+    ["camera", "The camera", "Where a CCTV camera is visible, people think twice. It does not watch every second. The fear of being watched and caught does the work.", false],
+    ["police", "The traffic police", "We buckle the seat belt when we see an officer ahead. The rule was always there. Being seen is what made us follow it.", false],
+    ["ear", "Birbal", "A lender who knows the deal is being heard and checked has less room to stay vague. “Teen rupaye sainkda” has to become a number said out loud: 36% a year.", true],
+  ];
+  return (
+    <section id="idea" className="relative mx-auto max-w-[1360px] px-5 py-12 lg:px-10 lg:py-20">
+      <Reveal>
+        <Eyebrow n="00">The idea</Eyebrow>
+        <h2 className="poster max-w-[22ch] text-[clamp(34px,5vw,68px)]">
+          We behave when we might be <span className="text-ink-soft">caught</span>. Birbal brings that to <span className="text-sindoor">the borrower’s side</span>.
+        </h2>
+        <p className="mt-5 max-w-[44rem] text-[17px] leading-relaxed text-ink-soft">
+          A scam needs a quiet corner. Cameras and traffic police do not catch everyone. They work because everyone knows they might. Birbal puts that fear in the one place it has never been: a spoken loan.
+        </p>
+      </Reveal>
+      <div className="mt-10 grid gap-5 lg:grid-cols-3">
+        {cards.map(([kind, title, text, dark], i) => (
+          <Reveal key={kind} delay={i * 110} className="flex">
+            <SpotCard dark={dark} className={cn("flex w-full flex-col overflow-hidden rounded-3xl border transition-all duration-300 hover:-translate-y-1", dark ? "border-ink bg-ink text-white shadow-lift" : "border-rule bg-white shadow-float hover:shadow-lift")}>
+              <div className="h-[190px] shrink-0"><IdeaVisual kind={kind} /></div>
+              <div className="relative flex flex-1 flex-col gap-2 p-6">
+                <p className={cn("text-[13px] font-semibold", dark ? "text-haldi" : "text-azure")}>{i + 1} · {title}</p>
+                <p className={cn("text-[16px] leading-relaxed", dark ? "text-white/85" : "text-ink-soft")}>{text}</p>
+              </div>
+            </SpotCard>
+          </Reveal>
+        ))}
+      </div>
+      <Reveal delay={120} className="mt-8">
+        <div className="relative overflow-hidden rounded-3xl border border-rule bg-gradient-to-r from-azure/[0.08] via-white to-sindoor/[0.08] p-6 text-center lg:p-9">
+          <p className="poster mx-auto max-w-[30ch] text-[clamp(24px,3.2vw,40px)]">Be heard. Be checked. <span className="text-sindoor">Be fair.</span></p>
+          <p className="mx-auto mt-3 max-w-[44rem] text-[15px] leading-relaxed text-ink-soft">
+            The whisper stays private, in the borrower’s earbud. The announcement is public, like the sign beside a camera, so the other side knows. Fewer quiet corners, fewer hidden charges.
+          </p>
+        </div>
+      </Reveal>
+      <Reveal delay={160} className="mt-10">
+        <p className="mb-3 text-[13px] font-semibold text-ink-soft">The same idea, side by side</p>
+        <div className="surface overflow-hidden">
+          <div className="grid grid-cols-[1fr] text-[15px] lg:grid-cols-[11rem_1fr_1fr]">
+            <div className="hidden bg-mist/60 px-5 py-4 lg:block" />
+            <div className="hidden border-l border-rule bg-mist/60 px-5 py-4 text-[13px] font-semibold text-ink-soft lg:block">CCTV and traffic police</div>
+            <div className="hidden border-l border-rule bg-ink px-5 py-4 text-[13px] font-semibold text-white lg:block">Birbal</div>
+            {IDEA_ROWS.map(([k, a, b]) => (
+              <div key={k} className="contents">
+                <div className="border-t border-rule px-5 pb-1 pt-4 text-[13px] font-semibold text-ink-soft lg:py-4">{k}</div>
+                <div className="px-5 py-1 text-ink-soft lg:border-l lg:border-t lg:border-rule lg:py-4"><span className="mr-2 text-[12px] font-semibold uppercase tracking-[0.08em] lg:hidden">Camera</span>{a}</div>
+                <div className="px-5 pb-4 pt-1 font-semibold lg:border-l lg:border-t lg:border-rule lg:py-4"><span className="mr-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-azure lg:hidden">Birbal</span>{b}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <p className="mt-5 max-w-[46rem] text-[14px] leading-relaxed text-ink-soft">
+          Not surveillance: nobody at Birbal listens, the server never receives or saves audio, a recording happens only if you switch it on, and it is never called legal proof. It is a design idea we have not yet tested in the field.
+        </p>
+      </Reveal>
+    </section>
+  );
+}
 
 function EarbudsSection() {
   const [step, setStep] = useState(0);
@@ -498,9 +501,9 @@ function EarbudsSection() {
         <div className="lg:sticky lg:top-[96px] lg:self-start">
           <Reveal className="relative mx-auto w-full max-w-[440px] xl:max-w-[520px]">
             <div className="relative aspect-square">
-              <div aria-hidden="true" className="absolute inset-[4%] rounded-full bg-paper" />
-              <div aria-hidden="true" className={`absolute inset-[4%] rounded-full border-[3px] border-haldi/70 transition-transform duration-700 ${step === 2 ? "scale-[1.04]" : ""}`} />
-              <Earbuds className="absolute inset-0 m-auto w-[92%]" />
+              <div aria-hidden="true" className="absolute inset-[4%] rounded-full bg-gradient-to-b from-white/[0.12] to-white/[0.03] ring-1 ring-white/20" />
+              <div aria-hidden="true" className={`absolute inset-[10%] rounded-full border border-white/10 transition-transform duration-700 ${step === 2 ? "scale-[1.06]" : ""}`} />
+              <EarbudPair className="absolute inset-0 m-auto w-[78%]" />
               <div className="absolute left-[6%] top-[8%] h-20 w-20 overflow-hidden rounded-full border-[3px] border-ink bg-haldi shadow-lift">
                 <BirbalAvatar state={step === 2 ? "speaking" : "listening"} wave={false} />
               </div>
@@ -671,7 +674,7 @@ function Languages_() {
             <Reveal key={name} delay={i * 90}>
               <SpotCard className="surface h-full p-5 transition-transform duration-300 hover:-translate-y-1">
                 <p className="label flex items-center gap-1.5 !text-bank"><WifiOff size={13} aria-hidden="true" /> Works with no key</p>
-                <p className="mt-6 text-[clamp(29px,3.6vw,37px)] font-semibold leading-none text-ink" style={{ fontFamily: '"Baloo 2","Baloo Da 2",Anton,sans-serif' }}>{native}</p>
+                <p className="mt-6 text-[clamp(29px,3.6vw,37px)] font-semibold leading-none text-ink" style={{ fontFamily: '"Baloo 2","Baloo Da 2","Bricolage Grotesque",sans-serif' }}>{native}</p>
                 <p className="mt-3 text-[16px] font-semibold text-ink">{name}</p>
                 <p className="text-[14px] text-ink-soft">{note}</p>
               </SpotCard>
@@ -838,156 +841,160 @@ function Trust() {
   );
 }
 
-// --- who ---------------------------------------------------------------------------------------------------------
+// --- who ---------------------------------------------------------------------------------------------
 
-const ART = {
-  kisan: (
-    <svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMax slice" className="absolute inset-0 h-full w-full" aria-hidden="true">
-      <rect width="300" height="170" fill="#DCE8D6" />
-      <circle cx="238" cy="38" r="20" fill="#E6B04B" />
-      <path d="M0 150 Q75 118 150 142 T300 130 V170 H0Z" fill="#2E7A4E" />
-      <path d="M0 162 Q90 138 170 158 T300 150 V170 H0Z" fill="#1F5C39" />
-      <g stroke="#F3EEE3" strokeWidth="3" strokeLinecap="round"><path d="M40 150V120M60 148V114M80 150V122M100 146V116" /></g>
-      <circle cx="170" cy="92" r="14" fill="#F3EEE3" />
-      <path d="M146 150 Q148 112 170 108 Q192 112 194 150Z" fill="#22285A" />
-      <path d="M150 84 H190 L180 76 H160Z" fill="#B9423A" />
-    </svg>
-  ),
-  redi: (
-    <svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMax slice" className="absolute inset-0 h-full w-full" aria-hidden="true">
-      <rect width="300" height="170" fill="#F6E3B4" />
-      <rect x="40" y="96" width="150" height="14" rx="4" fill="#22285A" />
-      <path d="M46 110 V150 M184 110 V150" stroke="#22285A" strokeWidth="6" />
-      <circle cx="62" cy="152" r="12" fill="#161B45" /><circle cx="172" cy="152" r="12" fill="#161B45" />
-      <path d="M40 96 Q115 40 190 96Z" fill="#B9423A" />
-      <g fill="#E6B04B"><circle cx="80" cy="88" r="7" /><circle cx="104" cy="90" r="7" /><circle cx="128" cy="88" r="7" /><circle cx="152" cy="90" r="7" /></g>
-      <circle cx="238" cy="96" r="14" fill="#22285A" />
-      <path d="M216 150 Q218 112 238 108 Q258 112 260 150Z" fill="#E6B04B" />
-    </svg>
-  ),
-  group: (
-    <svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMax slice" className="absolute inset-0 h-full w-full" aria-hidden="true">
-      <rect width="300" height="170" fill="#2F3C80" />
-      <circle cx="80" cy="96" r="13" fill="#22285A" /><path d="M58 150 Q60 112 80 108 Q100 112 102 150Z" fill="#B9423A" />
-      <circle cx="150" cy="86" r="14" fill="#22285A" /><path d="M126 150 Q128 104 150 98 Q172 104 174 150Z" fill="#E6B04B" />
-      <circle cx="220" cy="96" r="13" fill="#22285A" /><path d="M198 150 Q200 112 220 108 Q240 112 242 150Z" fill="#2E7A4E" />
-      <circle cx="150" cy="54" r="18" fill="#F3EEE3" />
-      <text x="150" y="62" fontSize="22" fontWeight="700" textAnchor="middle" fill="#22285A" fontFamily="Anton,Impact,sans-serif">₹</text>
-    </svg>
-  ),
-};
+const PEOPLE = [
+  { id: "kisan", icon: Wheat, name: "Kisan", line: "Seed and fertiliser on credit", quote: "“Fasal se pehle paise chahiye the.”",
+    heard: "Bees hazaar, teen rupaye sainkda.", figure: "36%", unit: "saal ka", say: "Bolo: 2 rupaye sainkda",
+    facts: ["₹7,200 interest over 12 months", "Bank (KCC) at 7%: ₹1,400", "A question first if the period is missing"], tint: "from-[#E3F4EA] to-[#F4FAF6]" },
+  { id: "silai", icon: Scissors, name: "Silai-wali", line: "A sewing machine for her business", quote: "“Machine ke bina kaam nahi chalta.”",
+    heard: "Hafte ka 500, 40 hafte tak.", figure: "115%", unit: "saal ka", say: "Bolo: hafte ka 450",
+    facts: ["She asks for 450 a week: 61% a year", "The deal is read back before she agrees", "A receipt the lender signs on their own phone"], tint: "from-[#FDEBE9] to-[#FFF7F6]" },
+  { id: "school", icon: GraduationCap, name: "School fees", line: "A gold loan before the term starts", quote: "“Fees kal tak bharni hai.”",
+    heard: "Dedh percent mahina.", figure: "18%", unit: "saal ka", say: "Poochho: kitne gram?",
+    facts: ["Birbal asks for the grams first", "She asks for less: 1.25% a month is 15%", "No “accept” or “reject”, only the facts"], tint: "from-[#EAF0FF] to-[#F6F8FF]" },
+];
 
 function Who() {
-  const people = [
-    ["kisan", "Kisan", "“Fasal se pehle paise chahiye the.”", "Seed and fertiliser on credit. Birbal says what it costs, and that KCC lends cheaper.", "Meri deal check karo", false],
-    ["redi", "Redi-wala", "“Subah maal, shaam ko hisaab.”", "Daily stock on credit. Ask about PM SVANidhi, and what the rate adds up to.", "Rate samjhiye", false],
-    ["group", "Mahila group", "“Sab ne suna, sab ne haan kaha.”", "Hear the deal together and keep a spoken receipt everyone agreed to.", "Receipt dekhiye", true],
-  ];
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    if (paused || reducedMotion()) return undefined;
+    const t = setTimeout(() => setActive((n) => (n + 1) % PEOPLE.length), 7000);
+    return () => clearTimeout(t);
+  }, [active, paused]);
+  const P = PEOPLE[active];
   return (
-    <section className="mx-auto max-w-[1360px] px-5 py-10 lg:px-10 lg:py-14">
+    <section className="mx-auto max-w-[1360px] px-5 py-12 lg:px-10 lg:py-20">
       <Reveal>
         <Eyebrow n="06">Aapki kahani</Eyebrow>
-        <h2 className="poster !leading-[1.08] text-[clamp(33px,5.0vw,66px)] text-ink">Yeh <span className="text-sindoor">aap</span> ho sakte ho.</h2>
-        <p className="mt-3 font-serif text-[clamp(18px,2.1vw,25px)] italic text-ink-soft">Kisan, redi-wala, ya mahila group. Jo bhi haath milaakar udhaar leta hai.</p>
+        <h2 className="poster max-w-[18ch] text-[clamp(34px,5vw,68px)] text-ink">Yeh <span className="text-sindoor">aap</span> ho sakte ho.</h2>
+        <p className="mt-4 max-w-[40rem] text-[clamp(17px,1.6vw,20px)] leading-relaxed text-ink-soft">Kisan, silai-wali, ya school-fees ka karz. Jo bhi haath milaakar udhaar leta hai.</p>
       </Reveal>
-      <div className="mt-7 grid gap-5 min-[600px]:grid-cols-2 lg:grid-cols-3">
-        {people.map(([art, who, quote, text, cta, dark], i) => (
-          <Reveal key={who} delay={i * 90} className="flex">
-            <a href={APP} className={`group flex w-full flex-col overflow-hidden rounded-3xl border transition-all duration-300 hover:-translate-y-1 hover:shadow-lift ${dark ? "border-ink bg-ink text-paper" : "border-rule bg-card text-ink shadow-float"}`}>
-              <div className="relative h-[200px] shrink-0 overflow-hidden">{ART[art]}</div>
-              <div className="flex flex-1 flex-col gap-2 p-6">
-                <p className={`label ${dark ? "!text-paper/70" : ""}`}>{who}</p>
-                <p className="font-serif text-[22px] italic leading-tight">{quote}</p>
-                <p className={`text-[14px] leading-relaxed ${dark ? "text-paper/75" : "text-ink-soft"}`}>{text}</p>
-                <span className="mt-auto inline-flex items-center gap-2 pt-3 text-[15px] font-semibold">{cta} <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" aria-hidden="true" /></span>
-              </div>
-            </a>
-          </Reveal>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function FinalCta() {
-  return (
-    <section className="mx-auto max-w-[1360px] px-5 lg:px-10 pb-14">
-      <Reveal>
-        <div className="relative overflow-hidden rounded-[36px] bg-haldi p-5 text-ink shadow-lift lg:p-8">
-          <div aria-hidden="true" className="lp-dots absolute inset-0 opacity-0" />
-          <div className="relative flex flex-wrap items-center justify-between gap-8">
-            <div className="max-w-[40rem]">
-              <h2 className="poster text-[clamp(30px,5.0vw,63px)]">Every spoken deal should leave with a <span className="text-ledger">receipt.</span></h2>
-              <p className="mt-4 font-serif text-[clamp(17px,2.1vw,24px)] italic leading-[1.1]">Akbar had Birbal. Now you have one in your ear.</p>
-            </div>
-            <MovingButton large light>Test Birbal now</MovingButton>
+      <Reveal delay={100} className="mt-9">
+        <div className="grid gap-5 lg:grid-cols-[340px_1fr]" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
+          <div role="tablist" aria-label="Who Birbal helps" className="flex gap-3 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible">
+            {PEOPLE.map((x, i) => {
+              const on = i === active, Icon = x.icon;
+              return (
+                <button key={x.id} type="button" role="tab" aria-selected={on} onClick={() => setActive(i)}
+                  className={cn("relative min-w-[230px] flex-1 overflow-hidden rounded-2xl border p-4 text-left transition-all duration-300 lg:min-w-0", on ? "border-ink/15 bg-white shadow-float" : "border-transparent bg-transparent hover:bg-white/70")}>
+                  <span className="flex items-center gap-3">
+                    <span className={cn("grid h-11 w-11 flex-none place-items-center rounded-xl transition-colors", on ? "bg-ink text-white" : "bg-mist text-ink")}><Icon size={21} strokeWidth={2} aria-hidden="true" /></span>
+                    <span><span className="block text-[17px] font-semibold leading-tight">{x.name}</span><span className="mt-0.5 block text-[14px] leading-snug text-ink-soft">{x.line}</span></span>
+                  </span>
+                  {on && !reducedMotion() && <span aria-hidden="true" key={`${active}-${paused}`} className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-azure" style={{ animation: paused ? "none" : "lp-fill 7s linear both", transform: paused ? "scaleX(.35)" : undefined }} />}
+                </button>
+              );
+            })}
           </div>
+
+          <Card key={P.id} role="tabpanel" className={cn("lp-pop relative overflow-hidden bg-gradient-to-br p-6 lg:p-10", P.tint)}>
+            <div className="grid items-center gap-8 lg:grid-cols-[1fr_300px]">
+              <div>
+                <Badge variant="default" className="!text-[12px]">What you might say</Badge>
+                <p className="poster mt-4 text-[clamp(26px,3.2vw,42px)] !font-semibold !leading-[1.1] !tracking-[-0.025em]">{P.quote}</p>
+                <p className="mt-4 inline-block rounded-2xl rounded-tl-md bg-white px-4 py-2.5 text-[16px] shadow-soft"><span className="mr-2 text-[12px] font-semibold text-ink-soft">Lender</span>{P.heard}</p>
+                <ul className="mt-6 space-y-2.5">
+                  {P.facts.map((f) => (
+                    <li key={f} className="flex items-start gap-3 text-[15px] leading-snug"><span className="mt-0.5 grid h-5 w-5 flex-none place-items-center rounded-full bg-bank/15 text-bank"><Check size={12} strokeWidth={3.2} aria-hidden="true" /></span>{f}</li>
+                  ))}
+                </ul>
+                <ButtonLink href={APP} className="mt-7">Try this deal <ArrowRight size={17} strokeWidth={2.4} className="transition-transform group-hover:translate-x-1" aria-hidden="true" /></ButtonLink>
+              </div>
+              <div className="mx-auto w-full max-w-[300px] rounded-[28px] border border-rule bg-white p-5 shadow-device">
+                <p className="m-0 flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.1em] text-azure"><span className="h-2 w-2 rounded-full bg-azure" />Whisper</p>
+                <p className="m-0 mt-3 flex items-baseline gap-2"><span className="poster text-[68px] leading-none text-sindoor">{P.figure}</span><span className="text-[16px] font-semibold text-ink-soft">{P.unit}</span></p>
+                <div className="mt-4 h-2 overflow-hidden rounded-full bg-mist"><div className="h-full rounded-full bg-sindoor" style={{ width: `${Math.min(100, parseInt(P.figure, 10) / 1.2)}%` }} /></div>
+                <p className="m-0 mt-5 rounded-xl bg-haldi px-3.5 py-2.5 text-[15px] font-semibold">{P.say}</p>
+                <div className="mt-4 flex h-6 items-end gap-[3px]" aria-hidden="true">
+                  {Array.from({ length: 28 }, (_, i) => <span key={i} className="lp-eq w-[4px] rounded-full bg-ink/20" style={{ height: `${8 + ((i * 7) % 16)}px`, animationDelay: `${-(i * 83) % 1100}ms` }} />)}
+                </div>
+              </div>
+            </div>
+          </Card>
         </div>
       </Reveal>
     </section>
   );
 }
 
-// Colours cycle through the bars: mostly pale, with haldi and rust accents.
-const WAVE_TONES = ["rgba(230,176,75,.85)", "rgba(230,176,75,.4)", "rgba(243,238,227,.2)", "rgba(230,176,75,.62)", "rgba(185,66,58,.85)", "rgba(243,238,227,.14)"];
+// --- closing banner and footer --------------------------------------------------------------------
 
-/** A live-looking sound wave: each bar swells and falls on its own beat, under a slow envelope. */
-function SoundWave() {
-  const n = 120;
+function FinalCta() {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 flex h-[96px] items-center justify-between gap-[5px] overflow-hidden px-2">
-      {Array.from({ length: n }, (_, i) => {
-        const envelope = 0.45 + 0.55 * Math.abs(Math.sin(i * 0.19) * Math.cos(i * 0.047));
-        const h = Math.round(14 + envelope * 64);
-        return (
-          <span key={i} className="lp-eq w-[5px] shrink-0 rounded-full"
-            style={{
-              height: `${h}px`, background: WAVE_TONES[(i * 5) % WAVE_TONES.length],
-              animationDuration: `${2.2 + ((i * 37) % 90) / 100}s`, animationDelay: `${-((i * 131) % 3200)}ms`,
-            }} />
-        );
-      })}
-    </div>
+    <section className="mx-auto max-w-[1360px] px-5 pb-14 lg:px-10">
+      <Reveal>
+        <div className="relative overflow-hidden rounded-[36px] border border-rule bg-white p-8 text-center shadow-float lg:p-16">
+          <GridBackground />
+          <Spotlight className="inset-0" />
+          <div className="relative mx-auto max-w-[44rem]">
+            <Badge variant="accent" className="mb-5"><Headphones size={14} strokeWidth={2.4} aria-hidden="true" />Birbal sunta hai</Badge>
+            <h2 className="poster text-[clamp(32px,5vw,64px)]">Every spoken deal should leave with a <span className="bg-gradient-to-r from-azure to-sindoor bg-clip-text text-transparent">receipt</span>.</h2>
+            <p className="mx-auto mt-4 max-w-[34rem] text-[17px] leading-relaxed text-ink-soft">Akbar had Birbal. Now you have one in your ear. No account, no keys, nothing to install to try it.</p>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-4"><MovingButton large>Test Birbal now</MovingButton></div>
+          </div>
+        </div>
+      </Reveal>
+    </section>
   );
 }
 
 function Footer() {
-  const link = "text-paper/75 transition-colors hover:text-paper";
+  const link = "text-white/65 transition-colors hover:text-white";
+  const col = "flex min-w-[150px] flex-col gap-3 text-[14px]";
+  const head = "mb-1 text-[13px] font-semibold text-white";
   return (
-    <footer id="footer" className="relative overflow-hidden bg-[#161B45] text-paper">
-      <SoundWave />
-      <div className="relative mx-auto max-w-[1360px] px-5 pb-8 pt-[104px] lg:px-10">
-        <div className="flex flex-wrap justify-between gap-x-14 gap-y-10">
-          <div className="flex max-w-[26rem] flex-col gap-3">
-            <Wordmark className="text-[44px]" />
-            <p className="font-serif text-[22px] italic leading-tight text-haldi">Kaan mein salah, deal ke waqt.</p>
-            <p className="text-[14px] leading-relaxed text-paper/70">A voice coach that whispers the real cost of an informal loan, before you say haan. Hindi, Hinglish, English and Bengali, with eight more on an AI key.</p>
-            <a href={APP} className="mt-2 inline-flex min-h-tap items-center gap-2 self-start rounded-full bg-haldi px-6 text-[15px] font-semibold text-ink transition-colors hover:bg-paper">
-              Test Birbal <ArrowRight size={16} strokeWidth={2.4} aria-hidden="true" />
-            </a>
+    <footer id="footer" className="relative overflow-hidden bg-[#0B0E1D] text-white">
+      <div aria-hidden="true" className="pointer-events-none absolute -left-24 top-0 h-[360px] w-[360px] rounded-full bg-azure/25 blur-3xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-10 h-[320px] w-[320px] rounded-full bg-sindoor/15 blur-3xl" />
+      <div className="relative mx-auto max-w-[1360px] px-5 pt-16 lg:px-10 lg:pt-20">
+        <div className="grid gap-12 lg:grid-cols-[1.3fr_2fr]">
+          <div className="flex max-w-[28rem] flex-col gap-4">
+            <Wordmark className="text-[40px]" />
+            <p className="text-[22px] font-semibold leading-tight text-white">Kaan mein salah, deal ke waqt.</p>
+            <p className="text-[15px] leading-relaxed text-white/65">A voice coach that whispers the real cost of an informal loan, before you say haan. Hindi, Hinglish, English and Bengali, with eight more on an AI key.</p>
+            <div className="mt-1 flex flex-wrap gap-2">
+              {["हिन्दी", "Hinglish", "বাংলা", "English"].map((l) => <span key={l} className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[13px] font-semibold text-white/80">{l}</span>)}
+            </div>
+            <ButtonLink href={APP} variant="light" className="mt-2 self-start">Test Birbal <ArrowRight size={16} strokeWidth={2.4} aria-hidden="true" /></ButtonLink>
           </div>
-          <nav aria-label="Product" className="flex min-w-[140px] flex-col gap-3 text-[14px]">
-            <span className="label !text-haldi">Product</span>
-            {NAV.map(([h, l]) => <a key={h} href={h} className={link}>{l}</a>)}
-            <a href={APP} className={link}>Open the app</a>
-          </nav>
-          <nav aria-label="Cheaper credit" className="flex min-w-[160px] flex-col gap-3 text-[14px]">
-            <span className="label !text-haldi">Sasta karz, poochiye</span>
-            {[["NABARD", "https://www.nabard.org"], ["PM SVANidhi", "https://pmsvanidhi.mohua.gov.in"], ["Reserve Bank of India", "https://www.rbi.org.in"]].map(([l, h]) => (
-              <a key={l} href={h} target="_blank" rel="noopener noreferrer" className={link}>{l}</a>
-            ))}
-          </nav>
-          <nav aria-label="Built for" className="flex min-w-[160px] flex-col gap-3 text-[14px]">
-            <span className="label !text-haldi">Built for</span>
-            <a href="https://www.scaler.com" target="_blank" rel="noopener noreferrer" className={link}>Scaler</a>
-            <a href="https://wisprflow.ai" target="_blank" rel="noopener noreferrer" className={link}>Wispr Flow</a>
-            <span className="text-paper/75">India Runs on Voice</span>
-          </nav>
+          <div className="grid grid-cols-2 gap-x-8 gap-y-10 lg:grid-cols-3">
+            <nav aria-label="Product" className={col}>
+              <span className={head}>Product</span>
+              {NAV.map(([h, l]) => <a key={h} href={h} className={link}>{l}</a>)}
+              <a href={APP} className={link}>Open the app</a>
+            </nav>
+            <nav aria-label="Cheaper credit" className={col}>
+              <span className={head}>Sasta karz, poochiye</span>
+              {[["NABARD", "https://www.nabard.org"], ["PM SVANidhi", "https://pmsvanidhi.mohua.gov.in"], ["Reserve Bank of India", "https://www.rbi.org.in"]].map(([l, h]) => (
+                <a key={l} href={h} target="_blank" rel="noopener noreferrer" className={link}>{l}</a>
+              ))}
+            </nav>
+            <nav aria-label="Built for" className={`${col} col-span-2 lg:col-span-1`}>
+              <span className={head}>Built for</span>
+              <a href="https://www.scaler.com" target="_blank" rel="noopener noreferrer" className={link}>Scaler</a>
+              <a href="https://wisprflow.ai" target="_blank" rel="noopener noreferrer" className={link}>Wispr Flow</a>
+              <span className="text-white/65">India Runs on Voice</span>
+            </nav>
+          </div>
         </div>
-        <div className="mt-9 flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-paper/15 pt-5 text-[13px] leading-relaxed text-paper/55">
+
+        <ul className="mt-12 grid gap-3 lg:grid-cols-3" aria-label="Promises">
+          {[[Lock, "Audio is never saved", "Speech goes to a speech service only to become text."], [ShieldCheck, "Facts, not advice", "The real cost and questions to ask. Never “accept” or “reject”."], [WifiOff, "Works without keys", "The built-in rules run with no account and no setup."]].map(([Icon, t, d]) => (
+            <li key={t} className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+              <span className="grid h-9 w-9 flex-none place-items-center rounded-xl bg-white/10 text-haldi"><Icon size={18} strokeWidth={2.2} aria-hidden="true" /></span>
+              <span><span className="block text-[15px] font-semibold">{t}</span><span className="mt-0.5 block text-[13px] leading-snug text-white/60">{d}</span></span>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-10 flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-white/10 pt-5 text-[13px] leading-relaxed text-white/50">
           <span>© 2026 Birbal</span>
           <span className="max-w-[44rem]">Sources: RBI-funded NSSO 2012–13 study, RBI (13 Jan 2026), NAFIS 2021–22. Birbal gives information, not financial advice.</span>
         </div>
+        {/* A giant wordmark that fades into the page's last edge. */}
+        <p aria-hidden="true" className="poster pointer-events-none mt-4 select-none overflow-hidden whitespace-nowrap bg-gradient-to-b from-white/25 to-transparent bg-clip-text text-center text-[clamp(110px,24vw,340px)] leading-[0.8] text-transparent">Birbal</p>
       </div>
     </footer>
   );
@@ -1025,6 +1032,7 @@ export default function Landing() {
         <Hero />
         <Manifesto />
         <Stats />
+        <Idea />
         <EarbudsSection />
         <LanguageDetect />
         <Languages_ />

@@ -1,7 +1,6 @@
 # Earbud control: architecture and build plan
 
-Status: **draft for review, nothing built yet.** Branch: `set-earbuds`.
-Target: working and phone-tested by end of day.
+Status: **built** (`frontend/src/lib/earbud.js` and `earbud_core.js`, with unit tests; the Android app has its own port). This page keeps the design notes. Why earbuds at all: [CONCEPT.md](CONCEPT.md).
 
 ## 1. What we are building
 

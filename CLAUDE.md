@@ -2,6 +2,8 @@
 
 Birbal is a voice coach for spoken loan deals in India. While the deal is happening, it whispers the real cost, suggests what to say back, and asks a question when it is unsure. Afterwards it keeps a spoken record of the deal and its repayments. Built for the Scaler x Wispr Flow voice AI hackathon, Round 2. Submission deadline: 30 Nov 2026, 11:59 pm IST.
 
+The idea in one line (`docs/CONCEPT.md`, `README.md`): a CCTV camera deters crime through the fear of being watched and caught; Birbal deters a vague number through the fear of being **heard and checked**. The whisper is private (earbud); the announcement that Birbal is listening or recording is public, like the sign beside a camera. It is a design hypothesis, not a measured result: never claim it works, never call it surveillance (nobody at Birbal listens, no audio on our server) and never call a recording or receipt legal proof.
+
 The product spec is in the team's PRD doc. This file is for building the prototype.
 
 ## Hard rules from the hackathon (a build that breaks any of these is rejected)
@@ -254,7 +256,7 @@ A "My record" view summarising, across all deals: number of receipts, payments m
 │   ├── index.html
 │   ├── sign.html            # the lender's signing page (/sign/<token>)
 │   ├── agreement.html       # the agreement page (/agreement/<share token>)
-│   ├── public/fonts/        # self-hosted Baloo 2, Baloo Da 2, Hind, Hind Siliguri (OFL)
+│   ├── public/fonts/        # self-hosted Bricolage Grotesque, Figtree, Baloo 2, Baloo Da 2, Hind, Hind Siliguri (OFL)
 │   └── src/
 │       ├── App.jsx          # state, screens, WebSocket, listening, sample playback
 │       ├── sign.jsx         # the lender's signing page
@@ -321,32 +323,33 @@ All optional. The app runs fully without any of them. `.env.example` is the sour
 
 Presentation matters: the judges see the product through the demo video and the live link. The screen is a companion to the voice, so it must read at a glance from arm's length and look good on camera.
 
-### Direction: the pitch deck's poster (decided 29 Nov 2026)
+### Direction: clean and light (decided by the user on 19 Dec 2026, replacing the deck's poster look of 29 Nov)
 
-The app follows the team's deck: cream graph paper, heavy condensed navy type, a rust square full stop after BIRBAL, haldi highlighter bars, small tracked mono labels, italic serif for what people say, and cards pinned to the page at a slight tilt. (This replaced the earlier passbook direction; the user's brief wins over the generic "avoid cream / caps labels" advice.)
+The poster look (cream graph paper, condensed Anton type, tilted pinned cards) read as heavy. The app and the home page are now a quiet, modern, light interface in the manner of a product page: a cool off-white page with two very soft colour washes, white cards with one hairline border and a soft layered shadow, generous space, medium-weight rounded sans type, and a hero that shows the product on devices. Cards sit straight (no tilt). The deck itself keeps the poster look; the app does not have to match it.
 
-**Colour tokens** (`frontend/tailwind.config.js`; all text pairs pass WCAG AA)
+**Colour tokens** (`frontend/tailwind.config.js`; names kept from the poster look so every screen follows a value; all text pairs pass WCAG AA)
 
 | Token | Hex | Use |
 |---|---|---|
-| `ink` | `#22285A` | Navy: type, the listening pill, tabs, primary buttons |
-| `paper` | `#F3EEE3` | Cream page, with a faint 36 px grid (`grid` `#E4DDCC`) |
-| `sindoor` | `#B9423A` | Rust: the full stop, the real cost, their figure, the ear disc |
-| `haldi` | `#E6B04B` | Highlighter bars ("say this"), money words, the ask card, the wave |
-| `bank` | `#2E7A4E` | Cheaper option, your balance, saved, stamps |
-| `card` | `#FCFAF5` | Cards pinned to the page (`pinned`: border + hard offset shadow) |
+| `ink` | `#14182B` | Near-black navy: type, primary buttons, the listening pill |
+| `paper` | `#F5F7FB` | The page |
+| `card` | `#FFFFFF` | Cards (`surface`, `pinned`: hairline border `rule` + soft shadow) |
+| `azure` | `#3358F4` | The one accent: active tab, play buttons, links, focus ring, the live dot |
+| `sindoor` | `#C93C37` | Coral: the real cost, their figure, the wordmark's square full stop |
+| `haldi` | `#F7C65B` | Amber: the "say this" bar, money words, the ask card |
+| `bank` | `#16825A` | Green: cheaper option, your balance, saved |
+| `mist` / `rule` / `ink-soft` | `#EEF1FA` / `#E3E7F1` / `#5B6280` | Quiet fills, borders, secondary text |
 
-Text on `haldi` is `ink`, never white.
+Text on `haldi` is `ink`, never white. One primary action per screen.
 
-**Type** (self-hosted in `frontend/public/fonts/`, all OFL, licences in `OFL.txt`)
+**Type** (self-hosted in `frontend/public/fonts/`, all OFL, licences in `OFL.txt`; nothing from a CDN)
 
-- **Anton** (`poster` / `display`): condensed, upper case: the wordmark, big figures (36%), card headings, the haldi bars.
-- **Instrument Serif italic** (`serif`): what was said ("teen rupaye sainkda"), the tagline, notes, read-backs.
-- **JetBrains Mono** (`mono`, `.label`): small tracked upper-case labels ("JO KAHA GAYA", "IS DEAL MEIN"), tabs.
-- **Hind** body. Devanagari and Bengali fall through to Baloo 2 / Baloo Da 2 and Hind / Hind Siliguri; `font-synthesis: weight` keeps them upright (no fake italics).
+- **Bricolage Grotesque** (variable; `poster` / `display`): the wordmark, headings and big figures (36%), semibold to bold, tight tracking, sentence case.
+- **Figtree** (variable; `body`, and `serif` / `mono` map to it): body text, what was said, small labels (`.label`: 12 px, semibold, upper case, light tracking). No italic serif and no mono face any more.
+- **Baloo 2 / Baloo Da 2 / Hind / Hind Siliguri**: Devanagari and Bengali fall through to these; `font-synthesis: weight` keeps them upright.
 - Indian digit grouping: ₹1,20,000.
 
-**Signature pieces:** the whisper card (italic quote → huge rust figure + italic unit, bars, the haldi "Bolo …" bar, tilted −1.2°); the first-visit hero from the deck's first slide ("akbar had birbal. / BIRBAL. / now you have one in your ear." + "Bharat bolta hai. Birbal sunta hai."); the listen pill with a Wispr-Flow-style waveform (`Waveform`, rAF bars that follow the mic level, or words arriving with browser speech; still under reduced motion); on screens 1280 px and wider, the deck's poster beside the app (`SidePoster`) so a laptop recording looks like the pitch.
+**Signature pieces:** the whisper card (the quote, a huge coral figure, bars, the amber "Bolo …" bar); the home page hero (`frontend/src/components/Showcase.jsx`): a laptop, a phone and an earbud composed in plain CSS/SVG with a soft pointer tilt (CSS 3D, no WebGL, no 3D library; still under reduced motion and on touch screens), two faint chevrons behind it, which tips back and settles flat as it scrolls into view (`ContainerScroll`); other Aceternity-style effects in `components/Aceternity.jsx` (spotlight beams, grid background, flip words) and shadcn-style primitives in `components/ui.jsx`, all hand-written with no new dependency; the "fear of being heard" section (`Landing.jsx` `Idea`); the listen pill with a waveform (`Waveform`); a white bottom tab bar with an azure active tab. The home page hero has one real 3D scene, a pair of earbuds built from plain geometry inside a ring of voice bars that surge when a whisper plays (`EarbudScene.jsx`, three.js, lazy-loaded, paused when offscreen, still under reduced motion). Keep any further 3D out of the app screen: it would add weight on phones.
 
 ### Screens
 
@@ -526,7 +529,7 @@ The contractor-advance and Bengali-moneylender scripts were dropped (29 Nov 2026
 
 - Python 3.12, type hints, small pure functions. No global state except the compiled graph and DB connection.
 - Imports of optional providers (Wispr, LLM SDKs) happen inside the adapter, guarded, so a missing key or package never breaks startup.
-- Keep dependencies few: fastapi, uvicorn, websockets, langgraph, langchain-core, langchain-groq, langchain-openai (for OpenRouter), pydantic, segno (the sign QR, pure Python), pytest, httpx (for the FastAPI test client). Frontend: react, react-dom, and as build tools vite, @vitejs/plugin-react, tailwindcss, postcss, autoprefixer. Installing them must not require any key.
+- Keep dependencies few: fastapi, uvicorn, websockets, langgraph, langchain-core, langchain-groq, langchain-openai (for OpenRouter), pydantic, segno (the sign QR, pure Python), pytest, httpx (for the FastAPI test client). Frontend: react, react-dom, lucide-react, html2canvas, qrcode-generator, `three` (exact version, loaded lazily by the home page's 3D earbuds only, `components/EarbudScene.jsx`: the app screen never loads it; a flat picture shows if WebGL is missing), and as build tools vite, @vitejs/plugin-react, tailwindcss, postcss, autoprefixer. Installing them must not require any key.
 - No secrets, no audio, and no personal data in logs. Counterparty is a first name only. Lifecycle events go through `backend/obs.py` (`obs.event`): ids, decisions, sizes, status codes, timings. Words only when `LOG_TRANSCRIPTS=1` (local debugging; never on the live link). Browser tracing: `frontend/src/lib/debug.js`, on with `?debug`.
 - Why Birbal asked, in the logs (decided 13 Dec 2026). Every phrase the rules answer logs `rules.heard who= terms= held= period=<before>-><after> why= asked=`. `who` is `user`, `other` or `unknown` (speaker labels off). `why` is `said`, `answered` (a lone "saal ka"), `kept` (the same rate again), `not_said`, or `new_rate_no_period_word` (a new rate without a period resets a known one, so Birbal asks again). On the AI path, `record_terms` logs `ask.args tool=record_terms.who said_by= held=` (plus `voice=` and `model_said=` with labels) and `tool=record_terms.period asked= saved= quote=ok|missing|not_heard` (a period dropped because its words weren't heard). Term names and decisions only, never values or words.
 - Write the README for judges: one command, what to click, what they should hear.

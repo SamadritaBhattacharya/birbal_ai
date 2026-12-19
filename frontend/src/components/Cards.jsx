@@ -118,7 +118,7 @@ export function WhisperCard({ whisper: w, lang, latency }) {
     const question = rest.length ? rest.join(": ") : w.headline;
     return (
       <section aria-live="assertive" aria-atomic="true"
-        className="mt-4 rounded-[18px] border border-haldi/60 bg-[#FBEFD3] p-5 shadow-[0_3px_0_#E8D3A0] motion-safe:animate-card-in">
+        className="mt-4 rounded-[18px] border border-haldi/60 bg-[#FFF3D6] p-5 shadow-[0_3px_0_#E8D3A0] motion-safe:animate-card-in">
         <p className="label flex items-center gap-2 text-ink"><span aria-hidden="true" className="grid h-5 w-5 place-items-center rounded-full bg-haldi font-poster text-[12px] leading-none">?</span>{rest.length ? cue : t(lang, "askLabel")}</p>
         {w.heard && <p className="m-0 mt-2 font-serif text-lg italic leading-tight text-ink-soft lg:text-xl">“{w.heard}”</p>}
         <p className="poster m-0 mt-3 text-[30px] motion-safe:animate-figure-in lg:text-[34px]">{question}</p>
@@ -154,7 +154,7 @@ export function WhisperCard({ whisper: w, lang, latency }) {
             </ul>
           )}
           {w.say && (
-            <div className="mt-4 flex gap-3 rounded-[14px] bg-[#FBEFD3] p-3.5 shadow-[0_3px_0_#E8D3A0]">
+            <div className="mt-4 flex gap-3 rounded-[14px] bg-[#FFF3D6] p-3.5 shadow-[0_3px_0_#E8D3A0]">
               <span aria-hidden="true" className="grid h-7 w-7 flex-none place-items-center rounded-lg bg-haldi font-poster text-[17px] leading-none">!</span>
               <p className="m-0 font-body text-[16px] font-semibold leading-snug text-ink">{w.say}</p>
             </div>
@@ -368,7 +368,7 @@ export function MemoryCard({ whisper: w, lang, onTap, onPlay, openFp, onNewQr, s
   const asking = w.event === "payment_logged";
   return (
     <section aria-live="assertive"
-      className={cx("mt-4 rounded-[18px] p-5 motion-safe:animate-card-in", asking ? "border border-haldi/60 bg-[#FBEFD3] shadow-[0_3px_0_#E8D3A0]" : "pinned")}>
+      className={cx("mt-4 rounded-[18px] p-5 motion-safe:animate-card-in", asking ? "border border-haldi/60 bg-[#FFF3D6] shadow-[0_3px_0_#E8D3A0]" : "pinned")}>
       <p className={cx("m-0", asking ? "poster text-xl" : "font-serif text-xl italic")}>{w.headline}</p>
     </section>
   );
