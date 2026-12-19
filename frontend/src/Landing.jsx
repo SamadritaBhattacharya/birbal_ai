@@ -368,7 +368,7 @@ function Hero({ ready }) {
           <div className="relative h-[380px] lg:absolute lg:inset-y-0 lg:left-0 lg:right-[21%] lg:h-auto">
           <HeroStage ready={ready} />
           <span aria-hidden="true" className="lp-float pointer-events-none bottom-[19%] left-[8%] absolute hidden h-[74px] w-[74px] flex-col items-center justify-center rounded-full border border-white/80 bg-white/75 text-center shadow-[0_14px_34px_-14px_rgba(20,24,43,.35)] backdrop-blur-xl lg:flex" style={{ animationDelay: "-1.2s" }}><Smartphone size={16} strokeWidth={2.2} className="text-azure" /><span className="mt-0.5 text-[11px] font-bold leading-none text-ink">No app</span><span className="text-[9px] font-semibold leading-tight text-ink-soft">just open</span></span>
-          <span aria-hidden="true" className="lp-float pointer-events-none bottom-[8%] right-[8%] absolute hidden h-[74px] w-[74px] flex-col items-center justify-center rounded-full border border-white/80 bg-white/75 text-center shadow-[0_14px_34px_-14px_rgba(20,24,43,.35)] backdrop-blur-xl lg:flex" style={{ animationDelay: "-2.6s" }}><Globe size={16} strokeWidth={2.2} className="text-bank" /><span className="mt-0.5 text-[11px] font-bold leading-none text-ink">For all</span><span className="text-[6px] font-semibold leading-tight text-ink-soft">Indian languages</span></span>
+          <span aria-hidden="true" className="lp-float pointer-events-none bottom-[8%] right-[8%] absolute hidden h-[74px] w-[74px] flex-col items-center justify-center rounded-full border border-white/80 bg-white/75 text-center shadow-[0_14px_34px_-14px_rgba(20,24,43,.35)] backdrop-blur-xl lg:flex" style={{ animationDelay: "-2.6s" }}><Globe size={16} strokeWidth={2.2} className="text-bank" /><span className="mt-0.5 text-[11px] font-bold leading-none text-ink">For all</span><span className="text-[8px] font-semibold leading-tight text-ink-soft">Indian languages</span></span>
           <span aria-hidden="true" className="lp-float pointer-events-none top-[4%] right-[12%] absolute hidden h-[74px] w-[74px] flex-col items-center justify-center rounded-full border border-white/80 bg-white/75 text-center shadow-[0_14px_34px_-14px_rgba(20,24,43,.35)] backdrop-blur-xl lg:flex" style={{ animationDelay: "-3.4s" }}><Headphones size={16} strokeWidth={2.2} className="text-sindoor" /><span className="mt-0.5 text-[11px] font-bold leading-none text-ink">No screen</span><span className="text-[9px] font-semibold leading-tight text-ink-soft">earbud only</span></span>
           <Chip icon={Ear} className="lp-float pointer-events-none absolute left-[6%] top-[12%] hidden lg:inline-flex" style={{ "--r": "0deg" }}>“Yeh saal ka 36% hai.”</Chip>
           </div>
@@ -613,7 +613,7 @@ function Idea() {
         <Eyebrow n="00">The idea</Eyebrow>
         <h2 className="poster max-w-[24ch] text-[clamp(36px,5vw,68px)]">
           A promise sounds different when{" "}
-          <span className="bg-gradient-to-r from-azure to-sindoor bg-clip-text text-transparent">someone is listening</span>.
+          <span className="text-sindoor underline decoration-sindoor/30 decoration-[0.06em] underline-offset-[0.14em]">someone is listening</span>.
         </h2>
         <p className="mt-5 max-w-[46rem] text-[17px] leading-relaxed text-ink-soft lg:text-[19px]">
           Nobody lies to a camera they can see. It does not catch everyone; the thought of being caught keeps everyone careful. Birbal puts that thought into a spoken loan, where it has never been, so both people say real numbers.
