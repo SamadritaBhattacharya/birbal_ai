@@ -4,7 +4,7 @@
 // React + Tailwind + CSS, so no extra dependency.
 
 import {
-  ArrowRight, Calculator, Cctv, Check, CircleHelp, Ear, GraduationCap, Globe, Headphones, Languages, Lock, Mic, ReceiptText, Rotate3d, Scale,
+  ArrowRight, Calculator, Cctv, Moon, Sun, Check, CircleHelp, Ear, GraduationCap, Globe, Headphones, Languages, Lock, Mic, ReceiptText, Rotate3d, Scale,
   PhoneCall, Scissors, Siren, Wheat,
   ShieldCheck, WifiOff,
 } from "lucide-react";
@@ -51,7 +51,7 @@ function SpotCard({ children, className = "", dark = false }) {
 function MovingButton({ children, large = false, light = false }) {
   return (
     <a href={APP} className="group lp-moving-border inline-flex rounded-full p-[2px] shadow-lift">
-      <span className={`inline-flex items-center gap-3 rounded-full font-body font-semibold transition-colors duration-200 ${large ? "min-h-[52px] px-8 text-[16px]" : "min-h-tap px-7 text-[16px]"} ${light ? "bg-paper text-ink group-hover:bg-haldi" : "bg-ink text-paper group-hover:bg-ledger"}`}>
+      <span className={`inline-flex items-center gap-3 rounded-full font-body font-semibold transition-colors duration-200 ${large ? "min-h-[52px] px-8 text-[16px]" : "min-h-tap px-7 text-[16px]"} ${light ? "bg-paper text-ink group-hover:bg-haldi" : "bg-ink text-paper group-hover:bg-ledger dark:!bg-[#EEF1FA] dark:!text-[#0B0F1E] dark:group-hover:!bg-haldi"}`}>
         {children}
         <ArrowRight size={large ? 22 : 18} strokeWidth={2.4} className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
       </span>
@@ -75,7 +75,7 @@ const Wordmark = ({ className = "text-[23px]" }) => (
 
 const NAV = [["#idea", "The idea"], ["#earbuds", "Earbuds"], ["#language", "Auto language"], ["#languages", "Languages"], ["#how", "How it works"], ["#trust", "Trust"]];
 
-function Nav() {
+function Nav({ dark, onToggle }) {
   const [solid, setSolid] = useState(false); // past the hero: the white pill, with the button
   const [lifted, setLifted] = useState(false); // scrolling inside the hero: just a light blur
   useEffect(() => {
@@ -105,8 +105,12 @@ function Nav() {
               <a key={href} href={href} className="rounded-full px-4 py-2 text-[15px] font-semibold text-ink-soft transition-colors duration-300 hover:bg-ink/5 hover:text-ink">{label}</a>
             ))}
           </nav>
+          <button type="button" onClick={onToggle} aria-pressed={dark} aria-label={dark ? "Switch to the light theme" : "Switch to the dark theme"}
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-rule bg-white/70 text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-azure/40">
+            {dark ? <Sun size={18} strokeWidth={2.2} aria-hidden="true" /> : <Moon size={18} strokeWidth={2.2} aria-hidden="true" />}
+          </button>
           {solid && (
-            <a href={APP} className="btn lp-pop !min-h-[44px] border-2 border-ink bg-ink text-paper transition-colors duration-300 hover:border-ledger hover:bg-ledger">
+            <a href={APP} className="btn lp-pop !min-h-[44px] border-2 border-ink bg-ink text-paper transition-colors duration-300 hover:border-ledger hover:bg-ledger dark:!border-[#EEF1FA] dark:!bg-[#EEF1FA] dark:!text-[#0B0F1E]">
               Try our product <ArrowRight size={16} strokeWidth={2.4} aria-hidden="true" />
             </a>
           )}
@@ -184,7 +188,7 @@ function HeroStage() {
   );
   return (
     <div className="absolute inset-0">
-      <div aria-hidden="true" className="lp-orb-in absolute bottom-[4%] left-1/2 aspect-square h-[76%] -translate-x-1/2 rounded-full bg-gradient-to-b from-[#F6F8FD] via-[#DDE4F8] to-[#B9C6EE] shadow-[0_50px_120px_-40px_rgba(51,88,244,.45),inset_0_2px_0_#fff]" />
+      <div aria-hidden="true" className="lp-orb-in absolute bottom-[4%] left-1/2 aspect-square h-[76%] -translate-x-1/2 rounded-full bg-gradient-to-b from-[#F6F8FD] via-[#DDE4F8] to-[#B9C6EE] shadow-[0_50px_120px_-40px_rgba(51,88,244,.45),inset_0_2px_0_#fff] dark:from-[#232C55] dark:via-[#161C3D] dark:to-[#0C1128] dark:shadow-[0_0_140px_-20px_rgba(80,110,255,.5),inset_0_2px_0_rgba(255,255,255,.12)]" />
       <div role="img" aria-label="A pair of white wireless earbuds floating in front of soft rings. Drag to turn them." className="absolute inset-0">
         {flat ? still : <Suspense fallback={still}><EarbudScene className="h-full w-full" onFail={fail} /></Suspense>}
       </div>
@@ -341,14 +345,14 @@ function Hero() {
         {/* the headline, free on the page */}
         <div className="relative z-10 flex flex-col justify-center lg:col-span-7 lg:row-start-1 lg:pr-6 [transform:translateY(calc(var(--p,0)*-46px))] [opacity:calc(1-var(--p,0)*0.9)]">
           <Badge className="lp-pop w-fit py-1.5 pl-2 pr-4">
-            <span className="rounded-full bg-azure px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.06em] text-white">New</span>
-            Say it out loud. It gets heard.
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-sindoor px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.08em] text-white"><span className="lp-rec h-1.5 w-1.5 rounded-full bg-white" />Rec</span>
+            The fear of being heard
           </Badge>
           <h1 className="poster mt-5 max-w-[14ch] text-[clamp(38px,10vw,60px)] font-normal leading-[1] tracking-[-0.05em] text-ink lg:mt-[clamp(14px,3vh,30px)] lg:max-w-[13ch] lg:text-[clamp(40px,min(5.4vw,8.8vh),96px)]">
             <span className="lp-mask [text-wrap:balance]"><span>Sainkda sounds small. <span className="whitespace-nowrap bg-gradient-to-r from-sindoor to-[#E8794F] bg-clip-text text-transparent">36% a year</span> doesn’t.</span></span>
           </h1>
-          <p className="mt-4 max-w-[27rem] text-[clamp(15px,1.3vw,18px)] leading-relaxed text-ink-soft lg:mt-[clamp(10px,2.4vh,22px)] [@media(max-height:720px)]:hidden">
-            Birbal listens to your loan deal in the language you speak and <strong className="font-semibold text-ink">whispers the real cost into your earbud</strong> before you say haan. When a deal is heard and checked, vague numbers have nowhere to hide.
+          <p className="mt-4 max-w-[29rem] text-[clamp(15px,1.3vw,18px)] leading-relaxed text-ink-soft lg:mt-[clamp(10px,2.4vh,22px)] [@media(max-height:720px)]:hidden">
+            A CCTV camera does not catch everyone. The fear of being caught keeps everyone honest. Birbal brings that fear of being heard to a spoken loan, and <strong className="font-semibold text-ink">whispers the real cost into your earbud</strong> before you say haan.
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3 lg:mt-[clamp(12px,3vh,28px)]">
             <MovingButton large>Try Birbal</MovingButton>
@@ -360,6 +364,7 @@ function Hero() {
         <div className="relative z-0 -mx-5 h-[380px] lg:absolute lg:bottom-[72px] lg:left-[30%] lg:right-[24%] lg:top-0 lg:mx-0 lg:h-auto [transform:translateY(calc(var(--p,0)*-26px))]">
           <HeroStage />
           <Chip icon={Ear} className="lp-float pointer-events-none absolute left-[6%] top-[12%] hidden lg:inline-flex" style={{ "--r": "0deg" }}>“Yeh saal ka 36% hai.”</Chip>
+          <Chip icon={Cctv} tone="bank" className="lp-float pointer-events-none absolute right-[16%] top-[2%] hidden lg:inline-flex" style={{ animationDelay: "-1.6s" }}>Like CCTV, for a loan</Chip>
           <Chip icon={Headphones} tone="ink" className="lp-float pointer-events-none absolute bottom-[16%] left-[2%] hidden lg:inline-flex" style={{ animationDelay: "-2.4s" }}>Only you hear this</Chip>
           <span className="pointer-events-none absolute bottom-[9%] left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-rule bg-white/80 px-3 py-1 text-[12px] font-semibold text-ink-soft backdrop-blur"><Rotate3d size={14} aria-hidden="true" />Drag to turn</span>
         </div>
@@ -439,7 +444,7 @@ function Manifesto() {
           <p className="font-serif text-[clamp(29px,4.8vw,63px)] leading-[1.08] text-ink">
             {MANIFESTO.map(([w, k], i) => {
               const on = lit > i;
-              const color = !on ? "rgba(20,24,43,.16)" : k === 2 ? "#C93C37" : k === 1 ? "#C93C37" : "#14182B";
+              const color = !on ? "var(--mf-off)" : k === 2 || k === 1 ? "var(--mf-hot)" : "var(--mf-on)";
               return <span key={i} className={`transition-colors duration-300 ${k === 1 || k === 2 ? "italic" : ""}`} style={{ color }}>{w} </span>;
             })}
           </p>
@@ -531,7 +536,7 @@ const IDEA_ROWS = [
 function IdeaVisual({ kind }) {
   if (kind === "camera") {
     return (
-      <div className="relative grid h-full place-items-center bg-gradient-to-br from-[#E9ECF5] to-[#D9DEEC]">
+      <div className="keep-light relative grid h-full place-items-center bg-gradient-to-br from-[#E9ECF5] to-[#D9DEEC]">
         <span aria-hidden="true" className="absolute inset-5 rounded-xl border border-ink/10" />
         {["left-5 top-5 border-l-2 border-t-2", "right-5 top-5 border-r-2 border-t-2", "bottom-5 left-5 border-b-2 border-l-2", "bottom-5 right-5 border-b-2 border-r-2"].map((c) => (
           <span key={c} aria-hidden="true" className={`absolute h-5 w-5 border-ink/60 ${c}`} />
@@ -544,7 +549,7 @@ function IdeaVisual({ kind }) {
   }
   if (kind === "police") {
     return (
-      <div className="relative grid h-full place-items-center overflow-hidden bg-gradient-to-br from-[#EAF0FF] to-[#FBE9E7]">
+      <div className="keep-light relative grid h-full place-items-center overflow-hidden bg-gradient-to-br from-[#EAF0FF] to-[#FBE9E7]">
         <span aria-hidden="true" className="absolute left-0 right-0 top-[62%] h-[3px] bg-ink/15" />
         <span aria-hidden="true" className="absolute left-[8%] top-[calc(62%-1px)] h-[5px] w-[18%] rounded-full bg-white" />
         <span aria-hidden="true" className="absolute left-[40%] top-[calc(62%-1px)] h-[5px] w-[18%] rounded-full bg-white" />
@@ -890,7 +895,7 @@ function Bento() {
 
       <div className="mt-7 grid gap-4 lg:grid-cols-6">
         <Reveal className="flex lg:col-span-4">
-          <SpotCard className={`${card} !bg-[#FBF1D9] !p-5`}>
+          <SpotCard className={`${card} keep-light !bg-[#FBF1D9] !p-5`}>
             <p className="label"><Calculator size={13} className="mr-1.5 inline" aria-hidden="true" />Whisper the real cost</p>
             <p className="mt-3 max-w-[30rem] font-serif text-[clamp(18px,2.1vw,24px)] italic leading-[1.1]">“Teen rupaye sainkda” becomes 36% a year, said in your language.</p>
             <div className="mt-5 space-y-4">
@@ -909,7 +914,7 @@ function Bento() {
         </Reveal>
 
         <Reveal className="flex lg:col-span-2" delay={80}>
-          <SpotCard className={`${card} !bg-haldi`}>
+          <SpotCard className={`${card} keep-light !bg-haldi`}>
             <p className="label !text-ink"><CircleHelp size={13} className="mr-1.5 inline" aria-hidden="true" />Ask when unsure</p>
             <p className="poster mt-5 text-[clamp(27px,3.1vw,37px)] text-ink">Mahine ka ya saal ka?</p>
             <p className="mt-4 text-[14px] leading-snug text-ink">If a term is missing or unclear, Birbal gives you a question to ask the lender. It never guesses a number.</p>
@@ -917,7 +922,7 @@ function Bento() {
         </Reveal>
 
         <Reveal className="flex lg:col-span-2" delay={60}>
-          <SpotCard className={`${card} !bg-[#F8E7E3]`}>
+          <SpotCard className={`${card} keep-light !bg-[#F8E7E3]`}>
             <p className="label"><Scale size={13} className="mr-1.5 inline" aria-hidden="true" />Facts, not advice</p>
             <p className="mt-4 font-serif text-[21px] italic leading-tight">“Bolo: 2 rupaye sainkda.”</p>
             <p className="mt-3 text-[14px] leading-snug text-ink-soft">A fair line to say back, and cheaper options to ask about. Birbal never says accept or reject.</p>
@@ -925,7 +930,7 @@ function Bento() {
         </Reveal>
 
         <Reveal className="flex lg:col-span-2" delay={120}>
-          <SpotCard className={`${card} !bg-[#E6F0E8]`}>
+          <SpotCard className={`${card} keep-light !bg-[#E6F0E8]`}>
             <p className="label"><ReceiptText size={13} className="mr-1.5 inline" aria-hidden="true" />Spoken receipt</p>
             <p className="mt-4 font-serif text-[18px] italic leading-snug">“Tay hua: 20,000, 2 rupaye sainkda mahina, 10 mahine.”</p>
             <span className="stamp mt-4 text-[18px]">Aap: haan</span>
@@ -1058,7 +1063,7 @@ function Who() {
             })}
           </div>
 
-          <Card key={P.id} role="tabpanel" className={cn("lp-pop relative overflow-hidden bg-gradient-to-br p-6 lg:p-10", P.tint)}>
+          <Card key={P.id} role="tabpanel" className={cn("lp-pop keep-light relative overflow-hidden bg-gradient-to-br p-6 lg:p-10", P.tint)}>
             <div className="grid items-center gap-8 lg:grid-cols-[1fr_300px]">
               <div>
                 <Badge variant="default" className="!text-[12px]">What you might say</Badge>
@@ -1171,6 +1176,12 @@ function Footer() {
 
 export default function Landing() {
   const root = useRef(null);
+  const [dark, setDark] = useState(() => { try { return localStorage.getItem("birbal.theme") === "dark"; } catch { return false; } });
+  const toggleTheme = useCallback(() => setDark((d) => { const n = !d; try { localStorage.setItem("birbal.theme", n ? "dark" : "light"); } catch { /* private mode */ } return n; }), []);
+  useEffect(() => {
+    document.documentElement.classList.toggle("lp-dark-html", dark);
+    return () => document.documentElement.classList.remove("lp-dark-html");
+  }, [dark]);
   useEffect(() => {
     document.title = "Birbal – a whisper in your ear before you say haan";
     document.documentElement.classList.add("is-landing"); // larger graph-paper squares on this page only
@@ -1193,10 +1204,10 @@ export default function Landing() {
     return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", on); };
   }, []);
   return (
-    <div id="top" ref={root} className="overflow-x-clip">
+    <div id="top" ref={root} className={cn("relative isolate overflow-x-clip", dark && "dark lp-dark")}>
       <a href="#earbuds" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-paper">Skip to content</a>
       <ScrollBar />
-      <Nav />
+      <Nav dark={dark} onToggle={toggleTheme} />
       <main>
         <Hero />
         <Manifesto />
