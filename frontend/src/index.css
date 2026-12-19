@@ -418,8 +418,8 @@ html.app-dark a.fixed.rounded-full { background-color: rgba(33, 35, 41, 0.95); c
 
 /* Loader earbuds: a pair turning in real perspective. */
 .lp-stage3d { perspective: 700px; transform-style: preserve-3d; }
-@keyframes lp-turn-a { 0%,100% { transform: translateY(0) rotateY(-34deg) rotateZ(-6deg); } 50% { transform: translateY(-12px) rotateY(30deg) rotateZ(-2deg); } }
-@keyframes lp-turn-b { 0%,100% { transform: translateY(-8px) rotateY(30deg) rotateZ(6deg); } 50% { transform: translateY(4px) rotateY(-34deg) rotateZ(2deg); } }
+@keyframes lp-turn-a { 0%,100% { transform: translateY(0) rotateY(-14deg) rotateZ(-2deg); } 50% { transform: translateY(-12px) rotateY(16deg) rotateZ(0deg); } }
+@keyframes lp-turn-b { 0%,100% { transform: translateY(-8px) rotateY(14deg) rotateZ(2deg); } 50% { transform: translateY(4px) rotateY(-16deg) rotateZ(0deg); } }
 .lp-turn-a { animation: lp-turn-a 4.2s ease-in-out infinite; transform-style: preserve-3d; filter: drop-shadow(0 18px 16px rgba(20,24,43,.25)); }
 .lp-turn-b { animation: lp-turn-b 4.2s ease-in-out infinite; transform-style: preserve-3d; filter: drop-shadow(0 18px 16px rgba(20,24,43,.25)); }
 @media (prefers-reduced-motion: reduce) { .lp-turn-a, .lp-turn-b { animation: none; } }

@@ -1230,26 +1230,30 @@ function LoaderBud({ className = "" }) {
   return (
     <svg viewBox="0 0 160 230" className={className} aria-hidden="true">
       <defs>
-        <radialGradient id="lbShell" cx="38%" cy="26%" r="80%"><stop offset="0" stopColor="#FFFFFF" /><stop offset=".45" stopColor="#EEF1FA" /><stop offset="1" stopColor="#B7C0DB" /></radialGradient>
-        <linearGradient id="lbStem" x1="0" x2="1"><stop offset="0" stopColor="#C9D0E4" /><stop offset=".35" stopColor="#FFFFFF" /><stop offset="1" stopColor="#B4BDD8" /></linearGradient>
-        <radialGradient id="lbTip" cx="40%" cy="35%" r="75%"><stop offset="0" stopColor="#D9DEEE" /><stop offset="1" stopColor="#7F8BB0" /></radialGradient>
+        <radialGradient id="lbShell" cx="38%" cy="26%" r="80%"><stop offset="0" stopColor="#E3E6EE" /><stop offset=".25" stopColor="#A4AAB8" /><stop offset=".62" stopColor="#6B7180" /><stop offset="1" stopColor="#3E424E" /></radialGradient>
+        <linearGradient id="lbStem" x1="0" x2="1"><stop offset="0" stopColor="#5A5F6C" /><stop offset=".3" stopColor="#D2D6E0" /><stop offset=".5" stopColor="#8A909E" /><stop offset=".78" stopColor="#BCC1CD" /><stop offset="1" stopColor="#4A4E5A" /></linearGradient>
+        <radialGradient id="lbTip" cx="40%" cy="35%" r="75%"><stop offset="0" stopColor="#9097A6" /><stop offset="1" stopColor="#3A3E49" /></radialGradient>
         <radialGradient id="lbGlow"><stop offset="0" stopColor="#3DDC97" /><stop offset="1" stopColor="#3DDC97" stopOpacity="0" /></radialGradient>
-        <linearGradient id="lbShade" x1=".15" y1=".1" x2=".9" y2="1"><stop offset=".35" stopColor="#5F6C9E" stopOpacity="0" /><stop offset="1" stopColor="#5F6C9E" stopOpacity=".38" /></linearGradient>
+        <linearGradient id="lbShade" x1=".15" y1=".1" x2=".9" y2="1"><stop offset=".35" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#2A2F42" stopOpacity=".32" /></linearGradient>
         <filter id="lbBlur"><feGaussianBlur stdDeviation="4" /></filter>
       </defs>
       <ellipse cx="86" cy="218" rx="30" ry="6" fill="#14182B" opacity=".28" filter="url(#lbBlur)" />
       <rect x="72" y="96" width="30" height="116" rx="15" fill="url(#lbStem)" />
-      <rect x="82" y="120" width="4" height="46" rx="2" fill="#2B3350" opacity=".85" />
+      <rect x="82" y="120" width="4" height="46" rx="2" fill="#AEB6CC" opacity=".55" />
       <path d="M44 72 C42 38 70 20 100 26 C130 32 140 66 124 96 C112 118 88 124 68 116 C52 109 45 92 44 72 Z" fill="url(#lbShell)" />
-      <ellipse cx="88" cy="120" rx="24" ry="7" fill="#7C88B0" opacity=".4" filter="url(#lbBlur)" />
+      <ellipse cx="88" cy="120" rx="24" ry="7" fill="#2A2F42" opacity=".4" filter="url(#lbBlur)" />
       <path d="M44 72 C42 38 70 20 100 26 C130 32 140 66 124 96 C112 118 88 124 68 116 C52 109 45 92 44 72 Z" fill="url(#lbShade)" />
-      <path d="M44 72 C42 38 70 20 100 26 C130 32 140 66 124 96 C112 118 88 124 68 116 C52 109 45 92 44 72 Z" fill="none" stroke="#fff" strokeOpacity=".85" strokeWidth="1.2" />
-      <path d="M120 40 C136 62 130 90 112 108" fill="none" stroke="#fff" strokeOpacity=".55" strokeWidth="2.4" strokeLinecap="round" />
-      <path d="M62 44 C74 32 98 30 112 40" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" opacity=".95" />
-      <ellipse cx="108" cy="58" rx="7" ry="4" fill="#fff" opacity=".7" transform="rotate(-28 108 58)" />
-      <ellipse cx="36" cy="78" rx="18" ry="23" fill="url(#lbTip)" /><ellipse cx="36" cy="78" rx="17.4" ry="22.4" fill="none" stroke="#fff" strokeOpacity=".7" strokeWidth="1.2" />
-      <ellipse cx="33" cy="78" rx="10" ry="15" fill="#2A3158" />
-      {[[30, 70], [35, 76], [30, 82], [36, 88], [31, 63], [36, 69], [31, 76], [36, 82]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="1.5" fill="#6D79A8" />)}
+      <path d="M44 72 C42 38 70 20 100 26 C130 32 140 66 124 96 C112 118 88 124 68 116 C52 109 45 92 44 72 Z" fill="none" stroke="#C5CCE0" strokeOpacity=".5" strokeWidth="1.1" />
+      <path d="M120 40 C136 62 130 90 112 108" fill="none" stroke="#9FB0E8" strokeOpacity=".5" strokeWidth="2.4" strokeLinecap="round" />
+      <path d="M58 52 C60 40 72 31 86 29 C80 40 74 56 76 72 C70 74 60 70 58 52 Z" fill="#fff" opacity=".16" />
+      <path d="M50 100 C62 118 90 124 112 108" fill="none" stroke="#7E8AB8" strokeOpacity=".45" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M72 112 C84 118 98 114 102 108" fill="none" stroke="#000" strokeOpacity=".55" strokeWidth="1.2" />
+      <circle cx="87" cy="134" r="1.3" fill="#3A3E49" /><circle cx="87" cy="141" r="1.3" fill="#3A3E49" /><circle cx="87" cy="148" r="1.3" fill="#3A3E49" />
+      <path d="M62 44 C74 32 98 30 112 40" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" opacity=".55" />
+      <ellipse cx="108" cy="58" rx="7" ry="4" fill="#fff" opacity=".5" transform="rotate(-28 108 58)" />
+      <ellipse cx="36" cy="78" rx="18" ry="23" fill="url(#lbTip)" /><ellipse cx="36" cy="78" rx="17.4" ry="22.4" fill="none" stroke="#C5CCE0" strokeOpacity=".55" strokeWidth="1.2" />
+      <ellipse cx="33" cy="78" rx="10" ry="15" fill="#262A35" />
+      {[[30, 70], [35, 76], [30, 82], [36, 88], [31, 63], [36, 69], [31, 76], [36, 82]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="1.5" fill="#8B93AE" />)}
       <circle cx="112" cy="92" r="9" fill="url(#lbGlow)" /><circle cx="112" cy="92" r="3.2" fill="#16825A" />
       {[0, 1, 2].map((i) => <path key={i} className="lp-ring" d={`M${14 - i * 9} ${60 - i * 5} q-8 ${18 + i * 5} 0 ${36 + i * 10}`} fill="none" stroke="#3358F4" strokeWidth="3.5" strokeLinecap="round" style={{ animationDelay: `${i * 0.4}s` }} />)}
     </svg>
@@ -1323,8 +1327,8 @@ function Loader({ dark, onDone }) {
               {[0, 1.1, 2.2].map((d) => <span key={d} className="lp-load-ring absolute left-1/2 top-1/2 -ml-[130px] -mt-[130px] block h-[260px] w-[260px] rounded-full border border-azure/60" style={{ animationDelay: `${d}s` }} />)}
             </div>
             <div className="lp-bigbuds absolute left-1/2 top-0 flex items-center justify-center">
-              <LoaderBud className="lp-turn-a relative -mr-[2%] h-full w-auto" />
-              <LoaderBud className="lp-turn-b relative -ml-[2%] h-full w-auto [scale:-1_1]" />
+              <LoaderBud className="lp-turn-a relative -mr-[2%] h-full w-auto [scale:-1_1]" />
+              <LoaderBud className="lp-turn-b relative -ml-[2%] h-full w-auto" />
             </div>
           </div>
         </div>
