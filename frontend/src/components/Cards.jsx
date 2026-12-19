@@ -300,10 +300,14 @@ export function ReceiptCard({ receipt: r, lang, saved = false, note, onTap, onPl
             <a className="btn-quiet !min-h-[44px] !px-4 text-[14px] no-underline" href={r.whatsapp_trusted_url} target="_blank" rel="noopener noreferrer">
               {t(lang, "sendToTrusted")}
             </a>
-            {r.agreement_url && (
+            {r.agreement_url ? (
               <a className="btn-quiet !min-h-[44px] !px-4 text-[14px] no-underline" href={r.agreement_url} target="_blank" rel="noopener noreferrer">
                 {t(lang, "openAgreement")}
               </a>
+            ) : (
+              <button type="button" disabled title={t(lang, "noAgreementPage")} className="btn-quiet !min-h-[44px] !px-4 text-[14px] cursor-not-allowed opacity-50">
+                {t(lang, "openAgreement")}
+              </button>
             )}
             {onPlay && <button type="button" className="btn-quiet !min-h-[44px] !px-4 text-[14px]" onClick={onPlay}>{t(lang, "playReceipt")}</button>}
           </div>

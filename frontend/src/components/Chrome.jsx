@@ -1,6 +1,6 @@
 // The app bar (wordmark, controls), notices and the bottom tabs.
 
-import { ArrowDown, ArrowUp, BookOpenText, ChevronDown, CirclePlay, Ear, Info, LayoutGrid, Mic, Pause, Play, Plus, Sparkles, Square, Volume2, VolumeX, X } from "lucide-react";
+import { ArrowDown, ArrowUp, BookOpenText, ChevronDown, CirclePlay, Ear, House, Info, LayoutGrid, Mic, Moon, Pause, Play, Plus, Sparkles, Square, Sun, Volume2, VolumeX, X } from "lucide-react";
 
 import { useContext } from "react";
 
@@ -29,17 +29,20 @@ export function Icon({ name, className = "h-5 w-5" }) {
   return <Glyph className={className} strokeWidth={1.8} aria-hidden="true" />;
 }
 
-export function Header({ lang, picked, onLang, muted, onToggleMute, canSpeak, onDetails }) {
+export function Header({ lang, picked, onLang, muted, onToggleMute, canSpeak, onDetails, dark, onToggleTheme }) {
   const locked = useContext(CallLock);
   const muteLabel = t(lang, muted ? "unmute" : "mute");
-  const iconButton = "grid h-10 w-10 flex-none place-items-center rounded-full border-[1.5px] border-ink text-ink transition hover:bg-ink hover:text-paper active:scale-95";
+  const iconButton = "grid h-9 w-9 flex-none place-items-center rounded-full border-[1.5px] border-ink text-ink transition hover:bg-ink hover:text-paper active:scale-95";
   return (
-    <header className="z-10 flex flex-none items-center gap-2 px-5 pb-2.5 pt-[max(0.75rem,env(safe-area-inset-top))] lg:pt-[52px]">
-      <h1 className="m-0 flex min-w-0 flex-1 items-center text-[28px]"><Wordmark /></h1>
+    <header className="z-10 flex flex-none items-center gap-1.5 px-4 pb-2.5 pt-[max(0.75rem,env(safe-area-inset-top))] lg:pt-[52px]">
+      <a href="#" aria-label={t(lang, "homeBtn")} title={t(lang, "homeBtn")} className={cx(iconButton, "lg:hidden")}>
+        <House className="h-[18px] w-[18px]" strokeWidth={1.8} aria-hidden="true" />
+      </a>
+      <h1 className="m-0 flex min-w-0 flex-1 items-center text-[25px]"><Wordmark /></h1>
       <label className="relative">
         <span className="sr-only">Language</span>
         <select value={picked ?? lang} onChange={(e) => onLang(e.target.value)} disabled={locked}
-          className="h-10 max-w-[7.5rem] cursor-pointer appearance-none rounded-full border-[1.5px] border-ink bg-transparent pl-3.5 pr-8 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-ink transition hover:bg-ink hover:text-paper disabled:cursor-not-allowed disabled:opacity-50">
+          className="h-9 max-w-[5.6rem] cursor-pointer appearance-none rounded-full border-[1.5px] border-ink bg-transparent pl-3.5 pr-8 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-ink transition hover:bg-ink hover:text-paper disabled:cursor-not-allowed disabled:opacity-50">
           {LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.label}</option>)}
         </select>
         <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-current opacity-70" />
@@ -50,6 +53,10 @@ export function Header({ lang, picked, onLang, muted, onToggleMute, canSpeak, on
           <Icon name={muted ? "muted" : "speaker"} className="h-[18px] w-[18px]" />
         </button>
       )}
+      <button type="button" onClick={onToggleTheme} aria-pressed={!!dark}
+        aria-label={t(lang, dark ? "themeToLight" : "themeToDark")} title={t(lang, dark ? "themeToLight" : "themeToDark")} className={iconButton}>
+        {dark ? <Sun className="h-[18px] w-[18px]" strokeWidth={1.8} aria-hidden="true" /> : <Moon className="h-[18px] w-[18px]" strokeWidth={1.8} aria-hidden="true" />}
+      </button>
       <button type="button" onClick={onDetails} aria-label={t(lang, "details")} title={t(lang, "details")}
         className={iconButton}>
         <Icon name="info" className="h-[18px] w-[18px]" />

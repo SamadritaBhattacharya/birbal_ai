@@ -222,23 +222,23 @@ function HeroMaths() {
   const principal = 20000, months = 12;
   const interest = (principal * rate * months) / 100, annual = rate * 12;
   return (
-    <div className="p-4">
+    <div className="p-3">
       <div className="flex items-center justify-between">
-        <p className="label text-azure">Try the maths</p>
-        <span className="rounded-full bg-white/70 px-2.5 py-1 text-[11px] font-semibold text-ink-soft">Example loan</span>
+        <p className="label !text-[10px] text-azure">Try the maths</p>
+        <span className="rounded-full bg-white/70 px-2 py-0.5 text-[9.5px] font-semibold text-ink-soft">Example loan</span>
       </div>
-      <p className="mt-2.5 text-[12px] text-ink-soft">{inr(principal)} for {months} months, at <strong className="text-ink">{rate.toFixed(1).replace(".0", "")} rupaye sainkda</strong> a month</p>
+      <p className="mt-2 text-[10.5px] leading-snug text-ink-soft">{inr(principal)} for {months} months, at <strong className="text-ink">{rate.toFixed(1).replace(".0", "")} rupaye sainkda</strong> a month</p>
       <input type="range" min="1" max="5" step="0.5" value={rate} aria-label="Interest per hundred rupees, per month"
         onChange={(e) => { touched.current = true; setRate(+e.target.value); }}
-        className="mt-2 h-2 w-full cursor-pointer accent-azure" />
-      <div className="mt-3 flex items-end gap-2">
-        <p className="poster text-[clamp(32px,min(3.2vw,5.6vh),48px)] font-normal leading-none tracking-[-0.045em] text-sindoor tabular-nums">{annual % 1 ? annual.toFixed(1) : annual}%</p>
-        <p className="pb-1 text-[13px] font-semibold text-ink-soft">a year</p>
+        className="mt-1.5 h-1.5 w-full cursor-pointer accent-azure" />
+      <div className="mt-2 flex items-end gap-2">
+        <p className="poster text-[clamp(26px,min(2.5vw,4.6vh),36px)] font-normal leading-none tracking-[-0.045em] text-sindoor tabular-nums">{annual % 1 ? annual.toFixed(1) : annual}%</p>
+        <p className="pb-0.5 text-[11px] font-semibold text-ink-soft">a year</p>
       </div>
-      <p className="mt-2 rounded-xl bg-white/70 px-2.5 py-1.5 text-[12px] font-semibold tabular-nums text-ink">{inr(principal)} × {rate}% × {months} = <span className="text-sindoor">{inr(interest)}</span> interest</p>
-      <div className="mt-2.5 space-y-1.5 text-[11px] font-semibold text-ink-soft">
+      <p className="mt-1.5 rounded-lg bg-white/70 px-2 py-1 text-[10px] font-semibold tabular-nums text-ink">{inr(principal)} × {rate}% × {months} = <span className="text-sindoor">{inr(interest)}</span> interest</p>
+      <div className="mt-2 space-y-1 text-[9.5px] font-semibold text-ink-soft">
         {[["Their rate", annual, "bg-sindoor"], ["Bank (Kisan card)", BANK_RATE, "bg-bank"]].map(([name, v, c]) => (
-          <div key={name} className="flex items-center gap-2"><span className="w-[92px] shrink-0">{name}</span><span className="h-2 flex-1 overflow-hidden rounded-full bg-white/70"><span className={cn("block h-full rounded-full transition-[width] duration-300", c)} style={{ width: `${Math.min(100, (v / 60) * 100)}%` }} /></span><span className="w-9 text-right tabular-nums text-ink">{v % 1 ? v.toFixed(1) : v}%</span></div>
+          <div key={name} className="flex items-center gap-2"><span className="w-[88px] shrink-0 whitespace-nowrap">{name}</span><span className="h-2 flex-1 overflow-hidden rounded-full bg-white/70"><span className={cn("block h-full rounded-full transition-[width] duration-300", c)} style={{ width: `${Math.min(100, (v / 60) * 100)}%` }} /></span><span className="w-9 text-right tabular-nums text-ink">{v % 1 ? v.toFixed(1) : v}%</span></div>
         ))}
       </div>
     </div>
@@ -273,15 +273,15 @@ function HeroLang() {
   const [phrase, name] = LANG_DEMO[i];
   const done = n >= phrase.length;
   return (
-    <div className="p-3.5">
+    <div className="p-3">
       <div className="flex items-center justify-between">
-        <p className="label inline-flex items-center gap-1.5 text-azure"><Globe size={13} aria-hidden="true" />Auto language</p>
-        <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-ink-soft"><span className="lp-rec h-1.5 w-1.5 rounded-full bg-sindoor" />live</span>
+        <p className="label !text-[10px] inline-flex items-center gap-1.5 text-azure"><Globe size={13} aria-hidden="true" />Auto language</p>
+        <span className="inline-flex items-center gap-1.5 text-[9.5px] font-semibold text-ink-soft"><span className="lp-rec h-1.5 w-1.5 rounded-full bg-sindoor" />live</span>
       </div>
-      <p className="mt-1.5 min-h-[22px] text-[15px] font-semibold leading-snug text-ink" aria-live="off">“{phrase.slice(0, n)}<span className="ml-0.5 inline-block h-[1em] w-[2px] translate-y-[2px] bg-azure/70" />”</p>
-      <div className="mt-2 flex flex-wrap items-center gap-1.5">
+      <p className="mt-1 min-h-[18px] text-[12.5px] font-semibold leading-snug text-ink" aria-live="off">“{phrase.slice(0, n)}<span className="ml-0.5 inline-block h-[1em] w-[2px] translate-y-[2px] bg-azure/70" />”</p>
+      <div className="mt-1.5 flex flex-wrap items-center gap-1">
         {LANG_DEMO.map(([, l], k) => (
-          <span key={l} className={cn("rounded-full px-2.5 py-1 text-[11px] font-bold transition-colors duration-300", k === i && done ? "bg-azure text-white" : "bg-white/70 text-ink-soft")}>{l.split(" · ")[0]}</span>
+          <span key={l} className={cn("rounded-full px-2 py-0.5 text-[9.5px] font-bold transition-colors duration-300", k === i && done ? "bg-azure text-white" : "bg-white/70 text-ink-soft")}>{l.split(" · ")[0]}</span>
         ))}
       </div>
     </div>
@@ -303,7 +303,7 @@ function useHeroScroll(ref) {
   }, [ref]);
 }
 
-const glass = "rounded-[24px] border border-white/70 bg-white/45 shadow-[0_24px_70px_-24px_rgba(51,88,244,.4),inset_0_1px_0_rgba(255,255,255,.95)] backdrop-blur-2xl";
+const glass = "rounded-[18px] border border-white/70 bg-white/50 shadow-[0_24px_70px_-24px_rgba(51,88,244,.4),inset_0_1px_0_rgba(255,255,255,.95)] backdrop-blur-2xl";
 
 /** The mini spoken receipt drawn in plain markup (the sample deal from the demos). */
 function MiniReceipt() {
@@ -343,8 +343,10 @@ function Hero({ ready }) {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 dark:hidden [background:radial-gradient(52%_46%_at_88%_6%,rgba(247,198,91,.16),transparent_70%),radial-gradient(46%_44%_at_6%_2%,rgba(201,60,55,.06),transparent_70%),linear-gradient(180deg,#F8F9FC,#F3F5F9_70%,#F5F7FB)]" />
       <Spotlight className="inset-0 hidden dark:block" />
       <div className="relative mx-auto grid max-w-[1360px] gap-5 px-5 lg:h-[clamp(560px,calc(100svh-92px),880px)] lg:grid-cols-12 lg:grid-rows-[minmax(0,1fr)_auto] lg:gap-x-6 lg:px-8">
+        {/* row one is a flex row: the headline column, then the earbuds with the cards floating on them */}
+        <div className="flex flex-col gap-5 lg:col-span-12 lg:row-start-1 lg:min-h-0 lg:flex-row lg:items-stretch lg:gap-0">
         {/* the headline, free on the page */}
-        <div className="relative z-10 flex flex-col justify-center lg:col-span-6 lg:row-start-1 lg:pr-6 [transform:translateY(calc(var(--p,0)*-46px))] [opacity:calc(1-var(--p,0)*0.9)]">
+        <div className="relative z-10 flex flex-col justify-center lg:w-[46%] lg:flex-none lg:pr-4 [transform:translateY(calc(var(--p,0)*-46px))] [opacity:calc(1-var(--p,0)*0.9)]">
           <div className="lp-pop flex w-fit items-center gap-2 rounded-full border border-azure/20 bg-white/70 py-1.5 pl-2.5 pr-4 text-[13px] font-semibold text-ink-soft shadow-edge backdrop-blur">
             <span className="lp-rec h-2 w-2 rounded-full bg-sindoor" />The fear of being heard keeps a deal honest
           </div>
@@ -360,23 +362,26 @@ function Hero({ ready }) {
           </div>
         </div>
 
-        {/* the 3D earbuds, behind everything */}
-        <div className="relative z-0 -mx-5 h-[380px] lg:absolute lg:bottom-[72px] lg:left-[34%] lg:right-[27%] lg:top-0 lg:mx-0 lg:h-auto [transform:translateY(calc(var(--p,0)*-26px))]">
+        {/* the 3D earbuds; the glass cards float on them */}
+        <div className="relative z-0 -mx-5 lg:mx-0 lg:min-w-0 lg:flex-1 [transform:translateY(calc(var(--p,0)*-26px))]">
+          <div className="relative h-[380px] lg:absolute lg:inset-y-0 lg:left-0 lg:right-[21%] lg:h-auto">
           <HeroStage ready={ready} />
           <span aria-hidden="true" className="lp-float pointer-events-none bottom-[19%] left-[8%] absolute hidden h-[74px] w-[74px] flex-col items-center justify-center rounded-full border border-white/80 bg-white/75 text-center shadow-[0_14px_34px_-14px_rgba(20,24,43,.35)] backdrop-blur-xl lg:flex" style={{ animationDelay: "-1.2s" }}><Smartphone size={16} strokeWidth={2.2} className="text-azure" /><span className="mt-0.5 text-[11px] font-bold leading-none text-ink">No app</span><span className="text-[9px] font-semibold leading-tight text-ink-soft">just open</span></span>
-          <span aria-hidden="true" className="lp-float pointer-events-none bottom-[8%] right-[8%] absolute hidden h-[74px] w-[74px] flex-col items-center justify-center rounded-full border border-white/80 bg-white/75 text-center shadow-[0_14px_34px_-14px_rgba(20,24,43,.35)] backdrop-blur-xl lg:flex" style={{ animationDelay: "-2.6s" }}><Globe size={16} strokeWidth={2.2} className="text-bank" /><span className="mt-0.5 text-[11px] font-bold leading-none text-ink">For all</span><span className="text-[9px] font-semibold leading-tight text-ink-soft">Indian languages</span></span>
+          <span aria-hidden="true" className="lp-float pointer-events-none bottom-[8%] right-[8%] absolute hidden h-[74px] w-[74px] flex-col items-center justify-center rounded-full border border-white/80 bg-white/75 text-center shadow-[0_14px_34px_-14px_rgba(20,24,43,.35)] backdrop-blur-xl lg:flex" style={{ animationDelay: "-2.6s" }}><Globe size={16} strokeWidth={2.2} className="text-bank" /><span className="mt-0.5 text-[11px] font-bold leading-none text-ink">For all</span><span className="text-[6px] font-semibold leading-tight text-ink-soft">Indian languages</span></span>
           <span aria-hidden="true" className="lp-float pointer-events-none top-[4%] right-[12%] absolute hidden h-[74px] w-[74px] flex-col items-center justify-center rounded-full border border-white/80 bg-white/75 text-center shadow-[0_14px_34px_-14px_rgba(20,24,43,.35)] backdrop-blur-xl lg:flex" style={{ animationDelay: "-3.4s" }}><Headphones size={16} strokeWidth={2.2} className="text-sindoor" /><span className="mt-0.5 text-[11px] font-bold leading-none text-ink">No screen</span><span className="text-[9px] font-semibold leading-tight text-ink-soft">earbud only</span></span>
           <Chip icon={Ear} className="lp-float pointer-events-none absolute left-[6%] top-[12%] hidden lg:inline-flex" style={{ "--r": "0deg" }}>“Yeh saal ka 36% hai.”</Chip>
-        </div>
+          </div>
 
-        {/* glass cards on the right */}
-        <div className="relative z-10 flex flex-col justify-center gap-4 lg:col-span-3 lg:col-start-10 lg:row-start-1 lg:gap-4">
+        {/* glass cards, floating on the earbuds */}
+        <div className="relative z-10 flex flex-col gap-3 px-5 lg:absolute lg:right-0 lg:top-1/2 lg:w-[clamp(196px,17.5vw,236px)] lg:-translate-y-1/2 lg:gap-3 lg:px-0">
           <div className="[transform:translateY(calc(var(--p,0)*-70px))]"><div className="lp-card-in" style={{ "--d": "0.55s" }}>
             <div className={cn(glass, "lp-float")} style={{ animationDelay: "-1s" }}><HeroMaths /></div>
           </div></div>
           <div className="[transform:translateY(calc(var(--p,0)*-52px))]"><div className="lp-card-in" style={{ "--d": "0.7s" }}>
             <div className={cn(glass, "lp-float")} style={{ animationDelay: "-2.2s" }}><HeroLang /></div>
           </div></div>
+        </div>
+        </div>
         </div>
 
         {/* a plain strip, no boxes */}

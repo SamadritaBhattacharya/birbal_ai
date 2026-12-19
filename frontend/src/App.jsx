@@ -12,6 +12,8 @@ import {
 import { Icon } from "./components/Chrome.jsx";
 import { CallLock } from "./components/CallPhone.jsx";
 import { DealsScreen } from "./components/Deals.jsx";
+import { House } from "lucide-react";
+import { useAppTheme } from "./lib/theme.js";
 import { EarbudChip, EarbudSettings } from "./components/EarbudPanel.jsx";
 import { Earbud } from "./lib/earbud.js";
 import { START_TIMEOUT_MS } from "./lib/earbud_core.js";
@@ -83,6 +85,7 @@ export default function App() {
   const [receiptButton, setReceiptButton] = useState(false);
   const [latency, setLatency] = useState(null);
   const [screen, setScreen] = useState("live");
+  const [dark, toggleTheme] = useAppTheme();
   const [notice, setNotice] = useState(null); // { message, action, kind }
   // On a laptop the demo panel sits beside the app, so open it: judges find it at once.
   const [demoOpen, setDemoOpen] = useState(() => window.matchMedia("(min-width: 900px)").matches);
@@ -950,6 +953,10 @@ export default function App() {
   return (
     <CallLock.Provider value={locked}>
       {/* The app is the page: no frame, straight on the grid. From 900 px the demo sits at its right. */}
+      {/* On a laptop the way back to the home page sits outside the phone, at the page's corner. */}
+      <a href="#" className="fixed left-5 top-5 z-20 hidden min-h-tap items-center gap-2 rounded-full border border-rule bg-card px-5 text-[14px] font-semibold text-ink no-underline shadow-soft transition hover:bg-mist lg:inline-flex">
+        <House className="h-[18px] w-[18px]" strokeWidth={1.8} aria-hidden="true" />{t(ui, "homeBtn")}
+      </a>
       <div className="mx-auto flex h-dvh w-full max-w-[1120px] justify-center lg:items-center lg:gap-12 lg:px-8">
       <Device>{(framed) => (
       <div className={framed ? "app-bg relative flex h-full w-full flex-col" : "app-bg relative flex h-dvh w-full max-w-[640px] flex-1 flex-col"}>
@@ -959,7 +966,7 @@ export default function App() {
             onDone={() => { storageSet("birbal.onboarded", "1"); setOnboarded(true); }} />
         )}
         <Header lang={ui} picked={lang} onLang={changeLanguage} muted={muted} onToggleMute={toggleMute}
-          canSpeak={canSpeak()} onDetails={() => setDetailsOpen(true)} />
+          canSpeak={canSpeak()} onDetails={() => setDetailsOpen(true)} dark={dark} onToggleTheme={toggleTheme} />
 
         <main className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-5 pb-5">
           {screen === "live" ? (
